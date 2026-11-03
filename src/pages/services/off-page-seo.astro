@@ -1,0 +1,835 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Off-Page SEO Services — AR Digital | Build Authority & Backlinks";
+const description = "Professional off-page SEO services including link building, brand mentions, social signals, and authority building to dominate search rankings.";
+const keywords = "off-page SEO, link building, backlinks, brand mentions, social signals, domain authority, SEO services";
+
+const features = [
+  {
+    icon: "🔗",
+    title: "High-Quality Link Building",
+    description: "We acquire authoritative, niche-relevant backlinks through ethical white-hat strategies. Every link is manually vetted for domain authority, traffic quality, and topical relevance — no PBNs, no spam, no shortcuts that put your site at risk."
+  },
+  {
+    icon: "📝",
+    title: "Guest Posting Outreach",
+    description: "Strategic guest posting on high-authority publications in your industry. We handle everything — prospecting, outreach, content creation, and placement — to earn contextual backlinks that drive referral traffic and build topical authority."
+  },
+  {
+    icon: "📢",
+    title: "Brand Mention Monitoring",
+    description: "We track every mention of your brand across the web using tools like Brand24 and Google Alerts. Unlinked mentions are converted into valuable backlinks, while negative mentions are addressed proactively to protect your online reputation."
+  },
+  {
+    icon: "📱",
+    title: "Social Media Signals",
+    description: "Amplifying your content's reach through strategic social media promotion. While social signals aren't a direct ranking factor, increased social engagement drives traffic, earns natural backlinks, and signals brand authority to search engines."
+  },
+  {
+    icon: "🤝",
+    title: "Influencer Collaborations",
+    description: "Partnering with industry influencers and thought leaders for authentic content collaborations, product reviews, and co-created resources that generate high-authority backlinks and expose your brand to targeted, engaged audiences."
+  },
+  {
+    icon: "📍",
+    title: "Local Citation Building",
+    description: "Building consistent NAP (Name, Address, Phone) citations across authoritative directories — Google Business Profile, Yelp, Bing Places, and industry-specific platforms — to strengthen local search visibility and build trust signals."
+  },
+  {
+    icon: "🕵️",
+    title: "Competitor Backlink Analysis",
+    description: "Deep analysis of your competitors' backlink profiles using Ahrefs and Majestic to uncover link-building opportunities they've already validated. We reverse-engineer their strategies and find gaps where we can outperform them."
+  },
+  {
+    icon: "📰",
+    title: "Digital PR & Outreach",
+    description: "Earning high-authority editorial backlinks through compelling digital PR campaigns — data-driven stories, expert commentary, original research, and newsworthy content that journalists and publishers want to cover and link to."
+  }
+];
+
+const steps = [
+  {
+    number: "01",
+    title: "Backlink Audit",
+    description: "We analyze your existing backlink profile, identify toxic links for disavowal, assess your anchor text distribution, and benchmark your link metrics against competitors to establish a clear baseline."
+  },
+  {
+    number: "02",
+    title: "Strategy Development",
+    description: "Based on audit findings and competitive analysis, we craft a customized link-building strategy targeting the right mix of link types, anchor texts, and referring domains to build authority safely and sustainably."
+  },
+  {
+    number: "03",
+    title: "Outreach & Acquisition",
+    description: "Our outreach team executes personalized campaigns — guest posting, digital PR, resource link building, broken link reclamation — to earn high-quality backlinks from authoritative, relevant publications."
+  },
+  {
+    number: "04",
+    title: "Reporting & Analysis",
+    description: "Monthly detailed reports track new backlinks acquired, domain authority growth, referring domain diversity, and organic ranking improvements. We continuously refine strategy based on performance data."
+  }
+];
+
+const benefits = [
+  { stat: "85%+", label: "Domain Authority Growth", description: "Significant DA/DR improvements within 6 months of consistent link building" },
+  { stat: "200+", label: "Quality Links Built Monthly", description: "High-authority, niche-relevant backlinks from real websites with real traffic" },
+  { stat: "3x", label: "Referral Traffic Increase", description: "Quality backlinks don't just boost rankings — they drive engaged visitors" },
+  { stat: "50+", label: "Industries Served", description: "From SaaS to e-commerce to healthcare, we've built links across every vertical" }
+];
+
+const faqs = [
+  {
+    question: "What is off-page SEO and how does it differ from on-page SEO?",
+    answer: "Off-page SEO refers to all optimization activities that happen outside your website to improve its search engine rankings. While on-page SEO focuses on optimizing content and HTML elements on your site, off-page SEO builds your site's authority, trustworthiness, and reputation through external signals — primarily backlinks, brand mentions, social signals, and reviews. Think of on-page SEO as making your website the best it can be, and off-page SEO as getting the rest of the internet to vouch for it."
+  },
+  {
+    question: "How do you build backlinks without risking a Google penalty?",
+    answer: "We exclusively use white-hat link-building strategies that comply with Google's Webmaster Guidelines. This means earning links through genuine value — creating link-worthy content, building real relationships with publishers, guest posting on legitimate sites, digital PR, and resource link building. We never use PBNs, link farms, paid link schemes, or automated link building. Every backlink is manually vetted for quality, relevance, and naturalness before acquisition."
+  },
+  {
+    question: "How many backlinks do I need to rank higher?",
+    answer: "There's no magic number — it depends on your competition, current authority, and target keywords. What matters more than quantity is quality and relevance. A single backlink from an authoritative, topically relevant site can be worth more than hundreds of low-quality links. Our strategy focuses on building the right links at the right pace, ensuring a natural backlink profile that signals genuine authority to Google's algorithms."
+  },
+  {
+    question: "How long does it take to see results from off-page SEO?",
+    answer: "Off-page SEO is inherently a long-term strategy. You'll typically start seeing improvements in domain authority within 2-3 months, with noticeable ranking improvements at the 3-6 month mark. The full compounding effect of a strong link-building campaign is usually realized at 6-12 months. However, some quick wins — like reclaiming unlinked brand mentions or building links to already-strong pages — can produce results faster."
+  },
+  {
+    question: "Do you provide reports on backlinks acquired?",
+    answer: "Absolutely. We provide comprehensive monthly reports that detail every backlink acquired, including the linking domain's authority metrics (DA/DR), traffic, relevance, and anchor text used. Reports also include overall domain authority trends, referring domain growth, backlink profile health metrics, and organic ranking improvements attributable to our link-building efforts. Full transparency is core to how we operate."
+  }
+];
+---
+
+<Layout title={title} description={description} keywords={keywords}>
+  <!-- Service Hero -->
+  <section class="service-hero">
+    <div class="hero-bg-effects">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="hero-grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <span class="section-badge">🌐 Off-Page SEO</span>
+      <h1 class="hero-title">
+        Off-Page <span class="gradient-text">SEO Services</span>
+      </h1>
+      <p class="hero-subtitle">
+        Build unshakeable authority beyond your website. Our white-hat link building, digital PR, 
+        and brand authority strategies position you as the dominant force in your niche — earning trust 
+        from both search engines and your target audience.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact" class="btn-primary">Get a Link Building Plan</a>
+        <a href="#features" class="btn-secondary">See Our Approach ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">10K+</span>
+          <span class="hero-stat-label">Links Built</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">85+</span>
+          <span class="hero-stat-label">Avg. DA Growth</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">100%</span>
+          <span class="hero-stat-label">White-Hat Methods</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Off-Page SEO -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-badge">📖 Understanding Off-Page SEO</span>
+      <h2 class="section-title">What is <span class="gradient-text">Off-Page SEO?</span></h2>
+    </div>
+    <div class="explanation-container">
+      <div class="explanation-card glass-card">
+        <div class="explanation-content">
+          <p>
+            <strong>Off-page SEO</strong> encompasses all the strategies and activities performed <em>outside your website</em> 
+            to improve its position in search engine rankings. While you have direct control over on-page factors, 
+            off-page SEO is about earning <strong>external validation</strong> — proof from the rest of the internet 
+            that your site is authoritative, trustworthy, and valuable.
+          </p>
+          <p>
+            The cornerstone of off-page SEO is <strong>link building</strong> — acquiring hyperlinks from other websites 
+            to yours. Google's algorithm treats backlinks as "votes of confidence." When a reputable site links to yours, 
+            it signals that your content is worth referencing, which directly influences your rankings for competitive keywords.
+          </p>
+          <p>
+            But modern off-page SEO extends far beyond just links. It includes <strong>brand mentions</strong> (even without links), 
+            <strong>social signals</strong>, <strong>online reviews</strong>, <strong>digital PR</strong>, and overall brand authority. 
+            Google's algorithms are increasingly sophisticated at evaluating a brand's real-world reputation and prominence — making 
+            a holistic off-page strategy essential for sustainable ranking success.
+          </p>
+        </div>
+        <div class="explanation-visual">
+          <div class="link-web">
+            <div class="web-center">🔗</div>
+            <div class="web-node web-node-1">DA 90</div>
+            <div class="web-node web-node-2">DA 85</div>
+            <div class="web-node web-node-3">DA 78</div>
+            <div class="web-node web-node-4">DA 92</div>
+            <div class="web-line web-line-1"></div>
+            <div class="web-line web-line-2"></div>
+            <div class="web-line web-line-3"></div>
+            <div class="web-line web-line-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <span class="section-badge">⚡ Our Services</span>
+      <h2 class="section-title">Authority Building <span class="gradient-text">Strategies</span></h2>
+      <p class="section-description">A multi-faceted approach to building your site's reputation and authority across the web.</p>
+    </div>
+    <div class="features-grid">
+      {features.map((feature) => (
+        <div class="feature-card card-3d">
+          <div class="icon-box">{feature.icon}</div>
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process Steps -->
+  <section class="section" id="process">
+    <div class="section-header">
+      <span class="section-badge">🛠️ Our Process</span>
+      <h2 class="section-title">How We <span class="gradient-text">Build Authority</span></h2>
+      <p class="section-description">A strategic, transparent process that earns high-quality links safely and sustainably.</p>
+    </div>
+    <div class="process-steps">
+      {steps.map((step) => (
+        <div class="process-step glass-card">
+          <div class="step-number">{step.number}</div>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="section" id="benefits">
+    <div class="section-header">
+      <span class="section-badge">📈 Proven Results</span>
+      <h2 class="section-title">Real <span class="gradient-text">Impact & Metrics</span></h2>
+      <p class="section-description">Our off-page SEO strategies deliver measurable growth in authority, rankings, and traffic.</p>
+    </div>
+    <div class="benefits-grid">
+      {benefits.map((benefit) => (
+        <div class="benefit-card glass-card card-3d">
+          <div class="benefit-stat">{benefit.stat}</div>
+          <h3>{benefit.label}</h3>
+          <p>{benefit.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <span class="section-badge">❓ FAQ</span>
+      <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map((faq) => (
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>{faq.question}</span>
+            <svg class="faq-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>{faq.answer}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-box glass-card">
+      <div class="cta-glow"></div>
+      <h2>Ready to <span class="gradient-text">Build Real Authority?</span></h2>
+      <p>
+        Stop losing rankings to competitors with stronger backlink profiles. Get a free backlink audit 
+        and a customized link-building strategy designed to elevate your domain authority and search visibility.
+      </p>
+      <div class="cta-actions">
+        <a href="/contact" class="btn-primary">Get Your Free Backlink Audit →</a>
+        <a href="/services" class="btn-secondary">View All Services</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .service-hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-effects {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation: orbFloat 10s ease-in-out infinite;
+  }
+
+  .hero-orb-1 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, #6c5ce7, transparent 70%);
+    top: -80px;
+    left: -100px;
+  }
+
+  .hero-orb-2 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #00cec9, transparent 70%);
+    bottom: -80px;
+    right: -50px;
+    animation-delay: -3s;
+  }
+
+  .hero-orb-3 {
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, #a29bfe, transparent 70%);
+    top: 50%;
+    left: 60%;
+    animation-delay: -6s;
+    opacity: 0.15;
+  }
+
+  .hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 206, 201, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 206, 201, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(20px, -30px) scale(1.05); }
+    50% { transform: translate(-15px, 10px) scale(0.98); }
+    75% { transform: translate(25px, 20px) scale(1.03); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .hero-stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== EXPLANATION ===== */
+  .explanation-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .explanation-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    padding: 3rem;
+    align-items: center;
+  }
+
+  .explanation-content p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
+
+  .explanation-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .explanation-content strong {
+    color: #ffffff;
+  }
+
+  .explanation-content em {
+    color: #00cec9;
+    font-style: normal;
+  }
+
+  .explanation-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Link Web Visualization */
+  .link-web {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+
+  .web-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.3), rgba(0, 206, 201, 0.3));
+    border: 2px solid rgba(108, 92, 231, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    z-index: 2;
+    animation: centerPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes centerPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(108, 92, 231, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(108, 92, 231, 0.6); }
+  }
+
+  .web-node {
+    position: absolute;
+    padding: 0.3rem 0.6rem;
+    background: rgba(0, 206, 201, 0.15);
+    border: 1px solid rgba(0, 206, 201, 0.3);
+    border-radius: 1rem;
+    font-size: 0.7rem;
+    color: #00cec9;
+    font-weight: 700;
+    z-index: 2;
+    animation: nodeFloat 3s ease-in-out infinite;
+  }
+
+  .web-node-1 { top: 5px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+  .web-node-2 { right: 0; top: 50%; transform: translateY(-50%); animation-delay: -0.75s; }
+  .web-node-3 { bottom: 5px; left: 50%; transform: translateX(-50%); animation-delay: -1.5s; }
+  .web-node-4 { left: 0; top: 50%; transform: translateY(-50%); animation-delay: -2.25s; }
+
+  @keyframes nodeFloat {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+
+  .web-line {
+    position: absolute;
+    background: linear-gradient(to right, rgba(108, 92, 231, 0.4), rgba(0, 206, 201, 0.4));
+    height: 1px;
+    top: 50%;
+    left: 50%;
+    transform-origin: 0 0;
+    z-index: 1;
+  }
+
+  .web-line-1 { width: 70px; transform: rotate(-90deg); }
+  .web-line-2 { width: 70px; transform: rotate(0deg); }
+  .web-line-3 { width: 70px; transform: rotate(90deg); }
+  .web-line-4 { width: 70px; transform: rotate(180deg); }
+
+  /* ===== SECTION DESCRIPTION ===== */
+  .section-description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* ===== FEATURES GRID ===== */
+  .features-grid .feature-card h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .features-grid .feature-card p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  /* ===== PROCESS ===== */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .process-step {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-number {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.3;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .process-step h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .process-step p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  /* ===== BENEFITS ===== */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .benefit-card {
+    padding: 2.5rem 2rem;
+    text-align: center;
+  }
+
+  .benefit-stat {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+    line-height: 1;
+  }
+
+  .benefit-card h3 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .benefit-card p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 2rem;
+  }
+
+  .faq-item {
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    gap: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .faq-question:hover {
+    color: #00cec9;
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: #6c5ce7;
+  }
+
+  .faq-item.active .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+  }
+
+  .faq-answer p {
+    padding: 0 2rem 1.5rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    padding: 6rem 2rem;
+  }
+
+  .cta-box {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 206, 201, 0.3), transparent 70%);
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .cta-box h2 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-box p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .explanation-card {
+      grid-template-columns: 1fr;
+    }
+
+    .explanation-visual {
+      display: none;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+    }
+
+    .hero-stat-value {
+      font-size: 1.5rem;
+    }
+
+    .cta-box {
+      padding: 3rem 1.5rem;
+    }
+
+    .cta-box h2 {
+      font-size: 1.7rem;
+    }
+  }
+</style>
+
+<script>
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.parentElement;
+      const isActive = item?.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(faq => {
+        faq.classList.remove('active');
+      });
+
+      if (!isActive && item) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // 3D Card Tilt Effect
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const el = card as HTMLElement;
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / centerY * -8;
+      const rotateY = (x - centerX) / centerX * 8;
+
+      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      const el = card as HTMLElement;
+      el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    });
+  });
+
+  // Scroll Reveal Animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .process-step, .benefit-card, .faq-item').forEach(el => {
+    el.classList.add('reveal-on-scroll');
+    observer.observe(el);
+  });
+</script>
+
+<style is:global>
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>

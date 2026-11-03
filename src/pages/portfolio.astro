@@ -1,0 +1,485 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Portfolio — AR Digital | Our Best Work & Case Studies" description="Explore our portfolio of successful SEO campaigns, web development projects, and digital marketing case studies.">
+  <main>
+    <!-- Hero Section -->
+    <section class="section portfolio-hero">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Our Work</span>
+          <h1 class="section-title">Our <span class="gradient-text">Portfolio</span></h1>
+          <p class="section-subtitle">Showcasing successful projects that have driven real results for our clients worldwide.</p>
+        </div>
+      </div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <!-- Filter Tabs -->
+    <section class="section filter-section">
+      <div class="container">
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="seo">SEO</button>
+          <button class="filter-btn" data-filter="webdev">Web Development</button>
+          <button class="filter-btn" data-filter="marketing">Marketing</button>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="portfolio-grid">
+          <!-- Project 1 -->
+          <div class="portfolio-card card-3d" data-category="seo">
+            <div class="portfolio-card-inner glass-card">
+              <div class="portfolio-thumbnail">
+                <div class="thumbnail-placeholder seo-gradient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <div class="portfolio-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <span class="portfolio-tag">SEO</span>
+                <h3>E-commerce SEO Campaign</h3>
+                <p>Comprehensive on-page and off-page SEO strategy for a mid-size e-commerce store resulting in massive organic growth.</p>
+                <div class="portfolio-result">
+                  <span class="result-label">Result:</span>
+                  <span class="result-value">300% organic traffic increase</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="portfolio-card card-3d" data-category="webdev">
+            <div class="portfolio-card-inner glass-card">
+              <div class="portfolio-thumbnail">
+                <div class="thumbnail-placeholder dev-gradient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <div class="portfolio-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <span class="portfolio-tag">Web Development</span>
+                <h3>SaaS Landing Page</h3>
+                <p>High-performance landing page built with React and Next.js, optimized for conversions and blazing-fast load times.</p>
+                <div class="portfolio-result">
+                  <span class="result-label">Result:</span>
+                  <span class="result-value">2.5s → 0.8s load time</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="portfolio-card card-3d" data-category="seo">
+            <div class="portfolio-card-inner glass-card">
+              <div class="portfolio-thumbnail">
+                <div class="thumbnail-placeholder seo-gradient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div class="portfolio-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <span class="portfolio-tag">SEO</span>
+                <h3>Local Business SEO</h3>
+                <p>Complete local SEO overhaul including Google Business Profile optimization, citation building, and local content strategy.</p>
+                <div class="portfolio-result">
+                  <span class="result-label">Result:</span>
+                  <span class="result-value">Page 5 → #1 rankings</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="portfolio-card card-3d" data-category="webdev">
+            <div class="portfolio-card-inner glass-card">
+              <div class="portfolio-thumbnail">
+                <div class="thumbnail-placeholder dev-gradient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <div class="portfolio-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <span class="portfolio-tag">Web Development</span>
+                <h3>Real Estate Website</h3>
+                <p>Feature-rich WordPress website with property listings, advanced search, virtual tours, and lead capture functionality.</p>
+                <div class="portfolio-result">
+                  <span class="result-label">Result:</span>
+                  <span class="result-value">50+ pages, full CMS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="portfolio-card card-3d" data-category="marketing">
+            <div class="portfolio-card-inner glass-card">
+              <div class="portfolio-thumbnail">
+                <div class="thumbnail-placeholder marketing-gradient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                </div>
+                <div class="portfolio-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <span class="portfolio-tag">Marketing</span>
+                <h3>Guest Posting Campaign</h3>
+                <p>Strategic outreach campaign securing high-quality backlinks from authoritative domains to boost organic rankings.</p>
+                <div class="portfolio-result">
+                  <span class="result-label">Result:</span>
+                  <span class="result-value">45 DA60+ placements</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="portfolio-card card-3d" data-category="webdev">
+            <div class="portfolio-card-inner glass-card">
+              <div class="portfolio-thumbnail">
+                <div class="thumbnail-placeholder dev-gradient">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <div class="portfolio-overlay">
+                  <span class="overlay-btn">View Details</span>
+                </div>
+              </div>
+              <div class="portfolio-info">
+                <span class="portfolio-tag">Web Development</span>
+                <h3>Digital Marketing Dashboard</h3>
+                <p>Full-stack analytics dashboard with real-time data visualization, custom reports, and multi-channel tracking integration.</p>
+                <div class="portfolio-result">
+                  <span class="result-label">Result:</span>
+                  <span class="result-value">Full-stack app deployed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Showcase -->
+    <section class="section results-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Impact</span>
+          <h2 class="section-title">Results That <span class="gradient-text">Speak</span></h2>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card glass-card">
+            <div class="stat-number gradient-text">500+</div>
+            <div class="stat-label">Projects Delivered</div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-number gradient-text">98%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-number gradient-text">300%</div>
+            <div class="stat-label">Avg. Traffic Increase</div>
+          </div>
+          <div class="stat-card glass-card">
+            <div class="stat-number gradient-text">50+</div>
+            <div class="stat-label">Industries Served</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Have a Project in <span class="gradient-text">Mind?</span></h2>
+          <p>Let's discuss how we can help bring your vision to life with our expertise in SEO, web development, and digital marketing.</p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn-primary">Start Your Project</a>
+            <a href="/about" class="btn-secondary">Learn About Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hero */
+  .portfolio-hero {
+    padding-top: 8rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portfolio-hero .section-subtitle {
+    max-width: 600px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Filter Tabs */
+  .filter-section {
+    padding-top: 0;
+  }
+
+  .filter-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 0.65rem 1.5rem;
+    border: 1px solid rgba(108, 92, 231, 0.3);
+    background: rgba(108, 92, 231, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+  }
+
+  /* Portfolio Grid */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .portfolio-card {
+    perspective: 1000px;
+    transition: all 0.5s ease;
+  }
+
+  .portfolio-card.hidden {
+    display: none;
+  }
+
+  .portfolio-card-inner {
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .portfolio-thumbnail {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumbnail-placeholder {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .seo-gradient {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.3), rgba(0, 206, 201, 0.3));
+  }
+
+  .dev-gradient {
+    background: linear-gradient(135deg, rgba(0, 206, 201, 0.3), rgba(108, 92, 231, 0.3));
+  }
+
+  .marketing-gradient {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.3), rgba(253, 121, 168, 0.3));
+  }
+
+  .portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(108, 92, 231, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .portfolio-card:hover .portfolio-overlay {
+    opacity: 1;
+  }
+
+  .overlay-btn {
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border: 2px solid white;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .overlay-btn:hover {
+    background: white;
+    color: #6c5ce7;
+  }
+
+  .portfolio-info {
+    padding: 1.5rem;
+  }
+
+  .portfolio-tag {
+    display: inline-block;
+    background: rgba(108, 92, 231, 0.2);
+    color: #a29bfe;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .portfolio-info h3 {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .portfolio-info p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .portfolio-result {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .result-label {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+  }
+
+  .result-value {
+    color: #00cec9;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  /* Results Section */
+  .results-section {
+    padding: 4rem 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 968px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .portfolio-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .filter-tabs {
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .portfolio-hero {
+      padding-top: 6rem;
+    }
+  }
+</style>
+
+<script>
+  // Filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.getAttribute('data-filter');
+
+      portfolioCards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+          card.classList.remove('hidden');
+          card.style.animation = 'fadeInUp 0.5s ease forwards';
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // 3D tilt effect for portfolio cards
+  document.querySelectorAll('.portfolio-card.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 20;
+      const rotateY = (centerX - x) / 20;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    });
+  });
+</script>

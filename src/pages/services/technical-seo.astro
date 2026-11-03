@@ -1,0 +1,881 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = "Technical SEO Expert — AR Digital | Site Speed, Crawling & Indexing";
+const description = "Expert technical SEO services. Site speed optimization, crawlability, indexing, Core Web Vitals, structured data, and server-side fixes for peak performance.";
+const keywords = "technical SEO, site speed, Core Web Vitals, crawlability, indexing, structured data, XML sitemap, robots.txt";
+
+const features = [
+  {
+    icon: "⚡",
+    title: "Core Web Vitals Optimization",
+    description: "Achieving passing scores for Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). We optimize rendering paths, reduce JavaScript execution time, and eliminate layout shifts for a seamless user experience."
+  },
+  {
+    icon: "🚀",
+    title: "Site Speed & Performance",
+    description: "Comprehensive performance optimization — server response times, image compression with next-gen formats, code minification, lazy loading, CDN configuration, and browser caching strategies to deliver sub-2-second load times globally."
+  },
+  {
+    icon: "🗺️",
+    title: "XML Sitemap Management",
+    description: "Creating and maintaining optimized XML sitemaps that accurately represent your site's architecture. We ensure proper priority settings, change frequencies, image/video sitemaps, and automatic submission to Google Search Console and Bing Webmaster Tools."
+  },
+  {
+    icon: "🤖",
+    title: "Robots.txt Configuration",
+    description: "Strategic robots.txt configuration to control exactly how search engine crawlers access your site. We block low-value pages from being crawled, prevent crawl budget waste, and ensure all important pages are accessible to Googlebot."
+  },
+  {
+    icon: "🏷️",
+    title: "Canonical Tag Implementation",
+    description: "Resolving duplicate content issues with proper canonical tag implementation across your entire site. We handle parameterized URLs, pagination, syndicated content, and multi-language variants to consolidate ranking signals on the right pages."
+  },
+  {
+    icon: "📱",
+    title: "Mobile-First Optimization",
+    description: "Ensuring your site is fully optimized for Google's mobile-first indexing. We audit responsive design, touch targets, viewport configuration, font legibility, and mobile usability issues — because Google now predominantly crawls and ranks based on mobile content."
+  },
+  {
+    icon: "📊",
+    title: "Structured Data & Schema",
+    description: "Implementing comprehensive JSON-LD structured data markup to help search engines understand your content and unlock rich results. We deploy Organization, Product, FAQ, HowTo, Breadcrumb, Article, and LocalBusiness schema types as applicable."
+  },
+  {
+    icon: "🔒",
+    title: "HTTPS & Security Audit",
+    description: "Complete SSL/TLS audit and configuration — ensuring proper HTTPS implementation, mixed content resolution, HSTS headers, security certificate validation, and redirect chain cleanup. A secure site is a ranking signal and builds user trust."
+  }
+];
+
+const steps = [
+  {
+    number: "01",
+    title: "Deep Technical Audit",
+    description: "We perform a 200+ point technical audit using Screaming Frog, Sitebulb, Google Search Console, and Chrome DevTools. Every crawlability, indexing, speed, and security issue is documented with severity ratings and fix priorities."
+  },
+  {
+    number: "02",
+    title: "Prioritized Roadmap",
+    description: "Issues are organized into a prioritized action plan — critical fixes first, then high-impact optimizations, then long-term enhancements. Each item includes clear implementation instructions, expected impact, and effort estimates."
+  },
+  {
+    number: "03",
+    title: "Implementation & Fixes",
+    description: "Our technical team systematically implements fixes — server configurations, code optimizations, schema deployment, sitemap updates, and performance enhancements — with zero downtime and thorough testing at every step."
+  },
+  {
+    number: "04",
+    title: "Monitoring & Iteration",
+    description: "Ongoing monitoring through Google Search Console, PageSpeed Insights, and custom dashboards ensures your technical SEO health stays optimal. We proactively catch and resolve new issues as your site evolves."
+  }
+];
+
+const checklist = [
+  { category: "Crawlability", items: ["Robots.txt properly configured", "XML sitemap submitted & error-free", "No orphan pages detected", "Crawl budget optimized", "Internal link structure healthy"] },
+  { category: "Indexing", items: ["No unintended noindex tags", "Canonical tags correctly implemented", "Duplicate content resolved", "Hreflang tags for multi-language", "Pagination handled properly"] },
+  { category: "Performance", items: ["LCP under 2.5 seconds", "INP under 200 milliseconds", "CLS score under 0.1", "TTFB under 800ms", "Images in next-gen formats"] },
+  { category: "Security", items: ["Valid SSL certificate", "No mixed content warnings", "HSTS headers configured", "Security headers in place", "HTTP to HTTPS redirects working"] }
+];
+
+const faqs = [
+  {
+    question: "What is technical SEO and why is it important?",
+    answer: "Technical SEO refers to the process of optimizing your website's infrastructure so that search engines can efficiently crawl, index, and render your pages. It includes site speed, mobile-friendliness, security, structured data, crawlability, and indexing controls. It's critically important because even the best content won't rank if search engines can't properly access and understand it. Technical SEO is the foundation — without it, your on-page and off-page efforts deliver diminished returns."
+  },
+  {
+    question: "What are Core Web Vitals and how do they affect rankings?",
+    answer: "Core Web Vitals are a set of specific metrics that Google uses to measure the real-world user experience of a page. They include Largest Contentful Paint (LCP) — how fast the main content loads, Interaction to Next Paint (INP) — how quickly the page responds to user interactions, and Cumulative Layout Shift (CLS) — how visually stable the page is during loading. Since Google's Page Experience update, these metrics are confirmed ranking factors that can influence your position in search results."
+  },
+  {
+    question: "How do you audit a website's technical SEO health?",
+    answer: "We use a comprehensive toolkit including Screaming Frog SEO Spider, Sitebulb, Google Search Console, Google PageSpeed Insights, Chrome Lighthouse, Chrome DevTools, and Web.dev's measurement tools. Our 200+ point audit covers crawlability, indexing, site architecture, page speed, mobile usability, security, structured data, internationalization, and server configuration. Every issue is documented with screenshots, severity levels, and prioritized fix recommendations."
+  },
+  {
+    question: "Will technical SEO changes break my website?",
+    answer: "No — we follow strict change management protocols. All technical changes are first tested in a staging environment when possible. We implement changes incrementally, monitor crawl stats and traffic after each deployment, and maintain rollback plans for every modification. Our team coordinates closely with your developers to ensure zero downtime and no negative impact on existing functionality or rankings."
+  },
+  {
+    question: "How often should a technical SEO audit be performed?",
+    answer: "We recommend a comprehensive technical audit at least twice a year, with continuous monitoring in between. However, additional audits should be performed after major site changes — redesigns, migrations, CMS updates, or significant content additions. Our ongoing monitoring catches many issues in real-time through Google Search Console alerts, uptime monitoring, and automated crawl schedules, so critical problems are addressed immediately."
+  }
+];
+---
+
+<Layout title={title} description={description} keywords={keywords}>
+  <!-- Service Hero -->
+  <section class="service-hero">
+    <div class="hero-bg-effects">
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-grid-overlay"></div>
+      <div class="hero-code-rain">
+        <div class="code-line code-line-1">&lt;meta name="robots" content="index, follow"&gt;</div>
+        <div class="code-line code-line-2">&lt;link rel="canonical" href="..."&gt;</div>
+        <div class="code-line code-line-3">&#123;&quot;@type&quot;: &quot;WebPage&quot;, &quot;name&quot;: &quot;...&quot;&#125;</div>
+        <div class="code-line code-line-4">Cache-Control: max-age=31536000</div>
+        <div class="code-line code-line-5">Strict-Transport-Security: max-age=...</div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <span class="section-badge">⚙️ Technical SEO</span>
+      <h1 class="hero-title">
+        Technical <span class="gradient-text">SEO Expert</span>
+      </h1>
+      <p class="hero-subtitle">
+        The foundation of search success. We optimize the technical infrastructure of your website — 
+        site speed, crawlability, indexing, Core Web Vitals, and security — so search engines can 
+        find, understand, and rank your content at its full potential.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact" class="btn-primary">Get a Technical Audit</a>
+        <a href="#features" class="btn-secondary">See What We Fix ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">200+</span>
+          <span class="hero-stat-label">Audit Checkpoints</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">&lt;2s</span>
+          <span class="hero-stat-label">Target Load Time</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">99%</span>
+          <span class="hero-stat-label">CWV Pass Rate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Technical SEO -->
+  <section class="section" id="about">
+    <div class="section-header">
+      <span class="section-badge">📖 Understanding Technical SEO</span>
+      <h2 class="section-title">What is <span class="gradient-text">Technical SEO?</span></h2>
+    </div>
+    <div class="explanation-container">
+      <div class="explanation-card glass-card">
+        <div class="explanation-content">
+          <p>
+            <strong>Technical SEO</strong> is the process of optimizing your website's <em>infrastructure and backend</em> 
+            to help search engines crawl, index, and render your pages efficiently. It focuses on the non-content elements 
+            that directly impact how search engines discover and evaluate your site.
+          </p>
+          <p>
+            Think of technical SEO as the <strong>engine under the hood</strong>. Your content might be world-class, 
+            but if your site is slow, has crawl errors, serves insecure pages, or confuses Googlebot with duplicate content 
+            and broken redirect chains — your rankings will suffer. Technical optimization ensures the engine runs clean.
+          </p>
+          <p>
+            Modern technical SEO covers a wide spectrum: <strong>Core Web Vitals</strong> and page speed, 
+            <strong>crawl budget management</strong>, <strong>indexation controls</strong> (robots.txt, sitemaps, canonical tags), 
+            <strong>mobile-first optimization</strong>, <strong>structured data</strong>, <strong>HTTPS security</strong>, 
+            and <strong>server-side performance</strong>. When your technical foundation is solid, every other SEO effort 
+            you invest in delivers exponentially better results.
+          </p>
+        </div>
+        <div class="explanation-visual">
+          <div class="server-visual">
+            <div class="server-block">
+              <div class="server-row"><span class="server-led led-green"></span> Crawlability</div>
+              <div class="server-row"><span class="server-led led-green"></span> Indexing</div>
+              <div class="server-row"><span class="server-led led-green"></span> Speed</div>
+              <div class="server-row"><span class="server-led led-green"></span> Security</div>
+            </div>
+            <div class="server-status">All Systems Optimal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="section" id="features">
+    <div class="section-header">
+      <span class="section-badge">⚡ Our Services</span>
+      <h2 class="section-title">Complete <span class="gradient-text">Technical Optimization</span></h2>
+      <p class="section-description">Every technical aspect of your website, audited, optimized, and monitored for peak search performance.</p>
+    </div>
+    <div class="features-grid">
+      {features.map((feature) => (
+        <div class="feature-card card-3d">
+          <div class="icon-box">{feature.icon}</div>
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process Steps -->
+  <section class="section" id="process">
+    <div class="section-header">
+      <span class="section-badge">🛠️ Our Process</span>
+      <h2 class="section-title">How We <span class="gradient-text">Fix & Optimize</span></h2>
+      <p class="section-description">A methodical, zero-downtime approach to technical SEO that prioritizes impact and safety.</p>
+    </div>
+    <div class="process-steps">
+      {steps.map((step) => (
+        <div class="process-step glass-card">
+          <div class="step-number">{step.number}</div>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Technical Audit Checklist -->
+  <section class="section" id="checklist">
+    <div class="section-header">
+      <span class="section-badge">✅ Audit Checklist</span>
+      <h2 class="section-title">Technical SEO <span class="gradient-text">Audit Checklist</span></h2>
+      <p class="section-description">A glimpse into our 200+ point technical audit. Every item is checked, documented, and resolved.</p>
+    </div>
+    <div class="checklist-grid">
+      {checklist.map((group) => (
+        <div class="checklist-card glass-card card-3d">
+          <h3 class="checklist-category">{group.category}</h3>
+          <ul class="checklist-items">
+            {group.items.map((item) => (
+              <li class="checklist-item">
+                <span class="check-icon">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <span class="section-badge">❓ FAQ</span>
+      <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map((faq) => (
+        <div class="faq-item glass-card">
+          <button class="faq-question">
+            <span>{faq.question}</span>
+            <svg class="faq-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>{faq.answer}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-box glass-card">
+      <div class="cta-glow"></div>
+      <h2>Ready for a <span class="gradient-text">Technical Overhaul?</span></h2>
+      <p>
+        Uncover every technical issue holding your site back. Get a comprehensive 200+ point technical SEO audit 
+        with a prioritized roadmap — and start building the foundation for sustainable search dominance.
+      </p>
+      <div class="cta-actions">
+        <a href="/contact" class="btn-primary">Get Your Free Technical Audit →</a>
+        <a href="/services" class="btn-secondary">View All Services</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ===== HERO ===== */
+  .service-hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-effects {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation: orbFloat 10s ease-in-out infinite;
+  }
+
+  .hero-orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #6c5ce7, transparent 70%);
+    top: -150px;
+    right: -100px;
+  }
+
+  .hero-orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #00cec9, transparent 70%);
+    bottom: -100px;
+    left: -100px;
+    animation-delay: -5s;
+  }
+
+  .hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108, 92, 231, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108, 92, 231, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Code Rain Effect */
+  .hero-code-rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.06;
+  }
+
+  .code-line {
+    position: absolute;
+    white-space: nowrap;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: #00cec9;
+    animation: codeScroll 20s linear infinite;
+  }
+
+  .code-line-1 { top: 15%; left: -400px; animation-duration: 18s; }
+  .code-line-2 { top: 35%; left: -400px; animation-duration: 22s; animation-delay: -4s; }
+  .code-line-3 { top: 55%; left: -400px; animation-duration: 20s; animation-delay: -8s; }
+  .code-line-4 { top: 70%; left: -400px; animation-duration: 25s; animation-delay: -12s; }
+  .code-line-5 { top: 85%; left: -400px; animation-duration: 19s; animation-delay: -2s; }
+
+  @keyframes codeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 800px)); }
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(25px, -15px) scale(1.04); }
+    66% { transform: translate(-20px, 10px) scale(0.96); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .hero-stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-stat-label {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== EXPLANATION ===== */
+  .explanation-container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .explanation-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    padding: 3rem;
+    align-items: center;
+  }
+
+  .explanation-content p {
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
+
+  .explanation-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .explanation-content strong {
+    color: #ffffff;
+  }
+
+  .explanation-content em {
+    color: #00cec9;
+    font-style: normal;
+  }
+
+  .explanation-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Server Visual */
+  .server-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .server-block {
+    background: rgba(108, 92, 231, 0.08);
+    border: 1px solid rgba(108, 92, 231, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    min-width: 200px;
+  }
+
+  .server-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+  }
+
+  .server-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .led-green {
+    background: #00cec9;
+    box-shadow: 0 0 8px rgba(0, 206, 201, 0.6);
+    animation: ledBlink 2s ease-in-out infinite;
+  }
+
+  @keyframes ledBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .server-status {
+    font-size: 0.75rem;
+    color: #00cec9;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: 600;
+  }
+
+  /* ===== SECTION DESCRIPTION ===== */
+  .section-description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* ===== FEATURES GRID ===== */
+  .features-grid .feature-card h3 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .features-grid .feature-card p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  /* ===== PROCESS ===== */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .process-step {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-number {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.3;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .process-step h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .process-step p {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  /* ===== CHECKLIST ===== */
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .checklist-card {
+    padding: 2rem;
+  }
+
+  .checklist-category {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(108, 92, 231, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .checklist-category::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: linear-gradient(135deg, #6c5ce7, #00cec9);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .checklist-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .check-icon {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 206, 201, 0.15);
+    border: 1px solid rgba(0, 206, 201, 0.3);
+    border-radius: 6px;
+    color: #00cec9;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  /* ===== FAQ ===== */
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 2rem;
+  }
+
+  .faq-item {
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    gap: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  .faq-question:hover {
+    color: #00cec9;
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: #6c5ce7;
+  }
+
+  .faq-item.active .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+  }
+
+  .faq-answer p {
+    padding: 0 2rem 1.5rem;
+    color: rgba(255, 255, 255, 0.65);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    padding: 6rem 2rem;
+  }
+
+  .cta-box {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.25), rgba(0, 206, 201, 0.1), transparent 70%);
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: blur(60px);
+    pointer-events: none;
+  }
+
+  .cta-box h2 {
+    font-size: 2.2rem;
+    color: #ffffff;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-box p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .explanation-card {
+      grid-template-columns: 1fr;
+    }
+
+    .explanation-visual {
+      display: none;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+    }
+
+    .hero-stat-value {
+      font-size: 1.5rem;
+    }
+
+    .cta-box {
+      padding: 3rem 1.5rem;
+    }
+
+    .cta-box h2 {
+      font-size: 1.7rem;
+    }
+
+    .checklist-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const item = button.parentElement;
+      const isActive = item?.classList.contains('active');
+
+      document.querySelectorAll('.faq-item').forEach(faq => {
+        faq.classList.remove('active');
+      });
+
+      if (!isActive && item) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // 3D Card Tilt Effect
+  document.querySelectorAll('.card-3d').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const el = card as HTMLElement;
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / centerY * -8;
+      const rotateY = (x - centerX) / centerX * 8;
+
+      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      const el = card as HTMLElement;
+      el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+    });
+  });
+
+  // Scroll Reveal Animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-card, .process-step, .benefit-card, .checklist-card, .faq-item').forEach(el => {
+    el.classList.add('reveal-on-scroll');
+    observer.observe(el);
+  });
+</script>
+
+<style is:global>
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const title = "Privacy Policy — AR Digital";
+const description = "Learn how AR Digital collects, protects, and handles your personal and website data in compliance with international privacy laws.";
+---
+
+<Layout title={title} description={description}>
+  <section class="policy-hero">
+    <div class="container">
+      <span class="section-badge">Legal</span>
+      <h1 class="hero-title">Privacy <span class="gradient-text">Policy</span></h1>
+      <p class="hero-subtitle">Last updated: November 2026. Your privacy and client data confidentiality are our highest priorities.</p>
+    </div>
+  </section>
+
+  <section class="section policy-content-section">
+    <div class="container">
+      <div class="policy-card card-3d">
+        <div class="policy-block">
+          <h2>1. Introduction</h2>
+          <p>
+            AR Digital ("we", "our", or "us") provides professional search engine optimization (SEO), web development, vibe coding, and digital marketing services. This Privacy Policy details the types of information we collect through our website (<a href="/">ardigital.dev</a>) and how we use, safeguard, and respect that information.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h2>2. Information We Collect</h2>
+          <p>We only collect information directly provided by you or automatically collected when accessing our digital properties:</p>
+          <ul>
+            <li><strong>Direct Contact Data:</strong> Name, email address, phone number, website URL, and project specifications provided when you fill out our contact or audit request forms.</li>
+            <li><strong>Technical Website Data:</strong> Search Console, Google Analytics, or server log access explicitly granted by you for technical SEO audits or performance optimizations.</li>
+            <li><strong>Automated Analytics:</strong> Anonymous aggregated telemetry such as browser type, operating system, pages visited, and visit timestamps used strictly to analyze website performance.</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <h2>3. How We Use Your Information</h2>
+          <p>We utilize collected data solely for legitimate business operations:</p>
+          <ul>
+            <li>To prepare customized SEO audits, technical recommendations, and proposals.</li>
+            <li>To execute agreed contract milestones (keyword research, code refactoring, link building outreach).</li>
+            <li>To invoice and communicate regarding ongoing technical sprints.</li>
+            <li>We <strong>never sell, lease, or monetize</strong> your personal contact or proprietary client business data to third parties.</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <h2>4. Data Protection & Non-Disclosure</h2>
+          <p>
+            Any proprietary keyword data, backlink strategies, codebase repositories, or unpublished product details shared with AR Digital are treated as strictly confidential and protected under standard mutual non-disclosure practices.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h2>5. Cookies and Tracking</h2>
+          <p>
+            Our website uses minimal, privacy-friendly cookies necessary for site navigation and 3D visual rendering preferences. You can disable cookies at any time through your individual browser settings.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h2>6. Contact Us</h2>
+          <p>
+            If you have questions about this Privacy Policy or wish to request data deletion, contact us directly at <a href="mailto:privacy@ardigital.dev" class="gradient-text">privacy@ardigital.dev</a> or via our <a href="/contact">contact page</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .policy-hero {
+    padding: 160px 0 50px;
+    text-align: center;
+  }
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    margin: 16px 0;
+  }
+  .hero-subtitle {
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .policy-content-section {
+    padding-bottom: 120px;
+  }
+  .policy-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px;
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+  }
+  .policy-block {
+    margin-bottom: 36px;
+  }
+  .policy-block h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    color: var(--accent-light);
+  }
+  .policy-block p {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+  .policy-block ul {
+    list-style: disc;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+  .policy-block a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  @media (max-width: 768px) {
+    .policy-card {
+      padding: 30px 20px;
+    }
+  }
+</style>

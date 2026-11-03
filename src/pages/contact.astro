@@ -1,0 +1,536 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const pageTitle = "Contact AR Digital | Hire an SEO Expert & Web Developer";
+const pageDescription = "Ready to skyrocket your search rankings, build a high-performance 3D website, or execute a winning digital marketing campaign? Get in touch today for a free consultation.";
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <!-- Hero Section -->
+  <section class="contact-hero">
+    <div class="container">
+      <div class="contact-hero-content animate-fadeInUp">
+        <span class="section-badge">🚀 Let's Connect</span>
+        <h1 class="hero-title">
+          Ready to <span class="gradient-text">Dominate Search</span> & Scale Your Brand?
+        </h1>
+        <p class="hero-subtitle">
+          Whether you need high-impact SEO, technical audits, custom web development, or creative vibe coding — let's turn your vision into top rankings and exponential revenue.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Contact Section -->
+  <section class="section contact-section">
+    <div class="container">
+      <div class="contact-wrapper">
+        <!-- Contact Form Card -->
+        <div class="contact-card card-3d">
+          <div class="card-glow"></div>
+          <div class="form-header">
+            <h3>Send a Message</h3>
+            <p>Fill out the form below. We typically respond within 2-4 hours with a custom proposal or audit.</p>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="fullName" name="fullName" placeholder="Elon Musk" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Business Email <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <span class="input-icon">✉️</span>
+                  <input type="email" id="email" name="email" placeholder="elon@tesla.com" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="website">Website URL (Optional)</label>
+                <div class="input-wrapper">
+                  <span class="input-icon">🌐</span>
+                  <input type="url" id="website" name="website" placeholder="https://yourwebsite.com" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="service">Service Interested In <span class="required">*</span></label>
+                <div class="input-wrapper">
+                  <span class="input-icon">⚡</span>
+                  <select id="service" name="service" required>
+                    <option value="" disabled selected>Select a Service</option>
+                    <option value="on-page-seo">On-Page SEO Optimization</option>
+                    <option value="off-page-seo">Off-Page SEO & Backlinks</option>
+                    <option value="technical-seo">Technical SEO & Core Web Vitals</option>
+                    <option value="web-development">Modern Web Development (Astro/React)</option>
+                    <option value="vibe-coding">Vibe Coding & AI App Solutions</option>
+                    <option value="guest-posting">Premium Guest Posting Outreach</option>
+                    <option value="digital-marketing">Full-Service Digital Marketing</option>
+                    <option value="all-in-one">Complete All-in-One Growth Package</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="budget">Approximate Monthly Budget</label>
+              <div class="budget-options">
+                <label class="budget-pill">
+                  <input type="radio" name="budget" value="1k-3k" />
+                  <span>$1,000 - $3,000</span>
+                </label>
+                <label class="budget-pill">
+                  <input type="radio" name="budget" value="3k-5k" checked />
+                  <span>$3,000 - $5,000</span>
+                </label>
+                <label class="budget-pill">
+                  <input type="radio" name="budget" value="5k-10k" />
+                  <span>$5,000 - $10,000</span>
+                </label>
+                <label class="budget-pill">
+                  <input type="radio" name="budget" value="10k+" />
+                  <span>$10,000+</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details & Goals <span class="required">*</span></label>
+              <div class="input-wrapper">
+                <textarea id="message" name="message" rows="5" placeholder="Tell us about your project, current search traffic, target keywords, or website redesign needs..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+              <span>Send Consultation Request</span>
+              <span class="btn-arrow">→</span>
+            </button>
+
+            <div id="formSuccess" class="form-alert success" style="display: none;">
+              🎉 Thank you! Your inquiry has been received. Our team will review your website and reply within a few hours.
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Information & Quick Channels -->
+        <div class="contact-info-col">
+          <div class="info-card glass-card">
+            <div class="info-icon">⚡</div>
+            <div class="info-text">
+              <h4>Direct Email</h4>
+              <p>For urgent audits and direct client inquiries:</p>
+              <a href="mailto:contact@ardigital.dev" class="contact-link">contact@ardigital.dev</a>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <div class="info-icon">💬</div>
+            <div class="info-text">
+              <h4>Live Chat & Telegram</h4>
+              <p>Instant messaging for ongoing client sprints:</p>
+              <a href="https://t.me" target="_blank" rel="noopener noreferrer" class="contact-link">@ardigital_seo</a>
+            </div>
+          </div>
+
+          <div class="info-card glass-card">
+            <div class="info-icon">🌍</div>
+            <div class="info-text">
+              <h4>Global Availability</h4>
+              <p>Serving high-growth clients worldwide across US, UK, Europe, Australia, and Asia.</p>
+              <span class="availability-badge">● Accepting New Clients</span>
+            </div>
+          </div>
+
+          <!-- Quick FAQ in Contact -->
+          <div class="quick-faq glass-card">
+            <h3>What happens next?</h3>
+            <ul class="process-checklist">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Deep-Dive Audit</strong>
+                  <p>We review your website crawl health, backlink profile & rankings.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Strategy Roadmap</strong>
+                  <p>You get an actionable roadmap with prioritized high-ROI quick wins.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Sprint Execution</strong>
+                  <p>We launch the technical fixes, content, links, and code improvements.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-hero {
+    padding: 160px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .contact-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin: 20px 0 16px;
+    line-height: 1.15;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  .contact-section {
+    padding-top: 20px;
+    padding-bottom: 120px;
+  }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .contact-card {
+    padding: 44px;
+    border-radius: var(--radius-xl);
+    position: relative;
+    background: rgba(15, 15, 35, 0.9);
+    border: 1px solid rgba(108, 92, 231, 0.25);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .card-glow {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(108, 92, 231, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .form-header {
+    margin-bottom: 32px;
+  }
+
+  .form-header h3 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+  }
+
+  .form-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .required {
+    color: var(--neon-pink);
+  }
+
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 16px;
+    font-size: 1.1rem;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  .input-wrapper input,
+  .input-wrapper select,
+  .input-wrapper textarea {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+
+  .input-wrapper textarea {
+    padding-left: 16px;
+  }
+
+  .input-wrapper input:focus,
+  .input-wrapper select:focus,
+  .input-wrapper textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: rgba(0, 206, 201, 0.05);
+    box-shadow: 0 0 15px rgba(0, 206, 201, 0.25);
+  }
+
+  .input-wrapper select {
+    cursor: pointer;
+    background-color: #0f0f23;
+  }
+
+  .budget-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .budget-pill {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .budget-pill input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .budget-pill span {
+    display: block;
+    padding: 10px 12px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+  }
+
+  .budget-pill input:checked + span {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.3), rgba(0, 206, 201, 0.3));
+    border-color: var(--accent);
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .btn-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 16px;
+    font-size: 1.05rem;
+    margin-top: 8px;
+  }
+
+  .btn-arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .btn-submit:hover .btn-arrow {
+    transform: translateX(4px);
+  }
+
+  .form-alert {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .form-alert.success {
+    background: rgba(0, 184, 148, 0.15);
+    border: 1px solid var(--neon-green);
+    color: var(--accent-light);
+  }
+
+  /* Right column */
+  .contact-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info-card {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .info-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(108, 92, 231, 0.4);
+  }
+
+  .info-icon {
+    font-size: 1.8rem;
+  }
+
+  .info-text h4 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+
+  .info-text p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+  }
+
+  .contact-link {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+
+  .availability-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0, 184, 148, 0.15);
+    color: var(--accent-light);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(0, 184, 148, 0.3);
+  }
+
+  .quick-faq {
+    padding: 28px;
+    border-radius: var(--radius-md);
+  }
+
+  .quick-faq h3 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+  }
+
+  .process-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .process-checklist li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .process-checklist strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .process-checklist p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 900px) {
+    .contact-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+      padding: 28px 20px;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const successAlert = document.getElementById('formSuccess');
+  const submitBtn = document.getElementById('submitBtn');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (submitBtn) {
+      submitBtn.innerText = 'Transmitting...';
+      submitBtn.setAttribute('disabled', 'true');
+    }
+
+    setTimeout(() => {
+      form.reset();
+      if (submitBtn) {
+        submitBtn.innerText = 'Consultation Request Sent ✓';
+      }
+      if (successAlert) {
+        successAlert.style.display = 'block';
+      }
+    }, 800);
+  });
+</script>
