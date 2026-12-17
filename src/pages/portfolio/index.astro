@@ -1,0 +1,14 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Shot from '../../components/Shot.astro';
+import Cta from '../../components/Cta.astro';
+import { work } from '../../data/site';
+---
+<Layout title="Web Design Portfolio with Live Demo Websites" description="Open and test complete website designs for a bakery, a dental clinic, a home builder and a software company. Each one is live and responsive." crumbs={[['Work', '/portfolio']]}>
+  <section class="sub solo"><div><h1>Web design portfolio you can <span class="grad">open and try</span></h1><p class="lead" style="margin-bottom:0">Complete concept designs for four kinds of business. Hover to scroll through a page, or click to open it.</p></div></section>
+  <section class="band tight">
+    <h2 class="sr">Website designs</h2>
+    <div class="grid2" style="gap:24px">{work.map((w, i) => <div data-r style={`--d:${i % 2}`}><Shot w={w} /></div>)}</div>
+  </section>
+  <Cta />
+</Layout>

@@ -1,0 +1,276 @@
+export type Pair = [title: string, text: string];
+
+export interface Service {
+  slug: string;
+  name: string;
+  group: 'Get found' | 'Get built' | 'Get customers';
+  short: string;
+  tag: string;
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  workHeading: string;
+  work: Pair[];
+  stepsHeading: string;
+  steps: Pair[];
+  tableHeading: string;
+  tableHead: string[];
+  table: string[][];
+  faqs: Pair[];
+}
+
+export const services: Service[] = [
+  {
+    slug: 'technical-seo',
+    name: 'Technical SEO',
+    group: 'Get found',
+    short: 'Crawling, indexing, speed and schema, so nothing stops Google reading your site.',
+    tag: 'Crawling, speed and schema',
+    title: 'Technical SEO Services with a Fix-First Audit',
+    description: 'Find out what stops Google crawling and ranking your site. You get a technical SEO audit sorted by impact, then the fixes themselves.',
+    h1: 'Technical SEO services that fix what the audit finds',
+    lead: 'Most audits end as a PDF nobody opens. I find the crawl, index and speed faults, put them in order of impact, then fix them in your code.',
+    workHeading: 'Technical SEO work included',
+    work: [
+      ['Core Web Vitals', 'I trace slow loading, slow taps and layout jumps to the exact script, image or font that causes each one.'],
+      ['Crawling and robots.txt', 'Googlebot spends its time on pages that earn money, not on filters, parameters and dead ends.'],
+      ['Canonicals and duplicates', 'One address per page across parameters, pagination, trailing slashes and language versions.'],
+      ['XML sitemaps', 'Only live, indexable, canonical URLs, submitted in Search Console and kept current.'],
+      ['Structured data', 'JSON-LD for your organization, products, articles and breadcrumbs that matches the visible page.'],
+      ['Mobile rendering', 'Google indexes the mobile version, so I compare what it renders with what your desktop shows.'],
+      ['Redirects and HTTPS', 'Redirect chains, mixed content and missing HSTS headers are cleaned up in one pass.'],
+      ['JavaScript rendering', 'Key text, links and tags are in the HTML response, not waiting for a script to run.'],
+    ],
+    stepsHeading: 'From first crawl to verified fix',
+    steps: [
+      ['Crawl', 'I crawl the site with Screaming Frog and compare the result with Search Console and server logs.'],
+      ['Rank the faults', 'Each issue gets a severity, an effort estimate and the pages it affects.'],
+      ['Fix', 'I change the templates, headers and markup, on staging first when you have it.'],
+      ['Verify', 'I recrawl, request validation in Search Console and watch field data for regressions.'],
+    ],
+    tableHeading: 'Targets every page is checked against',
+    tableHead: ['Check', 'Target', 'Why it matters'],
+    table: [
+      ['Largest Contentful Paint', '2.5 s or less', 'The main content is visible quickly'],
+      ['Interaction to Next Paint', '200 ms or less', 'Taps and clicks respond at once'],
+      ['Cumulative Layout Shift', '0.1 or less', 'Nothing jumps while people read'],
+      ['Time to First Byte', '800 ms or less', 'The server is not holding the page back'],
+      ['Canonical', 'One, self-consistent', 'Signals collect on a single URL'],
+    ],
+    faqs: [
+      ['What does a technical SEO audit cover?', 'It covers crawling, indexing, canonicals, redirects, sitemaps, structured data, mobile rendering and Core Web Vitals. You receive a prioritized list with the affected URLs and the fix for each issue.'],
+      ['Do Core Web Vitals affect rankings?', 'Yes. Google uses Core Web Vitals in its ranking systems, although relevance matters more. The larger gain is usually commercial, because fewer people leave while a page loads.'],
+      ['How often does a site need a technical audit?', 'Twice a year suits most sites, plus one after any redesign, migration or CMS change. Monitoring in Search Console covers the months in between.'],
+      ['Can the fixes break my website?', 'Every change carries some risk, so fixes go through staging where it exists and ship in small batches. Each batch can be rolled back on its own.'],
+    ],
+  },
+  {
+    slug: 'on-page-seo',
+    name: 'On-page SEO',
+    group: 'Get found',
+    short: 'Titles, content, headings and internal links built around what people really search.',
+    tag: 'Titles, content and links',
+    title: 'On-Page SEO Services Mapped to Search Intent',
+    description: 'Give each page one job and the words to do it. On-page SEO covers keyword mapping, titles, content, internal links and schema markup.',
+    h1: 'On-page SEO services built on real search intent',
+    lead: 'Each page gets one clear job: one main query, the questions behind it, and a better answer than the pages ranking now.',
+    workHeading: 'On-page SEO work included',
+    work: [
+      ['Keyword mapping', 'Every target query is matched to one page, which stops your own pages competing with each other.'],
+      ['Titles and descriptions', 'Written to fit the space Google shows and to earn the click once they get there.'],
+      ['Heading structure', 'H1 to H3 in a logical order, so readers can scan and crawlers can follow the topic.'],
+      ['Content rewriting', 'Thin pages get first-hand detail, current data and an answer in the first lines.'],
+      ['Internal links', 'Strong pages pass authority to the ones that sell, with anchor text that describes the target.'],
+      ['Images', 'Modern formats, correct dimensions and alt text that describes the picture.'],
+      ['URL structure', 'Short, readable addresses, with redirects for anything that moves.'],
+      ['Schema markup', 'Structured data that matches what visitors can see on the page.'],
+    ],
+    stepsHeading: 'From keyword list to finished page',
+    steps: [
+      ['Study the results', 'I read the top 10 pages for your query and note what they answer and what they miss.'],
+      ['Map the site', 'Each query is assigned to a page. Overlaps are merged and gaps become a content plan.'],
+      ['Rewrite', 'Titles, headings, copy, links and markup are updated together, page by page.'],
+      ['Measure', 'Search Console shows which queries moved, and that decides the next round.'],
+    ],
+    tableHeading: 'Elements changed on a typical page',
+    tableHead: ['Element', 'Working range', 'Its job'],
+    table: [
+      ['Title tag', 'Under 60 characters', 'Wins the click in results'],
+      ['Meta description', '120 to 155 characters', 'Sells the page in two lines'],
+      ['H1', 'One per page', 'Confirms the visitor is in the right place'],
+      ['Internal links in', '3 or more', 'Shows the page matters'],
+      ['Alt text', 'Every informative image', 'Describes it for people and crawlers'],
+    ],
+    faqs: [
+      ['How long does on-page SEO take to work?', 'Early movement often appears 4 to 8 weeks after Google recrawls the pages. Competitive queries take longer, commonly 3 to 6 months, and depend on your site’s existing authority.'],
+      ['Do you improve existing pages or write new ones?', 'Both, starting with existing pages. Content that already ranks on page 2 usually moves faster than something new. New pages follow where the keyword map shows a gap.'],
+      ['Is keyword density still important?', 'No. Google understands synonyms and context, so repeating a phrase adds nothing. Covering the topic fully and answering the query early does far more.'],
+      ['Which tools do you use?', 'Search Console and Analytics provide your own data. Ahrefs or Semrush adds market data, and Screaming Frog checks the pages at scale.'],
+    ],
+  },
+  {
+    slug: 'off-page-seo',
+    name: 'Off-page SEO',
+    group: 'Get found',
+    short: 'Links, mentions and citations that make other sites vouch for yours.',
+    tag: 'Backlinks and digital PR',
+    title: 'Off-Page SEO Services, Links Checked by Hand',
+    description: 'Earn links and mentions from sites people really read. Off-page SEO covers backlink audits, digital PR, citations and manual outreach.',
+    h1: 'Off-page SEO services with every link checked by hand',
+    lead: 'Google trusts sites that other good sites mention. I earn those mentions with outreach, digital PR and content worth citing, and you see every one.',
+    workHeading: 'Off-page SEO work included',
+    work: [
+      ['Backlink audit', 'A clear view of who links to you, with which anchor text, and what looks unnatural.'],
+      ['Competitor gap', 'Sites that link to 2 or more of your competitors and not yet to you.'],
+      ['Digital PR', 'Original data, expert comment and stories that give journalists a reason to write.'],
+      ['Unlinked mentions', 'People already naming your brand are asked, politely, to add the link.'],
+      ['Local citations', 'The same name, address and phone number on every directory that matters.'],
+      ['Broken link outreach', 'Dead resources on relevant sites are replaced with your live, better version.'],
+    ],
+    stepsHeading: 'From backlink audit to earned link',
+    steps: [
+      ['Audit', 'I review your current links, anchors and referring domains against your competitors.'],
+      ['Plan', 'We agree which pages need authority and which sites are worth approaching.'],
+      ['Outreach', 'Every email is written for one editor. No bulk templates are sent in your name.'],
+      ['Report', 'You get live URLs, anchor text and link attributes each month.'],
+    ],
+    tableHeading: 'How a site is judged before outreach',
+    tableHead: ['Signal', 'Good sign', 'Reason to walk away'],
+    table: [
+      ['Topic', 'Covers your industry', 'Covers everything at once'],
+      ['Traffic', 'Steady search visits', 'A sudden drop to near zero'],
+      ['Outgoing links', 'Few, and editorial', 'Casino and loan anchors'],
+      ['Authors', 'Real people with profiles', 'Every post by “admin”'],
+    ],
+    faqs: [
+      ['How many backlinks does a page need?', 'No fixed number exists. It depends on the query, the pages already ranking and your current authority. One link from a relevant, trusted site is often worth more than dozens of weak ones.'],
+      ['Is link building safe?', 'Earned links are safe. Buying links that pass ranking credit breaks Google’s spam policies, so any paid placement carries a sponsored or nofollow attribute.'],
+      ['Do I need to disavow bad links?', 'Usually not. Google ignores most spam links by itself. A disavow file makes sense when you have a manual action or a history of bought links.'],
+      ['How long does off-page SEO take?', 'Plan for 3 to 6 months before rankings respond clearly. Outreach, publishing and recrawling each take time, and authority builds gradually.'],
+    ],
+  },
+  {
+    slug: 'guest-posting',
+    name: 'Guest posting',
+    group: 'Get found',
+    short: 'Well-written articles placed on relevant sites, with prices up front.',
+    tag: 'Articles on relevant sites',
+    title: 'Guest Posting Services from $149 per Article',
+    description: 'Put your expertise in front of readers on relevant DA 50+ sites. Guest posting covers outreach, writing and a placement report, from $149.',
+    h1: 'Guest posting services with writing included, from $149',
+    lead: 'I pitch the editors, write the article and report the live URL. You approve the site and the draft before anything is published.',
+    workHeading: 'What each guest post includes',
+    work: [
+      ['Site approval', 'You see the site, its topic and its traffic before I pitch, and you can say no.'],
+      ['Manual outreach', 'Each pitch is written for that publication and its readers.'],
+      ['An original article', 'Researched and written to the publication’s own style, then sent to you for review.'],
+      ['Natural anchors', 'Your brand or a plain description. Repeated exact-match anchors look manufactured.'],
+      ['Honest link labels', 'Paid placements use rel="sponsored" or nofollow, as Google asks.'],
+      ['A placement report', 'The live URL, anchor, link attribute and index status for each article.'],
+    ],
+    stepsHeading: 'From shortlist to live article',
+    steps: [
+      ['Shortlist', 'I collect sites your customers read and remove the ones built only to sell links.'],
+      ['Pitch', 'The editor gets two or three topic ideas that fill a gap on their site.'],
+      ['Write', 'You review the draft and request changes before it goes to the editor.'],
+      ['Publish', 'I check the live page and its links, then add it to your report.'],
+    ],
+    tableHeading: 'What a guest post can and cannot do',
+    tableHead: ['Goal', 'Guest posting', 'Better option'],
+    table: [
+      ['Reach new readers', 'Strong fit', 'None needed'],
+      ['Show expertise', 'Strong fit', 'None needed'],
+      ['Earn ranking credit', 'Only from links an editor gives freely', 'Digital PR'],
+      ['Rank this week', 'Poor fit', 'Paid search'],
+    ],
+    faqs: [
+      ['Is guest posting safe for SEO?', 'Yes, when the article helps readers and paid links are labelled. Google’s spam policies list bought links that pass ranking credit as link spam, so paid placements here are marked sponsored or nofollow.'],
+      ['Who writes the article?', 'I do, and writing is included in every package. You review the draft before it reaches the editor. You can also supply your own article if it fits the publication.'],
+      ['What does DA 50+ mean?', 'Domain Authority is a score from 1 to 100 made by Moz that estimates how strong a site’s link profile is. Google does not use it, so I check traffic and relevance as well.'],
+      ['Are the placements permanent?', 'Articles are placed with no end date, but the publisher controls their site. If one is removed, tell me and I contact the editor to restore or replace it.'],
+    ],
+  },
+  {
+    slug: 'web-development',
+    name: 'Web development',
+    group: 'Get built',
+    short: 'Custom sites in Astro, React, WordPress and Shopify that load fast and rank.',
+    tag: 'Astro, React, WordPress',
+    title: 'Web Development Services, SEO Built In from $999',
+    description: 'Get a fast custom website with SEO built in from day one. Web development in Astro, Next.js, WordPress and Shopify, from $999.',
+    h1: 'Web development services with SEO built in from day one',
+    lead: 'The person who designs your pages also knows how they rank. You get one build, with no second project later to make it fast and findable.',
+    workHeading: 'Websites and apps I build',
+    work: [
+      ['Business websites', 'Clear pages for what you sell, with a design made for you instead of a bought theme.'],
+      ['Online stores', 'Shopify and WooCommerce shops with clean category pages and a short checkout.'],
+      ['Landing pages', 'One offer, one action and nothing that slows the page down.'],
+      ['Web applications', 'Portals, dashboards and booking tools with React, Next.js and Node.js.'],
+      ['Headless CMS', 'Your team keeps editing in WordPress or Sanity while visitors get static pages.'],
+      ['Redesigns', 'A new site with every old URL mapped, so existing rankings move with you.'],
+    ],
+    stepsHeading: 'From first call to launch',
+    steps: [
+      ['Plan', 'We agree the pages, the queries they target and what a visitor can do on each one.'],
+      ['Design', 'You see real pages with real copy in the browser, on a phone and on a desktop.'],
+      ['Build', 'I work in small releases on a private link you can open at any time.'],
+      ['Launch', 'Redirects, analytics, sitemap and speed are checked before and after the switch.'],
+    ],
+    tableHeading: 'Which platform fits your project',
+    tableHead: ['Platform', 'Best for', 'Trade-off'],
+    table: [
+      ['Astro', 'Marketing sites, blogs, portfolios', 'Editors need a CMS added'],
+      ['Next.js', 'Apps with accounts and live data', 'More JavaScript to manage'],
+      ['WordPress', 'Teams that publish often', 'Needs regular updates'],
+      ['Shopify', 'Stores that want little upkeep', 'Monthly fee, fixed checkout'],
+    ],
+    faqs: [
+      ['How long does a website take to build?', 'A 5-page site takes about 2 to 4 weeks. A complex web application takes 8 to 16 weeks. Content is the most common delay, so we agree who writes what at the start.'],
+      ['Will a redesign hurt my rankings?', 'It can when URLs change without redirects or content disappears. I map every old address to its new one and keep the copy that already ranks.'],
+      ['Can I edit the site myself?', 'Yes. Each build can include a CMS, and I show you how to change text, images and posts. You do not need to touch code for everyday updates.'],
+      ['Is SEO included in the price?', 'Yes. Titles, headings, schema, sitemap, redirects and Core Web Vitals are part of every build. Ongoing content and link work is a separate service.'],
+    ],
+  },
+  {
+    slug: 'digital-marketing',
+    name: 'Digital marketing',
+    group: 'Get customers',
+    short: 'Search, ads, email and conversion work planned as one system.',
+    tag: 'Ads, email and reporting',
+    title: 'Digital Marketing Services with Monthly Reports',
+    description: 'Turn visits into enquiries with one connected plan. Digital marketing covers SEO, paid search, email and conversion, reported every month.',
+    h1: 'Digital marketing services that report leads, not likes',
+    lead: 'SEO, ads, email and landing pages work from one plan and one set of numbers: what came in, what it cost and what to change.',
+    workHeading: 'Digital marketing channels covered',
+    work: [
+      ['Paid search', 'Google and Microsoft Ads built around buying queries, with negative keywords from the first day.'],
+      ['Search and content', 'Pages and articles that keep bringing visitors after the ad budget stops.'],
+      ['Social media', 'A realistic posting plan for the one or two networks your customers use.'],
+      ['Email', 'Welcome, follow-up and win-back sequences for the people who already know you.'],
+      ['Conversion work', 'Clearer offers, shorter forms and A/B tests when traffic is high enough to trust them.'],
+      ['Analytics', 'GA4 and Looker Studio set up to count enquiries and sales, not only visits.'],
+    ],
+    stepsHeading: 'From first numbers to steady growth',
+    steps: [
+      ['Measure', 'I fix tracking first, because every later decision depends on it.'],
+      ['Choose', 'We pick the channels that suit your budget and leave the rest alone.'],
+      ['Run', 'Campaigns, pages and emails go live together with one message.'],
+      ['Adjust', 'Each month money moves from what is not working to what is.'],
+    ],
+    tableHeading: 'When each channel starts to pay',
+    tableHead: ['Channel', 'First signals', 'Good for'],
+    table: [
+      ['Paid search', 'First week or two', 'Immediate demand'],
+      ['Email', 'First month', 'Existing contacts'],
+      ['Social media', '1 to 2 months', 'Awareness and trust'],
+      ['SEO and content', '3 to 6 months', 'Lower cost per lead over time'],
+    ],
+    faqs: [
+      ['How much does digital marketing cost?', 'A budget of $2,000 to $5,000 a month is a realistic start for meaningful results. The right figure depends on your market, margins and number of channels, so you get a quote after a short call.'],
+      ['Can I choose only one service?', 'Yes. Many projects begin with one channel, usually search or ads. Others are added when the numbers show room to grow.'],
+      ['How are results reported?', 'You get a monthly report covering leads, cost per lead, sales where tracking allows it, and the next actions. The live dashboard stays open to you.'],
+      ['Do you work with small businesses?', 'Yes. A small budget works best on one channel and one offer. Spreading it across five channels rarely gives any of them a fair test.'],
+    ],
+  },
+];

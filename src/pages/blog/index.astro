@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Ui from '../../components/Ui.astro';
+import Cta from '../../components/Cta.astro';
+import { posts } from '../../data/site';
+---
+<Layout title="SEO and Web Development Blog, Practical Guides" description="Short, practical guides on technical SEO, title tags, site speed and web development. Each one solves a single problem you can check today." crumbs={[['Blog', '/blog']]}>
+  <section class="sub solo"><div><h1>SEO and web development guides that <span class="grad">fix one thing</span></h1><p class="lead" style="margin-bottom:0">Short reads with steps you can use on your own website today.</p></div></section>
+  <section class="band tight"><h2 class="sr">All guides</h2><div class="posts">{posts.map((p) => <a href={p.href} data-r><h3>{p.title}</h3><p>{p.summary}</p><span class="go"><Ui name="up" /></span></a>)}</div></section>
+  <Cta />
+</Layout>

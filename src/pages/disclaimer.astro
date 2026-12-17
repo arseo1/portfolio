@@ -1,105 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const title = "Disclaimer — AR Digital";
-const description = "Performance and earnings disclaimer regarding SEO rankings, search traffic growth, and digital marketing consulting services.";
 ---
-
-<Layout title={title} description={description}>
-  <section class="policy-hero">
-    <div class="container">
-      <span class="section-badge">Legal</span>
-      <h1 class="hero-title">SEO & Earnings <span class="gradient-text">Disclaimer</span></h1>
-      <p class="hero-subtitle">Transparency, integrity, and ethical standards behind our rankings methodology.</p>
-    </div>
-  </section>
-
-  <section class="section policy-content-section">
-    <div class="container">
-      <div class="policy-card card-3d">
-        <div class="policy-block">
-          <h2>1. General Information</h2>
-          <p>
-            The content, case studies, traffic statistics, and technical advice provided on <a href="/">ardigital.dev</a> are for educational and business informational purposes only. Every website, market niche, competition density, and historical backlink profile varies.
-          </p>
-        </div>
-
-        <div class="policy-block">
-          <h2>2. Search Engine Rankings Disclaimer</h2>
-          <p>
-            Search engines (such as Google, Bing, Yahoo, and DuckDuckGo) update their indexing and evaluation algorithms continuously. While AR Digital employs industry-leading white-hat techniques, Core Web Vitals optimization, semantic schema markup, and rigorous technical standards, <strong>no legitimate SEO agency or consultant can guarantee a permanent #1 position on Google</strong>, as search engines operate autonomously.
-          </p>
-        </div>
-
-        <div class="policy-block">
-          <h2>3. Case Studies & Client Results</h2>
-          <p>
-            Past performance case studies (such as +300% organic growth or sub-second Core Web Vitals score achievements) showcased across our portfolio represent real results achieved under specific client conditions, budgets, and implementation timeframes. They should not be considered guarantees for future projects without comparative domain audits.
-          </p>
-        </div>
-
-        <div class="policy-block">
-          <h2>4. Third-Party Links & Tools</h2>
-          <p>
-            Our website may mention or link to third-party tools (such as Google Search Console, Ahrefs, Semrush, Vercel, Astro, or GitHub). We do not control third-party service uptimes or policies.
-          </p>
-        </div>
-
-        <div class="policy-block">
-          <h2>5. Contact for Questions</h2>
-          <p>
-            For any questions or clarification regarding our technical disclaimers, please reach out via our <a href="/contact">contact page</a>.
-          </p>
-        </div>
-      </div>
+<Layout title="Disclaimer | AR Digital" description="Performance and earnings disclaimer regarding SEO rankings, search traffic growth, and digital marketing consulting services." crumbs={[['SEO and earnings disclaimer', '/disclaimer']]}>
+  <section class="sub solo" style="padding-bottom:40px"><div><h1>SEO and earnings disclaimer</h1><p class="lead" style="margin-bottom:0">What our numbers mean, and what nobody can promise.</p></div></section>
+  <section class="band tight">
+    <div class="prose">
+      <h2>General Information</h2>
+      <p>
+      The content, case studies, traffic statistics, and technical advice provided on <a href="/">ardigital.dev</a> are for educational and business informational purposes only. Every website, market niche, competition density, and historical backlink profile varies.
+      </p>
+      <h2>Search Engine Rankings Disclaimer</h2>
+      <p>
+      Search engines (such as Google, Bing, Yahoo, and DuckDuckGo) update their indexing and evaluation algorithms continuously. While AR Digital employs industry-leading white-hat techniques, Core Web Vitals optimization, semantic schema markup, and rigorous technical standards, <strong>no legitimate SEO agency or consultant can guarantee a permanent #1 position on Google</strong>, as search engines operate autonomously.
+      </p>
+      <h2>Case Studies & Client Results</h2>
+      <p>
+      Case studies on this site describe one project under its own conditions, budget and timeframe. Each states how its figures were measured. They are not a guarantee of the same result on another website.
+      </p>
+      <h2>Third-Party Links & Tools</h2>
+      <p>
+      Our website may mention or link to third-party tools (such as Google Search Console, Ahrefs, Semrush, Vercel, Astro, or GitHub). We do not control third-party service uptimes or policies.
+      </p>
+      <h2>Contact for Questions</h2>
+      <p>
+      For any questions or clarification regarding our technical disclaimers, please reach out via our <a href="/contact">contact page</a>.
+      </p>
     </div>
   </section>
 </Layout>
-
-<style>
-  .policy-hero {
-    padding: 160px 0 50px;
-    text-align: center;
-  }
-  .hero-title {
-    font-size: clamp(2.5rem, 5vw, 3.8rem);
-    margin: 16px 0;
-  }
-  .hero-subtitle {
-    color: var(--text-secondary);
-    max-width: 650px;
-    margin: 0 auto;
-  }
-  .policy-content-section {
-    padding-bottom: 120px;
-  }
-  .policy-card {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 50px;
-    background: var(--bg-card);
-    border-radius: var(--radius-xl);
-  }
-  .policy-block {
-    margin-bottom: 36px;
-  }
-  .policy-block h2 {
-    font-size: 1.5rem;
-    margin-bottom: 12px;
-    color: var(--accent-light);
-  }
-  .policy-block p {
-    margin-bottom: 12px;
-    font-size: 1.05rem;
-    line-height: 1.8;
-  }
-  .policy-block a {
-    color: var(--accent);
-    text-decoration: underline;
-  }
-  @media (max-width: 768px) {
-    .policy-card {
-      padding: 30px 20px;
-    }
-  }
-</style>

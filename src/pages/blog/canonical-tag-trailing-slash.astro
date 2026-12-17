@@ -1,0 +1,67 @@
+---
+import Article from '../../layouts/Article.astro';
+import { site } from '../../data/site';
+const abs = (p: string) => site.url + p;
+---
+<Article
+  title="Canonical Tag and Sitemap Mismatch: a Fix"
+  description="Find and fix canonical tags that disagree with your sitemap over a trailing slash. Includes a one-minute check and the Astro and Vercel settings."
+  h1="Fix canonical tags that disagree with your sitemap"
+  lead="One extra slash can tell Google two different things about the same page. This site did it on 14 pages."
+  date="2026-12-12" path="/blog/canonical-tag-trailing-slash"
+>
+  <p>Your canonical tag, your sitemap and your live address should all name the same URL, down to the last character. If the sitemap lists <code>/about</code> and the canonical says <code>/about/</code>, pick one form and make the other redirect to it.</p>
+  <p>That was the state of this website before its rebuild. The homepage was fine. All 14 other pages pointed Google at an address the server would not serve directly.</p>
+
+  <h2>What a trailing slash changes</h2>
+  <p>To a person, <code>/about</code> and <code>/about/</code> are the same page. To a crawler they are two URLs that happen to return the same content, and Google has to choose one to show.</p>
+  <p>It makes that choice from several signals. According to <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Google’s canonical documentation</a>, redirects and <code>rel="canonical"</code> are strong signals, while a sitemap entry is a weak one. The same page warns against naming different URLs through different methods.</p>
+
+  <h2>How the mismatch happened here</h2>
+  <p>Each part was reasonable alone. Together they disagreed:</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Where</th><th scope="col">Address it gave</th><th scope="col">Signal</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Canonical tag</th><td><code>/about/</code></td><td>Strong</td></tr>
+      <tr><th scope="row">Vercel redirect</th><td><code>/about</code></td><td>Strong</td></tr>
+      <tr><th scope="row">XML sitemap</th><td><code>/about</code></td><td>Weak</td></tr>
+      <tr><th scope="row">Internal links</th><td><code>/about</code></td><td>Helpful</td></tr>
+    </tbody>
+  </table></div>
+  <p>Astro builds <code>about/index.html</code> by default, so the path it reports ends in a slash. The layout copied that path into the canonical. Vercel was set to remove trailing slashes, so the canonical pointed at a URL that redirected straight back.</p>
+
+  <h2>Check your own site in a minute</h2>
+  <p>You need two commands and one page that is not the homepage. The first prints the canonical, and the second shows whether that address answers directly.</p>
+  <pre><code>{`curl -s https://example.com/about | grep -io '<link rel="canonical"[^>]*>'
+curl -sI https://example.com/about/ | head -n 3`}</code></pre>
+  <p>A healthy result has three parts:</p>
+  <ul>
+    <li><strong>Canonical:</strong> It matches the address in your browser exactly.</li>
+    <li><strong>Other version:</strong> It returns a 301 or 308 redirect, not a second 200.</li>
+    <li><strong>Sitemap:</strong> It lists the same form as the canonical.</li>
+  </ul>
+  <p>For the final word, use URL Inspection in Search Console. It shows the canonical you declared next to the one Google selected.</p>
+
+  <h2>The fix for Astro on Vercel</h2>
+  <p>Choose one form and set it in both places. This site uses no trailing slash, so Astro writes flat files and Vercel removes the slash from any request that has one.</p>
+  <pre><code>{`// astro.config.mjs
+export default defineConfig({
+  site: 'https://example.com',
+  trailingSlash: 'never',
+  build: { format: 'file' },
+});
+
+// vercel.json
+{ "cleanUrls": true, "trailingSlash": false }`}</code></pre>
+  <p>With flat files, some Astro versions include <code>.html</code> in the path during the build. Strip it before you write the canonical:</p>
+  <pre><code>{`const path = Astro.url.pathname
+  .replace(/\\.html$/, '')
+  .replace(/\\/(index)?$/, '') || '/';`}</code></pre>
+
+  <h2>Which version you should keep</h2>
+  <p>Keep the form that already has the most links and indexed pages. Neither one ranks better, so changing a healthy site from one to the other only creates redirects. On a new site, follow the default of your platform. WordPress uses a trailing slash, for example.</p>
+
+  <h2>Why it is worth fixing</h2>
+  <p>A slash rarely ruins a site. Google often works it out, which is why the fault survives for years. The cost is that you leave the choice to a guess, and your reports split one page across two addresses.</p>
+  <p>The repair takes minutes, and it belongs in any <a href={abs('/services/technical-seo')}>technical SEO</a> check. Once the address is settled, check your <a href={abs('/blog/title-tag-length')}>title tag length</a> next. If you would like AR Digital to check your canonicals, <a href={abs('/contact')}>send me the URL</a>.</p>
+</Article>

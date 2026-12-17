@@ -1,0 +1,84 @@
+// Runs on every page: menu, reveal on scroll, card spotlight.
+const root = document.documentElement;
+const burger = document.getElementById('burger')!;
+burger.addEventListener('click', () => burger.setAttribute('aria-expanded', String(root.classList.toggle('open'))));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { root.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+// Header: frosted once you scroll, hides while you scroll down, comes back when you scroll up. A gold line shows how far you are.
+const top = document.querySelector<HTMLElement>('.top')!;
+let last = scrollY, queued = false;
+const onScroll = () => {
+  queued = false;
+  const y = scrollY;
+  root.classList.toggle('scrolled', y > 30);
+  if (y > last + 4 && y > 500 && !root.classList.contains('open')) root.classList.add('down');
+  else if (y < last - 4 || y < 500) root.classList.remove('down');
+  last = y;
+  top.style.setProperty('--p', (y / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
+};
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+// Button and menu labels roll up on hover: wrap each label in two spans.
+document.querySelectorAll('.btn, .links > a, .has-menu > a').forEach((el) => {
+  for (const n of [...el.childNodes]) {
+    if (n.nodeType !== 3 || !n.textContent!.trim()) continue;
+    const outer = document.createElement('span'), inner = document.createElement('span');
+    outer.className = 'roll';
+    inner.textContent = n.textContent!.trim();
+    outer.append(inner);
+    n.replaceWith(outer);
+  }
+});
+
+// A gold line glides under the menu link you point at, and rests under the current page.
+const nav = document.getElementById('nav')!, glide = nav.querySelector<HTMLElement>('.glide')!;
+const items = [...nav.querySelectorAll<HTMLElement>(':scope > a, .has-menu > a')];
+const glideTo = (a?: HTMLElement) => {
+  if (!a) return glide.style.setProperty('--go', '0');
+  const r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+  glide.style.setProperty('--gx', `${r.left - n.left + 15}px`);
+  glide.style.setProperty('--gw', `${r.width - 30}px`);
+  glide.style.setProperty('--go', '1');
+};
+const rest = () => glideTo(items.find((a) => a.hasAttribute('aria-current')));
+items.forEach((a) => a.addEventListener('pointerenter', () => glideTo(a)));
+nav.addEventListener('pointerleave', rest);
+addEventListener('resize', rest);
+document.fonts.ready.then(() => setTimeout(rest, 900));
+nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) { root.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+}, { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('[data-r], .giant').forEach((el) => seen.observe(el));
+
+// Cards tilt in 3D under the pointer, with a light that follows it.
+if (matchMedia('(hover: hover)').matches) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pick = (t: EventTarget | null) => (t as Element | null)?.closest?.<HTMLElement>('.card') ?? null;
+  document.addEventListener('pointermove', (e) => {
+    const el = pick(e.target);
+    if (!el) return;
+    const box = el.getBoundingClientRect(), x = (e.clientX - box.left) / box.width - 0.5, y = (e.clientY - box.top) / box.height - 0.5;
+    el.style.setProperty('--x', `${e.clientX - box.left}px`);
+    el.style.setProperty('--y', `${e.clientY - box.top}px`);
+    if (still) return;
+    el.style.setProperty('--rx', `${(-y * 9).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${(x * 11).toFixed(2)}deg`);
+    el.classList.add('tilt');
+  }, { passive: true });
+  document.addEventListener('pointerout', (e) => {
+    const el = pick(e.target);
+    if (!el || el.contains(e.relatedTarget as Node)) return;
+    el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.classList.remove('tilt');
+  });
+}
+
+// Looping animations only run while they are on screen.
+const awake = new IntersectionObserver((entries) => { for (const e of entries) e.target.classList.toggle('asleep', !e.isIntersecting); }, { rootMargin: '80px' });
+document.querySelectorAll('.viz').forEach((el) => awake.observe(el));
+
+// Gold specks behind the dark sections, started once the page has settled.
+const stars = () => import('./stars').then((m) => m.startStars());
+if ('requestIdleCallback' in window) requestIdleCallback(stars, { timeout: 2500 }); else setTimeout(stars, 800);

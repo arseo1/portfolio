@@ -1,0 +1,13 @@
+---
+// The AR monogram. Its frame and letters draw themselves in gold when the page loads.
+import { site } from '../data/site';
+interface Props { sub?: string }
+const { sub = 'SEO and web developer' } = Astro.props;
+---
+<a class="logo" href="/">
+  <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+    <rect x="1" y="1" width="46" height="46" rx="3" pathLength="1" />
+    <path d="M11 35 18 13l7 22M13.600 27.500h8.800M29 35V13h5.500a5.750 5.750 0 0 1 0 11.500H29m5 0L39.500 35" pathLength="1" />
+  </svg>
+  <span class="word"><b>{site.person}</b><small>{sub}</small></span>
+</a>

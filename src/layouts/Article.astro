@@ -1,0 +1,14 @@
+---
+import Layout from './Layout.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+interface Props { title: string; description: string; h1: string; lead: string; date: string; path: string }
+const { title, description, h1, lead, date, path } = Astro.props;
+const schema = [{ '@type': 'BlogPosting', headline: h1, description, datePublished: date, dateModified: date, image: `${site.url}/og.png`, mainEntityOfPage: site.url + path, author: { '@id': `${site.url}/#person` }, publisher: { '@id': `${site.url}/#business` } }];
+const shown = new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Layout title={title} description={description} schema={schema} crumbs={[['Blog', '/blog'], [h1, path]]}>
+  <section class="sub solo" style="padding-bottom:40px"><div><p class="crumbs"><a href="/blog">Blog</a> / {site.person}, <time datetime={date}>{shown}</time></p><h1>{h1}</h1><p class="lead" style="margin-bottom:0">{lead}</p></div></section>
+  <section class="band tight"><article class="prose"><slot /></article></section>
+  <Cta />
+</Layout>

@@ -1,0 +1,11 @@
+---
+import Ui from './Ui.astro';
+import { site } from '../data/site';
+---
+<section class="end">
+  <h2>Let’s make you<br />easy to find</h2>
+  <div>
+    <p>Send me your website or your idea. I’ll tell you what I would do first and what it costs.</p>
+    <div class="row"><a class="btn" href="/contact">Start a project <Ui name="arrow" /></a><a class="btn alt" href={`mailto:${site.email}`}>{site.email}</a></div>
+  </div>
+</section>

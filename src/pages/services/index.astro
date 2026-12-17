@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Viz from '../../components/Viz.astro';
+import Cta from '../../components/Cta.astro';
+import Prices from '../../components/Prices.astro';
+import { services } from '../../data/services';
+import { webPackages } from '../../data/site';
+---
+<Layout title="SEO and Web Development Services with Prices" description="Compare six services in one place: technical, on-page and off-page SEO, guest posting, web development and digital marketing, with prices." crumbs={[['Services', '/services']]}>
+  <section class="sub solo"><div><h1>SEO and web development services with <span class="grad">clear prices</span></h1><p class="lead" style="margin-bottom:0">Choose the one thing you need, or let one person handle the website, the SEO and the marketing together.</p></div></section>
+  <section class="band tight">
+    <h2 class="sr">All services</h2>
+    <div class="grid2">{services.map((s, i) => <a class="card" href={`/services/${s.slug}`} data-r style={`--d:${i % 2};`}><Viz slug={s.slug} /><h3 style="margin-top:24px;font-size:1.9rem">{s.name}</h3><p>{s.short}</p></a>)}</div>
+  </section>
+  <section class="band tight" id="prices"><div class="title"><h2 data-r>Website <span class="grad">prices</span></h2></div><Prices packages={webPackages} service="web-development" /></section>
+  <Cta />
+</Layout>

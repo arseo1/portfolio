@@ -1,0 +1,53 @@
+---
+import { essentials, logo, total } from '../data/stack';
+import Ui from './Ui.astro';
+const groups = Object.entries(essentials);
+---
+<section class="band panel" id="stack">
+  <div class="kit">
+    <div class="kit-side">
+      <h2 data-r>The tools <span class="grad">I work with</span></h2>
+      <p data-r style="--d:1">The ones I use most. Choose a group to see what each tool does on your project.</p>
+      <div class="groups" role="tablist" aria-label="Tool groups" aria-orientation="vertical">
+        {groups.map(([name, g], i) => (
+          <button type="button" role="tab" id={`tab-${i}`} aria-controls={`set-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="g-name">{name}<i>{g.items.length}</i></span><span class="g-about">{g.about}</span>
+          </button>
+        ))}
+      </div>
+      <a class="btn alt" href="/tech-stack">See all {total} tools <Ui name="arrow" /></a>
+    </div>
+    <div class="kit-grid">
+      {groups.map(([, g], i) => (
+        <div class="set" id={`set-${i}`} role="tabpanel" aria-labelledby={`tab-${i}`} hidden={i > 0}>
+          <ul class="tools">{g.items.map(([name, use], n) => <li style={`--n:${n}`}><img src={logo(name)} alt="" width="56" height="56" loading="lazy" decoding="async" /><b>{name}</b><span>{use}</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#stack [role=tab]')];
+  const sets = [...document.querySelectorAll<HTMLElement>('#stack .set')];
+  const show = (n: number) => {
+    tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+    sets.forEach((s, i) => { s.hidden = i !== n; s.classList.toggle('flip', i === n); });
+    document.dispatchEvent(new Event('stack:show'));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', (e) => {
+      const step = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const n = (i + step + tabs.length) % tabs.length;
+      show(n); tabs[n].focus();
+    });
+  });
+  // The first group flips in when it comes into view.
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sets[0].classList.add('flip'); o.disconnect(); } }, { threshold: 0.2 }).observe(sets[0]);
+  // On a real graphics chip the logos become 3D balls once the section comes near.
+  import { realGpu, whenNear } from '../scripts/gpu';
+  const section = document.getElementById('stack')!;
+  whenNear(section, async () => { if (realGpu()) (await import('../scripts/balls')).startBalls(section); });
+</script>

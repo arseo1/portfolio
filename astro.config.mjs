@@ -1,5 +1,9 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  site: 'https://ardigital.dev',
+  // Matches vercel.json, so canonicals, the sitemap and live URLs all agree.
+  trailingSlash: 'never',
+  build: { format: 'file', inlineStylesheets: 'always' },
+});

@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import Ui from './Ui.astro';
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.png', { eager: true });
+const { w } = Astro.props;
+---
+<a class="shot" href={w.href} data-tone={w.tone}>
+  <div class="bar3"><i></i><i></i><i></i><span>{w.domain}</span></div><div class="view"><Image src={images[`../assets/work/${w.img}.png`].default} alt={`${w.name} website design, full page`} widths={[480, 800, 1180]} sizes="(max-width: 700px) 84vw, 760px" format="webp" quality={78} /></div>
+  <div class="meta"><div><h3>{w.name}</h3><p>{w.text}</p></div><span class="go"><Ui name="up" /></span></div>
+</a>

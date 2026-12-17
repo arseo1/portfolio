@@ -1,0 +1,61 @@
+---
+import Ui from './Ui.astro';
+---
+<section class="band panel" id="tester">
+  <div class="title"><h2 data-r>Preview your title <span class="grad">on Google</span></h2><p data-r style="--d:1">A free tool. Google cuts titles by pixel width, so type yours and see exactly where it ends.</p></div>
+  <div class="lab">
+    <form class="card" id="t-form">
+      <label for="t-url" style="margin-top:0">Website address</label>
+      <input class="fld" id="t-url" value="yourbusiness.com/services" spellcheck="false" autocomplete="off" />
+      <label for="t-title">Title <output id="t-title-out" for="t-title"></output></label>
+      <input class="fld" id="t-title" value="Emergency Plumber in Leeds, There in an Hour | Fixed Price Plumbing" autocomplete="off" />
+      <div class="meter"><i id="t-title-bar"></i></div>
+      <label for="t-desc">Description <output id="t-desc-out" for="t-desc"></output></label>
+      <textarea class="fld" id="t-desc" rows="3">Burst pipe or no hot water? A local plumber reaches you within the hour. Fixed prices, no call-out fee.</textarea>
+      <div class="meter"><i id="t-desc-bar"></i></div>
+      <button class="btn" type="button" id="t-copy">Copy the HTML</button>
+    </form>
+    <div class="serp">
+      <div class="q"><Ui name="search" /> emergency plumber leeds</div>
+      <div><p class="u" id="r-url">yourbusiness.com › services</p><p class="t" id="r-title">Emergency Plumber in Leeds, There in an Hour | Fixed Price ...</p><p class="d" id="r-desc">Burst pipe or no hot water? A local plumber reaches you within the hour. Fixed prices, no call-out fee.</p></div>
+      <div class="fake" aria-hidden="true"><i></i><i></i><i style="width:92%"></i></div>
+      <div class="fake" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></div>
+    </div>
+  </div>
+</section>
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const ctx = document.createElement('canvas').getContext('2d')!;
+  const width = (t: string, font: string) => { ctx.font = font; return ctx.measureText(t).width; };
+  function cut(text: string, font: string, max: number) {
+    if (width(text, font) <= max) return text;
+    let s = text;
+    while (s && width(s + ' ...', font) > max) s = s.slice(0, s.lastIndexOf(' ') > 0 ? s.lastIndexOf(' ') : -1);
+    return s + ' ...';
+  }
+  function field(name: string, font: string, max: number) {
+    const value = $<HTMLInputElement>('t-' + name).value.trim(), px = Math.round(width(value, font)), over = px > max;
+    $('t-' + name + '-out').textContent = !value ? 'Empty' : over ? `${px - max} px too long` : `${px} of ${max} px`;
+    const bar = $('t-' + name + '-bar');
+    bar.style.scale = `${Math.min(1, px / max)} 1`;
+    bar.toggleAttribute('data-over', over);
+    $('r-' + name).textContent = cut(value, font, max) || (name === 'title' ? 'Your title' : 'Your description');
+  }
+  const update = () => {
+    field('title', '20px Arial', 580);
+    field('desc', '14px Arial', 920);
+    $('r-url').textContent = $<HTMLInputElement>('t-url').value.replace(/^https?:\/\//, '').split('/').filter(Boolean).join(' › ') || 'yourbusiness.com';
+  };
+  $('t-form').addEventListener('input', update);
+  $('t-form').addEventListener('submit', (e) => e.preventDefault());
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  $('t-copy').addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLElement;
+    try {
+      await navigator.clipboard.writeText(`<title>${esc($<HTMLInputElement>('t-title').value)}</title>\n<meta name="description" content="${esc($<HTMLInputElement>('t-desc').value)}">`);
+      b.textContent = 'Copied';
+    } catch { b.textContent = 'Your browser blocked copying'; }
+    setTimeout(() => (b.textContent = 'Copy the HTML'), 2000);
+  });
+  update();
+</script>

@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Ui from '../../components/Ui.astro';
+import Viz from '../../components/Viz.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import Prices from '../../components/Prices.astro';
+import { services, type Service } from '../../data/services';
+import { site, webPackages, postPackages } from '../../data/site';
+
+export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+const { s } = Astro.props as { s: Service };
+const packages = s.slug === 'web-development' ? webPackages : s.slug === 'guest-posting' ? postPackages : null;
+const others = services.filter((o) => o.slug !== s.slug);
+const related = [...others.filter((o) => o.group === s.group), ...others.filter((o) => o.group !== s.group)].slice(0, 3);
+const schema = [
+  { '@type': 'Service', name: s.name, serviceType: s.name, description: s.description, url: `${site.url}/services/${s.slug}`, provider: { '@id': `${site.url}/#business` } },
+  { '@type': 'FAQPage', mainEntity: s.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Layout title={s.title} description={s.description} schema={schema} crumbs={[['Services', '/services'], [s.name, `/services/${s.slug}`]]}>
+  <section class="sub">
+    <div>
+      <p class="crumbs"><a href="/services">Services</a> / {s.name}</p>
+      <h1>{s.h1}</h1>
+      <p class="lead">{s.lead}</p>
+      <div class="row"><a class="btn" href={`/contact?service=${s.slug}`}>Get a quote <Ui name="arrow" /></a>{packages && <a class="btn alt" href="#prices">See prices</a>}</div>
+    </div>
+    <Viz slug={s.slug} />
+  </section>
+  <section class="band tight">
+    <div class="title"><h2 data-r>{s.workHeading}</h2></div>
+    <div class={s.work.length === 8 ? 'grid2' : 'grid3'}>{s.work.map(([t, d], i) => <div class="card" data-r style={`--d:${i % 3}`}><h3>{t}</h3><p>{d}</p></div>)}</div>
+  </section>
+  <section class="band panel">
+    <div class="title"><h2 data-r>{s.stepsHeading}</h2></div>
+    <div class="grid2">{s.steps.map(([t, d], i) => <div class="card" data-r style={`--d:${i % 2};padding:36px`}><h3 style="font-size:2rem">{t}</h3><p>{d}</p></div>)}</div>
+  </section>
+  <section class="band">
+    <div class="title"><h2 data-r>{s.tableHeading}</h2></div>
+    <div class="scroll" data-r tabindex="0" role="region" aria-label={s.tableHeading}>
+      <table>
+        <thead><tr>{s.tableHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{s.table.map(([a, ...rest]) => <tr><th scope="row">{a}</th>{rest.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  {packages && <section class="band tight" id="prices"><div class="title"><h2 data-r>{s.name} <span class="grad">prices</span></h2></div><Prices packages={packages} service={s.slug} /></section>}
+  <Faq items={s.faqs} />
+  <section class="band tight">
+    <div class="title"><h2 data-r>Works well with</h2></div>
+    <div class="grid3">{related.map((o, i) => <a class="card" href={`/services/${o.slug}`} data-r style={`--d:${i}`}><span class="ico"><Ui name={o.slug} /></span><h3>{o.name}</h3><p>{o.short}</p></a>)}</div>
+  </section>
+  <Cta />
+</Layout>
