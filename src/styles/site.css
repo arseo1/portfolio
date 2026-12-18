@@ -759,50 +759,53 @@ h2 { font-size: clamp(2.3rem, 4.6vw, 4.5rem); line-height: 1; }
 .end-card .btn:hover { background: #2a2214; }
 .end-card .btn.alt:hover { background: rgb(23 19 11 / 0.08); }
 
-/* ---------- Opening: your result climbs the search results from #100 to #1 ---------- */
-.intro { --e: 0; --k: 0; --rh: clamp(66px, 9.6vh, 92px); position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; color: var(--ink); cursor: pointer; }
-/* Two halves of the curtain: they part when the climb is done. */
-.intro::before, .intro::after { content: ''; position: absolute; left: 0; right: 0; height: 50.5%; z-index: -1; background: radial-gradient(ellipse 80% 120% at 50% 100%, #221a0e, #0b0a08 70%); transition: translate 1.1s cubic-bezier(0.76, 0, 0.24, 1); }
-.intro::before { top: 0; }
-.intro::after { bottom: 0; background: radial-gradient(ellipse 80% 120% at 50% 0%, #221a0e, #0b0a08 70%); }
-.intro.out::before { translate: 0 -100%; }
-.intro.out::after { translate: 0 100%; }
-.intro.out { pointer-events: none; }
-.inum { position: absolute; inset: auto 0 -0.12em; z-index: 0; text-align: center; font-family: 'Clash Grotesk', sans-serif; font-weight: 600; font-size: min(52vw, 70vh); line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; color: transparent; -webkit-text-stroke: 1.5px rgb(230 194 122 / calc(0.12 + var(--e) * 0.22)); background: linear-gradient(0deg, rgb(230 194 122 / 0.12) calc(var(--e) * 100%), transparent calc(var(--e) * 100%)); -webkit-background-clip: text; background-clip: text; transition: opacity 0.5s; }
-.intro.out .inum { opacity: 0; }
-.intro-in { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(16px, 2.6vh, 26px); width: min(760px, 90vw); transition: opacity 0.45s, scale 0.9s var(--ease); }
-.intro.out .intro-in { opacity: 0; scale: 1.12; }
-.intro .q { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 16px 24px; border-radius: 999px; background: #f7f2e8; color: #202124; font: 500 clamp(1.05rem, 1.4vw, 1.2rem)/1.2 'Satoshi', sans-serif; box-shadow: 0 20px 50px -20px rgb(230 194 122 / 0.45); }
-.intro .q svg { width: 20px; flex: none; fill: none; stroke: #7d5710; stroke-width: 2.2; stroke-linecap: round; }
-.intro .q i { width: 2px; height: 1.2em; margin-left: -10px; background: #7d5710; animation: blink 0.9s steps(1) infinite; }
+/* ---------- Opening: the AR mark draws itself, a rank gauge counts #100 to #1, then a gold portal opens on the hero ---------- */
+@property --hole { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.intro { --hole: 0px; --g: min(400px, 46vh, 72vw); position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse 70% 60% at 50% 50%, #1e170c, #0b0a08 70%); color: var(--ink); cursor: pointer;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px)); mask: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px)); transition: --hole 1.15s cubic-bezier(0.7, 0, 0.25, 1); }
+.intro.out { --hole: 150vmax; pointer-events: none; }
+.portal { position: absolute; left: 50%; top: 50%; width: calc(var(--hole) * 2 + 8px); height: calc(var(--hole) * 2 + 8px); translate: -50% -50%; border-radius: 50%; border: 2px solid #f3d38c; box-shadow: 0 0 40px 8px rgb(230 180 80 / 0.55), inset 0 0 40px 4px rgb(230 180 80 / 0.4); opacity: 0; pointer-events: none; }
+.intro.out .portal { opacity: 1; }
+.intro-in { position: relative; display: grid; justify-items: center; gap: 26px; transition: opacity 0.35s, scale 0.6s var(--ease); }
+.intro.out .intro-in { opacity: 0; scale: 1.2; }
+/* 1. The AR mark draws itself in the middle, then lifts above the gauge. */
+.imark { position: absolute; left: 50%; top: calc(var(--g) / 2); width: 70px; height: 70px; overflow: visible; fill: none; stroke: #e6c27a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; z-index: 2; transform: translate(-50%, -50%) scale(1.7); transition: transform 0.75s var(--ease); filter: drop-shadow(0 0 12px rgb(230 180 80 / 0.5)); }
+.imark rect { animation: draw 0.8s var(--ease) both; }
+.imark path { stroke-width: 2.6; animation: draw 0.9s 0.15s var(--ease) both; }
+.intro.p2 .imark { transform: translate(-50%, calc(-50% - var(--g) / 2 - 64px)) scale(0.8); }
+/* 2. The gauge: ticks light up as the counter rolls down. */
+.gauge { position: relative; width: var(--g); aspect-ratio: 1; opacity: 0; scale: 0.7; transition: opacity 0.6s, scale 0.8s var(--ease); }
+.intro.p2 .gauge { opacity: 1; scale: 1; }
+.gauge svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: filter 0.5s; }
+.ticks line { stroke: rgb(230 194 122 / 0.22); stroke-width: 2; stroke-linecap: round; transition: stroke 0.2s; }
+.ticks line.lit { stroke: #f3d38c; }
+.gtrack { fill: none; stroke: rgb(230 194 122 / 0.12); stroke-width: 6; }
+.gfill { fill: none; stroke: url(#none); stroke: #e6c27a; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: 150px 150px; filter: drop-shadow(0 0 8px rgb(230 180 80 / 0.7)); }
+.gdash { fill: rgb(230 194 122 / 0.03); stroke: rgb(230 194 122 / 0.3); stroke-width: 1; stroke-dasharray: 2 7; transform-origin: 150px 150px; animation: gspin 14s linear infinite; }
+@keyframes gspin { to { rotate: 360deg; } }
+.ctr { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; }
+.ctr small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--soft); }
+.odo { display: flex; align-items: flex-start; margin: 0; height: 1.1em; overflow: hidden; font-family: 'Clash Grotesk', sans-serif; font-weight: 600; font-size: calc(var(--g) * 0.3); line-height: 1.1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: #f3d38c; }
+.odo .col { --w: 1; display: block; width: calc(var(--w) * 0.6em); height: 1.1em; overflow: hidden; opacity: var(--w); }
+.odo .strip { display: grid; will-change: transform; }
+.odo b { display: block; height: 1.1em; font-weight: inherit; background: linear-gradient(180deg, #fbeecb, #d3a657 60%, #a87620); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ctr em { font-style: normal; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); min-height: 1.2em; }
+.ctr em.in { animation: capin 0.45s var(--ease); }
+@keyframes capin { from { opacity: 0; translate: 0 8px; } }
+/* 3. At #1 the gauge flashes and sparks fly out. */
+.intro.top1 .gauge svg { filter: drop-shadow(0 0 24px rgb(240 190 90 / 0.8)); }
+.intro.top1 .odo { animation: rank1 0.6s var(--ease); }
+@keyframes rank1 { 0% { scale: 1.25; } 100% { scale: 1; } }
+.sparks { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.sparks i { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #ffe7a8; box-shadow: 0 0 10px 2px rgb(240 190 90 / 0.8); opacity: 0; }
+.intro.top1 .sparks i { animation: spark 0.9s var(--d) cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes spark { from { transform: rotate(var(--a)) translateX(calc(var(--g) * 0.42)) scale(1); opacity: 1; } to { transform: rotate(var(--a)) translateX(calc(var(--g) * 0.85)) scale(0.2); opacity: 0; } }
+.iq { display: flex; align-items: center; gap: 10px; min-width: min(360px, 80vw); margin: 0; padding: 11px 18px; border-radius: 999px; background: rgb(247 242 232 / 0.06); border: 1px solid rgb(230 194 122 / 0.25); color: var(--ink); font-size: 0.95rem; opacity: 0; transition: opacity 0.5s 0.2s; }
+.intro.p2 .iq { opacity: 1; }
+.iq svg { width: 17px; flex: none; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; }
+.iq i { width: 2px; height: 1.1em; margin-left: -8px; background: var(--accent); animation: blink 0.9s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-/* The results window: other results stream down while your result rises to the top slot. */
-.run { position: relative; width: 100%; height: calc(var(--rh) * 5); overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 10%, #000 80%, transparent); mask: linear-gradient(transparent, #000 10%, #000 80%, transparent); }
-.rows { position: absolute; inset: 0 0 auto; transform: translateY(calc(var(--rh) * (-9 + var(--e) * 10.6))); filter: blur(calc((1 - var(--e)) * var(--e) * 6px)); }
-.r0 { display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 14px; row-gap: 9px; align-content: center; height: var(--rh); padding: 0 18px; border-bottom: 1px solid rgb(247 242 232 / 0.06); }
-.r0 i { grid-row: 1 / 3; width: 28px; height: 28px; border-radius: 50%; background: rgb(247 242 232 / 0.1); align-self: center; }
-.r0 b { height: 11px; width: var(--w); border-radius: 6px; background: rgb(247 242 232 / 0.2); }
-.r0 s { height: 8px; width: calc(var(--w) + 12%); max-width: 100%; border-radius: 6px; background: rgb(247 242 232 / 0.08); }
-.mine { position: absolute; left: 0; right: 0; top: calc(var(--rh) * 0.6); transform: translateY(calc((1 - var(--e)) * var(--rh) * 3.3)); z-index: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; height: calc(var(--rh) - 8px); padding: 0 18px 0 10px; border-radius: 10px; background: #f7f2e8; color: #17130b; text-align: left; box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(230 194 122 / 0.5); transition: box-shadow 0.5s, scale 0.6s var(--ease), background 0.5s; }
-.mine em { display: flex; align-items: center; justify-content: center; min-width: 58px; height: 46px; padding: 0 8px; border-radius: 8px; font: 600 1.35rem/1 'Clash Grotesk', sans-serif; font-style: normal; font-variant-numeric: tabular-nums; background: #17130b; color: #f3dca4; }
-.mine small { display: block; font-size: 0.72rem; color: #5f6368; }
-.intro .eye { margin: 0 0 -4px; }
-.intro .eye::after { content: ''; width: 34px; height: 1px; background: currentColor; }
-.mine strong { display: block; margin: 2px 0 1px; font: 600 clamp(1rem, 1.5vw, 1.2rem)/1.2 'Satoshi', sans-serif; color: #1a0dab; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mine p { margin: 0; font-size: 0.78rem; color: #4d5156; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.intro.top1 .mine { scale: 1.04; background: linear-gradient(115deg, #e9c983, #fbeecb 45%, #e2bb6c); box-shadow: 0 30px 70px -20px rgb(230 180 80 / 0.7), 0 0 0 1px #e6c27a; }
-.intro.top1 .mine em { animation: stamp 0.5s var(--ease); }
-.intro.top1 .mine strong { color: #17130b; }
-@keyframes stamp { 0% { scale: 1.6; } 100% { scale: 1; } }
-.intro .steps { display: flex; gap: clamp(14px, 3vw, 34px); margin: 0; padding: 0; list-style: none; font-size: 0.86rem; font-weight: 600; letter-spacing: 0.08em; color: rgb(247 242 232 / 0.35); }
-.intro .steps li { display: flex; align-items: center; gap: 8px; transition: color 0.4s; }
-.intro .steps li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; transition: background 0.4s, box-shadow 0.4s; }
-.intro .steps li.ok { color: var(--accent); }
-.intro .steps li.ok::before { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.ibar { position: absolute; left: 0; top: 50%; height: 1px; width: 100%; background: linear-gradient(90deg, transparent, #f6dfa4, transparent); transform: scaleX(var(--k)); opacity: 0.5; z-index: -1; transition: opacity 0.3s; }
-.intro.out .ibar { opacity: 0; }
-@media (max-width: 600px) { .intro { --rh: 66px; } .mine p { display: none; } .mine em { min-width: 50px; height: 40px; font-size: 1.15rem; } .intro .steps { font-size: 0.72rem; } }
-/* The hero waits behind the intro, then plays its entrance as the curtain parts. */
+/* The hero waits behind the intro, then plays its entrance as the portal opens. */
 .intro-on .hero *, .intro-on .top, .intro-on .top * { animation-play-state: paused !important; }
 .intro-on body { overflow: hidden; }
 
@@ -1040,3 +1043,7 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, .prose a:hover { color: var
 @media (max-width: 600px) { .orb-wrap .orb.orb-js { height: calc(var(--s) * 0.76); } }
 .cd { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: radial-gradient(circle, #fff 0 22%, #f0b545 48%, rgb(233 170 60 / 0) 72%); box-shadow: 0 0 18px 5px rgb(222 155 40 / 0.55); }
 .cd:not([style*="--j:0"]) { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: radial-gradient(circle, #f6d58c, rgb(222 160 50 / 0.2) 70%); }
+
+/* Orbit contrast: firmer discs with a gold edge on ivory. */
+.orb-wrap .chip { background: rgb(255 255 255 / 0.9); border: 1px solid rgb(125 87 16 / 0.32); box-shadow: 0 8px 18px -10px rgb(60 40 8 / 0.55); }
+.oring { opacity: 0.75; } .ofront .oring { opacity: 0.9; }

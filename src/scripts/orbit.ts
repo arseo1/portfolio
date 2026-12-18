@@ -42,7 +42,7 @@ export function startOrbits() {
       const x0 = R * Math.cos(th), y0 = R * k * Math.sin(th), d = Math.sin(th);
       const x = x0 * cs - y0 * sn, y = x0 * sn + y0 * cs, f = (d + 1) / 2;
       el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${((0.8 + 0.32 * f) * extra).toFixed(3)})`;
-      el.style.opacity = (0.45 + 0.55 * f).toFixed(2);
+      el.style.opacity = (0.82 + 0.18 * f).toFixed(2);
       return d < 0 ? 10 + Math.round((d + 1) * 39) : 60 + Math.round(d * 39);
     };
 

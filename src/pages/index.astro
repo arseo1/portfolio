@@ -104,17 +104,25 @@ const floating: [string, string | null, number, number][] = [
 ---
 <Layout title="Abdul Rehman, Web Designer and SEO Expert, 120+ Projects" description="I design fast websites and rank them on Google Search, Maps and AI answers. 2 years of hands-on SEO, 120+ projects and a free review to start." schema={schema}>
   <div class="intro" id="intro" aria-hidden="true">
-    <b class="inum">#1</b>
+    <i class="portal"></i>
     <div class="intro-in">
-      <p class="eye">Ranking your website</p>
-      <p class="q"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span id="iq"></span><i></i></p>
-      <div class="run">
-        <div class="rows">{Array.from({ length: 14 }, (_, i) => <div class="r0" style={`--w:${55 + ((i * 37) % 40)}%`}><i></i><b></b><s></s></div>)}</div>
-        <div class="mine"><em>#<span id="ipos">100</span></em><div><small>AR Digital › SEO and web design</small><strong>Abdul Rehman, Web Designer and SEO Expert</strong><p>I design fast websites and rank them on Google Search, Maps and AI answers.</p></div></div>
+      <svg class="imark" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="3" pathLength="1" /><path d="M11 35 18 13l7 22M13.600 27.500h8.800M29 35V13h5.500a5.750 5.750 0 0 1 0 11.500H29m5 0L39.500 35" pathLength="1" /></svg>
+      <div class="gauge">
+        <svg viewBox="0 0 300 300">
+          <g class="ticks">{Array.from({ length: 60 }, (_, i) => <line x1="150" y1="10" x2="150" y2={i % 5 ? 18 : 26} transform={`rotate(${i * 6} 150 150)`} />)}</g>
+          <circle class="gtrack" cx="150" cy="150" r="122" />
+          <circle class="gfill" cx="150" cy="150" r="122" pathLength="1" />
+          <circle class="gdash" cx="150" cy="150" r="104" />
+        </svg>
+        <div class="ctr">
+          <small>Google position</small>
+          <p class="odo">#<span class="col" data-p="100"><span class="strip">{Array.from({ length: 11 }, (_, d) => <b>{d % 10}</b>)}</span></span><span class="col" data-p="10"><span class="strip">{Array.from({ length: 11 }, (_, d) => <b>{d % 10}</b>)}</span></span><span class="col" data-p="1"><span class="strip">{Array.from({ length: 11 }, (_, d) => <b>{d % 10}</b>)}</span></span></p>
+          <em id="icap">Crawling your site</em>
+        </div>
+        <div class="sparks">{Array.from({ length: 20 }, (_, i) => <i style={`--a:${i * 18 + (i % 3) * 5}deg;--d:${(i % 4) * 40}ms`}></i>)}</div>
       </div>
-      <ol class="steps"><li>Crawled</li><li>Indexed</li><li>Ranked #1</li></ol>
+      <p class="iq"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span id="iq"></span><i></i></p>
     </div>
-    <i class="ibar"></i>
   </div>
   <script is:inline>
     (function () {
@@ -123,27 +131,35 @@ const floating: [string, string | null, number, number][] = [
       try { skip = !force && (skip || sessionStorage.getItem('intro') === '1'); sessionStorage.setItem('intro', '1'); } catch (e) {}
       if (skip) { el.remove(); return; }
       r.classList.add('intro-on');
-      var q = 'web designer and SEO expert', iq = document.getElementById('iq'), pos = document.getElementById('ipos'), steps = el.querySelectorAll('.steps li');
-      var t0 = 0, T = 3300, out = false;
+      var q = 'web designer and SEO expert', iq = document.getElementById('iq'), cap = document.getElementById('icap');
+      var cols = [].slice.call(el.querySelectorAll('.col')), fill = el.querySelector('.gfill'), ticks = el.querySelectorAll('.ticks line');
+      var caps = [[0, 'Crawling your site'], [1500, 'Indexing your pages'], [2100, 'Ranking on Google']], shown = '';
+      var t0 = 0, T = 3400, out = false;
+      var say = function (s) { if (s === shown) return; shown = s; cap.textContent = s; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in'); };
       var finish = function () {
         if (out) return; out = true;
         el.classList.add('out'); r.classList.remove('intro-on');
-        setTimeout(function () { el.remove(); }, 1300);
+        setTimeout(function () { el.remove(); }, 1400);
       };
       el.addEventListener('click', finish);
       requestAnimationFrame(function tick(now) {
         if (out) return;
         if (!t0) t0 = now;
         var t = now - t0;
-        iq.textContent = q.slice(0, Math.min(q.length, Math.floor(t / 26)));
-        // The climb: slow start, fast middle, settles gently into #1.
-        var k = Math.min(1, Math.max(0, (t - 650) / 1900)), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        var n = String(Math.max(1, Math.round(100 - 99 * e)));
-        pos.textContent = n;
-        el.style.setProperty('--e', e.toFixed(4));
-        el.style.setProperty('--k', Math.min(1, t / T).toFixed(3));
-        for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('ok', t > 700 + i * 900);
-        el.classList.toggle('top1', k >= 1);
+        el.classList.toggle('p2', t > 650);
+        iq.textContent = q.slice(0, Math.max(0, Math.min(q.length, Math.floor((t - 700) / 24))));
+        // The count: an odometer rolls from #100 to #1 while the gauge fills.
+        var k = Math.min(1, Math.max(0, (t - 1000) / 1600)), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        var v = 100 - 99 * e;
+        cols.forEach(function (c) {
+          var p = +c.dataset.p, d = Math.floor(v / p) % 10, f = p === 1 ? v % 1 : Math.max(0, (v % p) - (p - 1));
+          c.firstChild.style.transform = 'translateY(' + (-(d + f) * 1.1).toFixed(3) + 'em)';
+          if (p > 1) c.style.setProperty('--w', Math.min(1, Math.max(0, v - (p - 1))).toFixed(3));
+        });
+        fill.style.strokeDashoffset = (1 - e).toFixed(4);
+        for (var i = 0; i < ticks.length; i++) ticks[i].classList.toggle('lit', i / 60 < e);
+        if (!el.classList.contains('top1')) for (var j = caps.length - 1; j >= 0; j--) if (t >= caps[j][0]) { say(caps[j][1]); break; }
+        if (k >= 1 && !el.classList.contains('top1')) { el.classList.add('top1'); say('Ranked #1 on Google'); }
         if (t >= T) return finish();
         requestAnimationFrame(tick);
       });
