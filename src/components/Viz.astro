@@ -12,6 +12,12 @@ const { slug } = Astro.props;
   {slug === 'on-page-seo' && (<><div class="gsr">yourbusiness.com › services<b>Emergency Plumber in Leeds, There in an Hour</b>Fixed prices, no call-out fee. Book online or call now.</div><div class="marks"><span>Title fits</span><span>Intent matched</span><span>One H1</span></div></>)}
   {slug === 'off-page-seo' && (
     <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">{[[60, 46], [78, 168], [200, 28], [330, 52], [342, 170], [206, 196]].map(([x, y]) => <g><path class="wire" d={`M${x} ${y}L200 112`} /><circle cx={x} cy={y} r="17" fill="#2b200f" stroke="#c79a4c" /><circle cx={x} cy={y} r="6" fill="#f3dc9f" /></g>)}<circle cx="200" cy="112" r="40" fill="#e6c27a" opacity=".2" /><circle cx="200" cy="112" r="29" fill="#e6c27a" /><path d="m189 112 8 8 15-16" stroke="#17130b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>)}
+  {slug === 'local-seo' && (<>
+    <svg class="map" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><g stroke="#ffe7b41a" stroke-width="7" fill="none"><path d="M-10 60 C80 70 140 40 230 66 S360 90 420 70" /><path d="M120 -10 L150 230" /><path d="M-10 170 L420 140" /><path d="M300 -10 C280 80 330 150 300 230" /></g>
+      {[[70, 120], [250, 40]].map(([x, y]) => <g transform={`translate(${x} ${y})`}><path d="M0 0c-9-10-14-16-14-23a14 14 0 0 1 28 0c0 7-5 13-14 23z" fill="#5e4420" /><circle cy="-23" r="5" fill="#2b200f" /></g>)}
+      <g transform="translate(205 120)"><circle class="ping" r="16" fill="none" stroke="#e6c27a" /><path d="M0 0c-12-13-19-21-19-31a19 19 0 0 1 38 0c0 10-7 18-19 31z" fill="#e6c27a" /><circle cy="-31" r="7" fill="#17130b" /></g></svg>
+    <div class="pack"><b>Your business <span>★★★★★</span></b><i></i><i style="width:70%"></i></div>
+  </>)}
   {slug === 'guest-posting' && <div class="mag">By <u>your business</u><b>Five mistakes to avoid when you renovate a kitchen</b><i></i><i style="width:92%"></i><i style="width:96%"></i><i style="width:60%"></i></div>}
   {slug === 'digital-marketing' && (
     <svg viewBox="0 0 560 220" preserveAspectRatio="none"><g stroke="#ffe7b414">{[50, 100, 150, 200].map((y) => <path d={`M0 ${y}h560`} />)}</g>{[40, 58, 50, 76, 90, 84, 118, 140, 156].map((h, i) => <rect x={28 + i * 58} y={214 - h} width="34" height={h} rx="8" fill="#5e4420" />)}<path class="trend" d="M45 160C120 150 140 130 190 128S280 110 320 92 420 80 510 34" /></svg>)}
