@@ -1011,3 +1011,32 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, .prose a:hover { color: var
 .sub .orb-wrap .chip { background: rgb(255 255 255 / 0.86); border-color: rgb(230 194 122 / 0.35); box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.8), 0 0 18px -6px rgb(230 194 122 / 0.35); }
 .orb-wrap .core .face::before { width: calc(var(--s) * 0.17); }
 @media (max-width: 600px) { .orb-wrap .orb { --tilt: 52deg; height: calc(var(--s) * 0.92); } .orb-wrap .chip { width: clamp(20px, calc(var(--s) * 0.072), 30px); padding: 19%; } .orb-wrap .tip { top: 22px; } }
+
+/* ---------- Orbit, driven by orbit.ts: depth, comets, rings that wrap around the core ---------- */
+.orb-js .sys { transform: none; }
+.orb-js .ring, .orb-js .face { animation: none !important; transform: none !important; }
+.orb-js .path { display: none; }
+.orb-js .pl { will-change: transform, opacity; }
+.orb-js .core { z-index: 50; }
+.oback, .ofront { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; }
+.orb-js .oback, .orb-js .ofront { display: block; }
+.oback { z-index: 1; } .ofront { z-index: 55; }
+.oring { --c: #7d5710; fill: none; stroke: var(--c); stroke-width: 1.4; opacity: 0.6; transition: opacity 0.4s, stroke-width 0.4s; }
+.oback .oring { fill: var(--c); fill-opacity: 0.035; }
+.ofront .oring { opacity: 0.85; }
+.oring[data-ring="1"] { --c: #a87620; } .oring[data-ring="2"] { --c: #8a6420; } .oring[data-ring="3"] { --c: #c39447; stroke-dasharray: 5 6; }
+.sub .oring { --c: #e6c27a; } .sub .oring[data-ring="1"] { --c: #d0a254; } .sub .oring[data-ring="2"] { --c: #f3dca4; } .sub .oring[data-ring="3"] { --c: #b98a3e; }
+.comets { position: absolute; left: 50%; top: 50%; width: 0; height: 0; display: none; pointer-events: none; }
+.orb-js .comets { display: block; }
+.cd { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: radial-gradient(circle, #fff 0 20%, #e9b24a 45%, rgb(233 178 74 / 0) 72%); box-shadow: 0 0 14px 3px rgb(222 160 50 / 0.55); will-change: transform, opacity; }
+.cd:not([style*="--j:0"]) { box-shadow: none; width: 6px; height: 6px; margin: -3px 0 0 -3px; }
+/* A soft pulse leaves the core every few seconds. */
+.orb-js .core .face::after { content: ''; position: absolute; left: 0; top: 0; width: calc(var(--s) * 0.17); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1.5px solid rgb(201 146 46 / 0.7); animation: corepulse 3.2s ease-out infinite; pointer-events: none; }
+@keyframes corepulse { from { scale: 1; opacity: 0.9; } to { scale: 2.6; opacity: 0; } }
+/* Group highlight for the drawn rings and comets. */
+.orb[data-g] .oring, .orb[data-g] .cd { opacity: 0.12 !important; }
+.orb[data-g="0"] [data-ring="0"]:is(.oring, .cd), .orb[data-g="1"] [data-ring="1"]:is(.oring, .cd), .orb[data-g="2"] [data-ring="2"]:is(.oring, .cd), .orb[data-g="3"] [data-ring="3"]:is(.oring, .cd) { opacity: 1 !important; stroke-width: 2.6; }
+.orb-wrap .orb.orb-js { height: calc(var(--s) * 0.68); }
+@media (max-width: 600px) { .orb-wrap .orb.orb-js { height: calc(var(--s) * 0.76); } }
+.cd { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: radial-gradient(circle, #fff 0 22%, #f0b545 48%, rgb(233 170 60 / 0) 72%); box-shadow: 0 0 18px 5px rgb(222 155 40 / 0.55); }
+.cd:not([style*="--j:0"]) { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: radial-gradient(circle, #f6d58c, rgb(222 160 50 / 0.2) 70%); }
