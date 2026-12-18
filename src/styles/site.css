@@ -946,7 +946,6 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, .prose a:hover { color: var
 .tip b { font-size: 0.86rem; color: #f3dca4; }
 .pl:hover .chip { scale: 1.25; box-shadow: 0 0 0 2px #e6c27a, 0 16px 30px -12px rgb(60 40 8 / 0.6); }
 .pl:hover .tip { opacity: 1; scale: 1; }
-.orb:hover .ring, .orb:hover .face { animation-play-state: paused; }
 /* The gold core in the middle, always facing you. */
 .core { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
 .core .face { animation: none; transform: rotateX(calc(var(--tilt) * -1)) rotateZ(calc(var(--slant) * -1)); }
