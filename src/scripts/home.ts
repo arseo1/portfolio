@@ -23,16 +23,29 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   // The AI bars grow from nothing.
   gsap.from('.bars i', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.2, ease: 'power3.out', stagger: 0.25, scrollTrigger: { trigger: '.bars', start: 'top 85%' } });
 
-  // Concept designs: on wide screens the section holds still and the laptops slide sideways like a showroom.
+  // Concept designs. Wide screens: the section holds still and the laptops slide sideways like a showroom.
+  // Each lid opens as its laptop slides in, the one in the middle comes forward, and a counter shows where you are.
+  const lids = all('.laptop .lid');
   if (innerWidth > 1100 && innerHeight > 700) {
-    const work = $('#work'), row = $('.devices');
+    const work = $('#work'), row = $('.devices'), devs = all('.devices .dev');
+    const num = work.querySelector<HTMLElement>('.wk-n b')!, bar = work.querySelector<HTMLElement>('.wk-prog i b')!;
     work.classList.add('hscroll');
     const dist = () => Math.max(0, row.scrollWidth - row.clientWidth);
-    gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: work, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+    // Progress runs 0 to 1 across the slide; laptop i is "in front" at progress i / (n - 1).
+    const focus = (p: number) => {
+      const at = p * (devs.length - 1);
+      devs.forEach((d, i) => d.style.setProperty('--f', Math.max(0, 1 - Math.abs(i - at)).toFixed(3)));
+      // Lids: the first is open on arrival; each later one opens over the stretch of scroll that brings it forward.
+      lids.forEach((lid, i) => { const o = i === 0 ? 1 : Math.min(1, Math.max(0, at - (i - 1))); lid.style.transform = `perspective(1400px) rotateX(${(72 * (1 - o)).toFixed(2)}deg)`; });
+      num.textContent = String(Math.round(at) + 1).padStart(2, '0');
+      bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    };
+    gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: work, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, onUpdate: (st) => focus(st.progress) } });
+    focus(0);
+  } else {
+    // Laptop lids open as each one scrolls up the screen.
+    lids.forEach((lid) => gsap.from(lid, { rotateX: 72, transformPerspective: 1400, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: scrub(lid, 'top bottom', 'top 45%') }));
   }
-
-  // Laptop lids open as each one scrolls up the screen.
-  all('.laptop .lid').forEach((lid) => gsap.from(lid, { rotateX: 72, transformPerspective: 1400, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: scrub(lid, 'top bottom', 'top 45%') }));
 
   gsap.from('.serp', { rotateY: -34, x: 80, z: -160, transformPerspective: 1300, ease: 'none', scrollTrigger: scrub('.lab', 'top bottom', 'top 35%') });
 

@@ -1352,3 +1352,16 @@ body:has(.rprog) .prog { display: none; }
 #contracts + .sep { margin: 0 0 clamp(36px, 4vw, 60px); }
 /* The gold divider now separates the contracts from "Why AR Digital", so the old top border and padding go. */
 .sep + #why { padding-top: 0; border-top: 0; }
+
+/* Concept showroom: the laptop in the middle comes forward and brightens; a counter and gold bar show progress. */
+.wk-prog { display: none; }
+#work.hscroll .wk-prog { display: flex; align-items: center; gap: 22px; margin-top: clamp(18px, 3vh, 34px); }
+.wk-n { font: 600 0.95rem/1 var(--head); color: var(--soft); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+.wk-n b { font-size: 1.6rem; color: var(--accent); margin-right: 4px; }
+.wk-prog i { position: relative; flex: 1; max-width: 420px; height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.wk-prog i b { position: absolute; inset: 0; background: linear-gradient(90deg, #8a6420, #f6dfa4); transform: scaleX(0); transform-origin: left; }
+.wk-hint { font: 700 0.68rem/1 'Satoshi', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--soft); }
+#work.hscroll .dev { --f: 1; transform-origin: 50% 60%; scale: calc(0.86 + var(--f) * 0.14); filter: brightness(calc(0.55 + var(--f) * 0.45)) saturate(calc(0.6 + var(--f) * 0.4)); transition: none; }
+#work.hscroll .dev-n { top: -6px; }
+#work.hscroll .dev .btn, #work.hscroll .dev p { opacity: calc(0.35 + var(--f) * 0.65); }
+#work.hscroll .lid { transform-origin: 50% 100%; }
