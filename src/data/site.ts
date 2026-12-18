@@ -2,7 +2,7 @@ export const site = {
   url: 'https://portfolio-zjdu.vercel.app',
   brand: 'AR Digital',
   person: 'Abdul Rehman',
-  email: 'arseo.222@gmail.com',
+  email: 'arseo.0222@gmail.com',
   // Add full profile URLs here. They appear in the footer and in the schema once set.
   socials: [] as { label: string; url: string }[],
   // Digits only, with country code. Adds a WhatsApp button to the contact page once set.
