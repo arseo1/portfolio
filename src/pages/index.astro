@@ -3,133 +3,297 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Ui from '../components/Ui.astro';
 import Viz from '../components/Viz.astro';
-import Shot from '../components/Shot.astro';
 import Tester from '../components/Tester.astro';
-import Prices from '../components/Prices.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Stack from '../components/Stack.astro';
 import me from '../assets/me.png';
-import { site, work, posts, webPackages } from '../data/site';
-import { services, type Pair } from '../data/services';
+import { site, work, posts } from '../data/site';
+import { logo } from '../data/stack';
+import type { Pair } from '../data/services';
 
-const order = ['web-development', 'technical-seo', 'on-page-seo', 'local-seo', 'off-page-seo', 'guest-posting', 'digital-marketing'];
-const doors = order.map((slug) => services.find((s) => s.slug === slug)!);
-// Words inside *stars* are gold.
-const say = 'Most websites are either *beautiful* or *easy to find.* I build both into one. The same person does the design, the code and the SEO, so yours is ready to rank the day it goes live.';
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.png', { eager: true });
+
+// The homepage copy, section by section, in the order of the approved article.
+const localCards: [string, string, string][] = [
+  ['star', 'Google Business Profile', 'Google Business Profile optimization covers your primary and secondary categories, services, products, photos, posts and attributes. I also clean up duplicate listings and align the profile with your website’s NAP details.'],
+  ['list', 'Local citations', 'Citation building and cleanup puts your business on trusted directories such as Yelp, Apple Business Connect and Bing Places. I correct mismatched names, addresses and phone numbers, since Google and AI tools both cross-check them.'],
+  ['users', 'Review growth', 'Review strategy builds a steady flow of fresh Google reviews through simple request links, follow-up messages and reply templates. Owner replies matter too, because readers trust businesses that answer feedback.'],
+  ['map', 'Location pages', 'Location and service-area pages target each city or area you serve with unique content, local proof and LocalBusiness schema. Each page answers what local customers search, without thin or copied text.'],
+];
+
+// Each service card: [slug, heading, text before the link, link text, text after the link].
+const serviceCards: [string, string, string, string, string][] = [
+  ['technical-seo', 'Technical SEO', 'Technical SEO fixes crawling, indexing, site speed, Core Web Vitals and schema markup. My ', 'technical SEO', ' process checks every page Google can and can’t reach.'],
+  ['on-page-seo', 'On-page SEO', 'On-page optimization improves title tags, content, headings and internal links so each page matches its search intent. My ', 'on-page SEO', ' work targets the keywords your customers actually use.'],
+  ['off-page-seo', 'Off-page SEO', 'Off-page work builds authority through backlinks, brand mentions and digital PR. Every ', 'off-page SEO', ' campaign uses relevant, real sites instead of bulk link packages.'],
+  ['guest-posting', 'Guest posting', 'Guest posting places useful articles on relevant sites in your industry. Each ', 'guest posting', ' placement earns a contextual link and puts your brand in front of a matching audience.'],
+  ['web-development', 'Web design and development', 'Website design and development ship with SEO built in from the first line of code. My ', 'web development', ' service uses Astro, React, WordPress and Shopify, with schema, clean URLs and testing on real phones.'],
+  ['digital-marketing', 'Digital marketing', 'Paid search, email campaigns and conversion work support the traffic SEO brings. My ', 'digital marketing', ' service connects ads and reporting, so you see which channel brings calls and leads.'],
+];
+
+const factors = [
+  ['Primary GBP category', 'Category match against top map pack competitors', 'Set the most specific primary category and add relevant secondary ones'],
+  ['Proximity to the searcher', 'Your real service area and map pin placement', 'Correct the pin and build pages for nearby areas you serve'],
+  ['Keywords in the business name', 'Your legal or trading name versus the profile name', 'Keep the real name, and flag spam names in competitors'],
+  ['Address in the city searched', 'Address accuracy across Google, citations and the website', 'Align NAP details everywhere and fix listing errors'],
+  ['Open at the time of search', 'Hours, holiday hours and special hours', 'Add accurate regular and holiday hours'],
+];
+
 const steps: Pair[] = [
-  ['Research', 'I study your website, your competitors and the words your customers type into Google. You get a page plan built on that.'],
-  ['Design', 'You see real pages with your own words, on a phone and a desktop, before I build anything. You comment and I change them.'],
-  ['Build', 'I write clean, fast code in Astro, Next.js or WordPress. Titles, schema and sitemap are set up while I go.'],
-  ['Launch', 'Your site goes live with redirects and tracking in place. Then we use the numbers to decide what comes next.'],
+  ['Research', 'Research covers your market, competitors, keywords and current rankings. You get a clear picture of where you stand before any design or code starts.'],
+  ['Design', 'Design turns that research into a page plan, site layout and content structure. Every section is planned around what your customers search and need to see first.'],
+  ['Build', 'Build covers development, on-page SEO and schema markup, with testing on real devices. Pages load fast and read well on every screen size.'],
+  ['Launch', 'Launch includes indexing checks, Search Console setup and a first report. Profile and on-page fixes usually show early movement within 2 to 6 weeks, while competitive terms commonly take 3 to 6 months.'],
 ];
+
+// Concept designs: [heading, text before the link, link text, text after the link]. Order matches `work`.
+const concepts: [string, string, string, string][] = [
+  ['Crumb & Co. bakery', 'The ', 'bakery concept', ' is a warm local bakery site with menu and location details up front.'],
+  ['Ledgerly invoicing software', 'The ', 'SaaS concept', ' is a clean product page for an invoicing software brand.'],
+  ['Brightside Dental clinic', 'The ', 'dental clinic concept', ' is built for appointment bookings and local search.'],
+  ['Halden Homes builder', 'The ', 'home builder concept', ' is a builder site with project galleries and enquiry forms.'],
+];
+
+const clients: [string, string, string][] = [
+  ['store', 'Local business owners', 'Clinics, contractors, restaurants and home service companies that need more calls from Google Maps.'],
+  ['users', 'Marketing agencies', 'Agencies that need a reliable local SEO specialist for audits, profiles and citations.'],
+  ['globe', 'Upwork and Fiverr clients', 'Business owners worldwide who want clear scope, fixed prices and plain-language updates.'],
+  ['spark', 'New website owners', 'Businesses that need a fast new website with technical and local SEO set up before launch.'],
+];
+
+const plans = [
+  { name: 'Starter', price: '$999', pages: 'Up to 5 pages', support: '1 month', for: 'Local businesses that need a fast, SEO-ready site', service: 'web-development' },
+  { name: 'Professional', price: '$2,499', pages: 'Up to 15 pages', support: '3 months', for: 'Growing businesses with several services or locations', service: 'web-development' },
+  { name: 'Enterprise', price: 'Custom quote', pages: 'Custom', support: 'Custom', for: 'Larger sites, stores or complex builds', service: 'web-development' },
+  { name: 'Local and full SEO', price: 'Custom quote based on project size', pages: 'Any size', support: 'Monthly or one-time', for: 'Businesses that need map pack and organic rankings', service: 'local-seo' },
+];
+
+const reasons: [string, string, string][] = [
+  ['user', 'One person, full ownership', 'One specialist handles your audit, design, fixes and reports from start to finish. You never repeat your brief to a new team member, and every change has one clear owner.'],
+  ['award', '120+ projects delivered', 'Two years of work across 120+ SEO and website projects means common problems get spotted fast. Category errors, citation mismatches and indexing gaps rarely survive the first audit here.'],
+  ['report', 'Plain-language monthly reports', 'Reports explain what changed, why it changed and how it was measured, in plain words. You see rankings, calls and traffic without wading through jargon or screenshots with no context.'],
+  ['shield', 'No fake ranking guarantees', 'Honest forecasts replace promises of a guaranteed #1 spot, which no one can control. You get realistic timelines, clear priorities and the reasoning behind every recommendation I make.'],
+  ['layers', 'Design and SEO together', 'Website design and SEO come from the same person, so fixes ship quickly. Speed issues, schema and page changes go live without waiting on a separate developer or agency.'],
+  ['ai', 'Ready for AI search', 'Clear facts, consistent citations, fresh reviews and structured data help AI tools recommend your business. Every project prepares you for ChatGPT, Gemini and Google AI Overviews alongside classic search.'],
+];
+
 const faqs: Pair[] = [
-  ['How much does a website cost?', 'A website of up to 5 pages starts at $999, and up to 15 pages costs $2,499. Larger projects are quoted after a short call, once the pages and features are clear.'],
-  ['How long does a website take?', 'A 5-page website takes about 2 to 4 weeks. Online stores and web apps take longer. Text and photos cause most delays, so we agree who prepares them on day one.'],
-  ['How long does SEO take to work?', 'Technical fixes can show within weeks. Competitive rankings commonly take 3 to 6 months, depending on your market, your content and the links you already have.'],
-  ['Can you guarantee the first position on Google?', 'No, and nobody honestly can, because Google controls its own results. You get a clear plan, finished work and a report that shows what changed.'],
-  ['Can you improve my existing website?', 'Yes. I can fix speed, design and SEO on WordPress, Shopify, Next.js or Astro. A full rebuild only makes sense when repairs would cost more.'],
+  ['How much does a local SEO specialist cost?', 'Local SEO cost depends on project size, including the number of locations, target keywords and pages, plus the competition in each area. I send a fixed scope and price after a free review, so you know the full cost before work starts.'],
+  ['How long does SEO take to show results?', 'Profile and on-page fixes usually show early movement within 2 to 6 weeks. Competitive keywords in larger cities commonly take 3 to 6 months, and I report progress with the method behind each number.'],
+  ['Do you guarantee first place on Google?', 'No, because no SEO specialist controls Google’s rankings, and guaranteed #1 offers are a warning sign. I promise a clear plan, honest reporting and fixes based on the factors that drive rankings.'],
+  ['What does your local SEO service include?', 'Local SEO service covers Google Business Profile optimization, citation building and cleanup, review strategy and location pages. Technical, on-page and off-page SEO are available too, so one plan can cover your whole site.'],
+  ['How long does a new website take to build?', 'A website of up to 5 pages typically takes 2 to 4 weeks from first call to launch. Larger sites take longer, and every build includes technical SEO, schema and mobile testing before launch.'],
+  ['Can you improve my existing website instead of rebuilding it?', 'Yes, most sites improve faster through targeted fixes than a full rebuild. I audit your current site first, then fix speed, indexing, on-page and local SEO issues in order of impact.'],
+  ['Do you work with clients outside my country?', 'Yes, I work with businesses and agencies worldwide, including clients from Upwork and Fiverr. All communication happens by email and online calls, with written updates at every stage.'],
 ];
-const schema = [{ '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+
+const schema = [
+  { '@type': 'Person', '@id': `${site.url}/#person`, name: site.person, jobTitle: 'Web designer and SEO specialist', worksFor: { '@id': `${site.url}/#business` }, image: `${site.url}/og.png`, url: `${site.url}/about` },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` }] },
+];
+
+// Tools floating round the portrait: [label, logo, x and y as a share of the circle's width].
+const floating: [string, string | null, number, number][] = [
+  ['Google', null, -0.16, 0.1],
+  ['Search Console', logo('Search Console'), 0.86, -0.02],
+  ['Semrush', logo('Semrush'), -0.2, 0.66],
+  ['WordPress', logo('WordPress'), 0.9, 0.74],
+];
 ---
-<Layout title={`${site.person} | Web Developer and SEO Expert`} description="I design fast websites and get them found on Google. Web development, technical SEO and digital marketing by one person, from $999." schema={schema}>
+<Layout title="Abdul Rehman, Web Designer and SEO Expert, 120+ Projects" description="I design fast websites and rank them on Google Search, Maps and AI answers. 2 years of hands-on SEO, 120+ projects and a free review to start." schema={schema}>
   <section class="hero">
     <div class="pin">
       <p class="name" aria-hidden="true">{site.person.split(' ').map((w) => <span><i>{w}</i></span>)}</p>
       <div class="disc" aria-hidden="true">
         <i class="hoop"></i><i class="hoop"></i>
-        <svg viewBox="0 0 200 200"><defs><path id="orbit" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0" /></defs><text textLength="574" lengthAdjust="spacing"><textPath href="#orbit">{['Web development', 'Technical SEO', 'On-page SEO', 'Link building', 'Guest posting', 'Digital marketing'].map((w) => w + '  ✦  ').join('')}</textPath></text></svg>
+        <svg viewBox="0 0 200 200"><defs><path id="orbit" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0" /></defs><text textLength="574" lengthAdjust="spacing"><textPath href="#orbit">{['Local SEO', 'Technical SEO', 'On-page SEO', 'Web design', 'Guest posting', 'Digital marketing'].map((w) => w + '  ✦  ').join('')}</textPath></text></svg>
       </div>
       <div class="frame">
-        <Image class="me" src={me} alt={`${site.person}, web developer and SEO expert`} widths={[420, 669]} sizes="(max-aspect-ratio: 1/1) 60vw, 32vw" loading="eager" fetchpriority="high" format="webp" quality={86} />
+        <Image class="me" src={me} alt={`${site.person}, web designer and SEO specialist`} widths={[420, 669]} sizes="(max-aspect-ratio: 1/1) 60vw, 32vw" loading="eager" fetchpriority="high" format="webp" quality={86} />
+      </div>
+      <div class="floats" aria-hidden="true">
+        {floating.map(([label, src, x, y], i) => (
+          <span class="fl" style={`--fx:${x};--fy:${y};--i:${i}`}>
+            {src ? <img src={src} alt="" width="26" height="26" /> : <svg viewBox="0 0 48 48" width="26" height="26"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z" /><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" /><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" /><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" /></svg>}
+            {label}
+          </span>
+        ))}
       </div>
       <div class="fore">
-        <h1>Web developer and SEO expert who gets you found on Google</h1>
+        <p class="hi">Hi, I’m <b>{site.person}</b></p>
+        <h1>I Build Websites That <span class="grad">Rank</span> and Bring You Customers</h1>
         <div>
-          <p>I design and build fast websites, then do the SEO that brings customers to them.</p>
+          <p>I design fast websites with Astro, React and WordPress, then push them up Google Search, Google Maps and AI answers. My work rests on 2 years of hands-on SEO and 120+ completed projects for businesses worldwide.</p>
           <div class="row"><a class="btn" href="/contact">Start a project <Ui name="arrow" /></a><a class="btn alt" href="#work">See my work</a></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <h2 class="sr">About {site.person}</h2>
-    <p class="say">{say.split(/(\*[^*]+\*)/).flatMap((part) => part.trim().replace(/\*/g, '').split(' ').filter(Boolean).map((w) => <><span class:list={['w', part[0] === '*' && 'hot']}>{w}</span>{' '}</>))}</p>
-    <div class="facts">
-      <div><b>$<i data-count="999" style="font-style:normal">999</i></b><span>Starting price for a full website</span></div>
-      <div><b>2 to 4 weeks</b><span>For a website of up to 5 pages</span></div>
-      <div><b><i data-count={services.length} style="font-style:normal">{services.length}</i> services</b><span>Design, code, SEO and marketing</span></div>
-      <div><b>1 person</b><span>You always talk to me directly</span></div>
+  <div class="band stats">
+    <div data-r><b><i data-count="120">120</i>+</b><span>Projects completed</span></div>
+    <div data-r style="--d:1"><b><i data-count="2">2</i> years</b><span>Hands-on SEO experience</span></div>
+    <div data-r style="--d:2"><b><i data-count="232">232</i></b><span>Tools in my stack</span></div>
+  </div>
+
+  <section class="band tight" id="local-seo">
+    <div class="split">
+      <div>
+        <h2 data-r>Local SEO specialist who puts your business <span class="grad">on Google Maps</span></h2>
+        <p class="lead2" data-r style="--d:1">As a local SEO specialist, I help clinics, contractors, restaurants and service businesses win the Google map pack and local search results. Every project starts with your Google Business Profile, because profile signals carry the most weight in map pack rankings. You get a short written plan with the first 5 to 10 fixes in order of impact.</p>
+        <a class="btn" href="/contact?service=local-seo" data-r style="--d:2">Get a free local SEO review <Ui name="arrow" /></a>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="scr">
+          <div class="q"><Ui name="search" /> dentist near me</div>
+          <svg class="gmap" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="300" height="170" fill="#e8e4d8" /><path d="M0 120 C60 110 90 140 160 118 S260 80 300 96" stroke="#fff" stroke-width="11" fill="none" /><path d="M90 0 L120 170M210 0 C200 60 240 110 226 170" stroke="#fff" stroke-width="8" fill="none" /><path d="M0 40 L300 58" stroke="#f6d98c" stroke-width="9" fill="none" /><rect x="20" y="70" width="50" height="34" rx="4" fill="#cfe3c0" />
+            {[[150, 92, 1], [62, 50, 2], [250, 126, 3]].map(([x, y, n]) => <g class="mp" transform={`translate(${x} ${y})`} style={`--n:${n}`}><path d="M0 0c-10-11-15-17-15-25a15 15 0 0 1 30 0c0 8-5 14-15 25z" fill={n === 1 ? '#c8962f' : '#8a8577'} /><text y="-21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{n}</text></g>)}
+          </svg>
+          <div class="lst">
+            <div class="row1 on" style="--n:0"><b>Your business</b><span class="st">4.9 ★★★★★ <em>(212)</em></span><span class="mt">Dentist · Open now · 0.8 km</span><span class="acts"><i>Call</i><i>Directions</i></span></div>
+            <div class="row1" style="--n:1"><b class="ghost"></b><span class="ghost s"></span><span class="ghost m"></span></div>
+            <div class="row1" style="--n:2"><b class="ghost"></b><span class="ghost s"></span><span class="ghost m"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid4 cards4">
+      {localCards.map(([icon, h, p], i) => <div class="card" data-r style={`--d:${i}`}><span class="ico"><Ui name={icon} /></span><h3>{h}</h3><p>{p}</p></div>)}
     </div>
   </section>
 
-  <section class="band tight" id="services">
-    <div class="title"><h2 data-r>Web development <span class="grad">and SEO services</span></h2><p data-r style="--d:1">Take one or combine them. The same person plans, builds and improves your website.</p></div>
-    <div class="svc">
-      <ol class="svc-list">
-        {doors.map((s, i) => (
-          <li><a class:list={['svc-row', i === 0 && 'on']} href={`/services/${s.slug}`}>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-            <span class="txt"><h3>{s.name}</h3><p>{s.short}</p><span class="chips">{s.work.slice(0, 3).map(([t]) => <span>{t}</span>)}</span></span>
-            <span class="go"><Ui name="arrow" /></span>
-          </a></li>
-        ))}
-      </ol>
-      <div class="svc-stage" aria-hidden="true">
-        <div class="svc-card">
-          {doors.map((s, i) => (
-            <div class:list={['svc-pane', i === 0 && 'on']}>
-              <Viz slug={s.slug} />
-              <div class="svc-meta"><b>{String(i + 1).padStart(2, '0')} / {String(doors.length).padStart(2, '0')} · Included</b><ul>{s.work.slice(0, 4).map(([t]) => <li><Ui name="check" />{t}</li>)}</ul></div>
-            </div>
-          ))}
-        </div>
+  <section class="band panel" id="local-search">
+    <div class="title"><h2 data-r>Why local search decides <span class="grad">who gets the call</span></h2></div>
+    <div class="big3">
+      <div data-r><b><i data-count="97">97</i>%</b><span>read reviews for local businesses</span></div>
+      <div data-r style="--d:1"><b><i data-count="47">47</i>%</b><span>won’t use a business with fewer than 20 reviews</span></div>
+      <div data-r style="--d:2"><b><i data-count="74">74</i>%</b><span>only care about reviews from the last three months</span></div>
+    </div>
+    <div class="why2">
+      <div data-r>
+        <p>Reviews and profile quality now decide which business a customer contacts. BrightLocal’s <a href="https://www.brightlocal.com/research/local-consumer-review-survey/" rel="noopener" target="_blank">Local Consumer Review Survey 2026</a> found that 97% of consumers read reviews for local businesses. Almost half (47%) won’t use a business with fewer than 20 reviews.</p>
+        <p>Fresh feedback matters as much as volume. The same survey reports that 74% of consumers only care about reviews from the last three months.</p>
+      </div>
+      <div class="card ai" data-r style="--d:1">
+        <div class="bars" aria-hidden="true"><div style="--v:6"><i></i><b>6%</b></div><div style="--v:45"><i></i><b>45%</b></div></div>
+        <p>AI tools have also become a real discovery channel. Use of ChatGPT and similar tools for local recommendations rose from 6% to 45% in one year. These tools draw on the same profiles, reviews and citations that drive Google rankings.</p>
       </div>
     </div>
   </section>
 
-  <section class="work" id="work">
-    <div class="title"><h2 data-r>Website designs <span class="grad">you can try</span></h2><p data-r style="--d:1">Concept designs for four kinds of business. Hover to scroll a page, or open it and use it live.</p></div>
-    <div class="rail-wrap"><div class="rail">{work.map((w) => <Shot w={w} />)}</div></div>
+  <section class="band" id="services">
+    <div class="title"><h2 data-r>Full SEO and web <span class="grad">design services</span></h2><p data-r style="--d:1">Full SEO and web design support covers every layer that decides rankings, from the code behind your site to the links pointing at it. Each service runs alone or as part of one plan.</p></div>
+    <div class="grid3 scards">
+      {serviceCards.map(([slug, h, before, link, after], i) => (
+        <div class="card scard" data-r style={`--d:${i % 3}`}>
+          <Viz slug={slug} />
+          <h3>{h}</h3>
+          <p>{before}<a href={`/services/${slug}`}>{link}</a>{after}</p>
+          <a class="more" href={`/services/${slug}`} aria-label={`Learn more about ${h}`}>Learn more <Ui name="arrow" /></a>
+        </div>
+      ))}
+    </div>
   </section>
 
-  <Stack />
+  <section class="band panel" id="ranking-factors">
+    <div class="title"><h2 data-r>Local ranking factors <span class="grad">I fix first</span></h2><p data-r style="--d:1">Whitespark’s Local Search Ranking Factors 2026 survey of 47 local search experts scored 187 factors. The 5 factors below ranked highest for the local pack and Google Maps, and each one shapes my audit order.</p></div>
+    <table class="factors">
+      <thead><tr><th>Rank</th><th>Ranking factor</th><th>What I check</th><th>What I fix</th></tr></thead>
+      <tbody>{factors.map(([f, check, fix], i) => <tr data-r style={`--d:${i}`}><td><span class="rk">{i + 1}</span></td><th scope="row">{f}</th><td data-label="What I check">{check}</td><td data-label="What I fix">{fix}</td></tr>)}</tbody>
+    </table>
+  </section>
 
-  <section class="band">
-    <div class="title"><h2 data-r>From first call <span class="grad">to launch</span></h2><p data-r style="--d:1">Four stages. You always know what happens next and what it costs.</p></div>
+  <section class="band" id="about">
+    <div class="about2">
+      <div class="portrait card" data-r><Image src={me} alt={`${site.person}, web designer and SEO specialist`} widths={[400, 700]} sizes="(max-width: 900px) 80vw, 420px" loading="lazy" /></div>
+      <div>
+        <h2 data-r>About Abdul Rehman <span class="grad">and AR Digital</span></h2>
+        <p data-r style="--d:1">I’m Abdul Rehman, a web designer and SEO specialist who runs AR Digital. Over the past 2 years I have completed 120+ projects across local SEO, technical SEO, on-page work and website builds. It all started with one question: how does Google choose which business to show first?</p>
+        <p data-r style="--d:2">One person handles your project from audit to launch, so nothing gets lost between a designer, a developer and an SEO team. I test every page on real phones, explain each change in plain language and report results with the method behind them.</p>
+        <a class="btn" href="/contact" data-r style="--d:3">Hire me <Ui name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel" id="process">
+    <div class="title"><h2 data-r>From first call to launch <span class="grad">in 4 steps</span></h2><p data-r style="--d:1">Every project follows the same 4 steps, so you always know what happens next. A site of up to 5 pages typically goes live in 2 to 4 weeks.</p></div>
     <ol class="route">
       <li class="bar" aria-hidden="true"></li>
-      {steps.map(([t, d], i) => <li data-r style={`--d:${i}`}><h3>{t}</h3><p>{d}</p></li>)}
+      {steps.map(([t, d], i) => <li data-r style={`--d:${i}`}><h3><span class="num2">{String(i + 1).padStart(2, '0')}</span> {t}</h3><p>{d}</p></li>)}
     </ol>
   </section>
 
-  <Tester />
+  <section class="band" id="work">
+    <div class="title"><h2 data-r>Website designs <span class="grad">you can try</span></h2><p data-r style="--d:1">Four concept designs show how I build fast, mobile-first sites for local and online businesses. Each one is live and responsive, so you can open it and test it on your own phone. All four are concept designs, not client work.</p></div>
+    <div class="grid2 devices">
+      {work.map((w, i) => (
+        <div class="dev" data-r style={`--d:${i % 2}`}>
+          <a class="laptop" href={w.href} tabindex="-1" aria-hidden="true">
+            <span class="lid"><span class="cam"></span><span class="view"><Image src={shots[`../assets/work/${w.img}.png`].default} alt="" widths={[480, 800]} sizes="(max-width: 700px) 84vw, 600px" format="webp" quality={76} /></span></span>
+            <span class="base"></span>
+          </a>
+          <h3>{concepts[i][0]}</h3>
+          <p>{concepts[i][1]}<a href={w.href}>{concepts[i][2]}</a>{concepts[i][3]}</p>
+          <a class="btn alt" href={w.href}>Open live design <Ui name="up" /></a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="band panel" id="clients">
+    <div class="title"><h2 data-r>Businesses <span class="grad">I work with</span></h2><p data-r style="--d:1">Clients usually come to me from one of 4 situations, and each needs a different first step.</p></div>
+    <div class="grid4 cards4">
+      {clients.map(([icon, h, p], i) => <div class="card" data-r style={`--d:${i}`}><span class="ico"><Ui name={icon} /></span><h3>{h}</h3><p>{p}</p></div>)}
+    </div>
+  </section>
 
   <section class="band" id="prices">
-    <div class="title"><h2 data-r>Website <span class="grad">prices</span></h2><p data-r style="--d:1">SEO setup is included in every package. Monthly SEO is quoted for your market.</p></div>
-    <Prices packages={webPackages} service="web-development" />
+    <div class="title"><h2 data-r>Website and <span class="grad">SEO pricing</span></h2><p data-r style="--d:1">Website packages come with fixed prices and support periods, so you know the full cost upfront. SEO projects are priced by project size after a free review. Size covers the number of locations, target keywords and pages, plus the competition in your area.</p></div>
+    <div class="grid4 prices">
+      {plans.map((p, i) => (
+        <div class:list={['card price', i === 1 && 'best']} data-r style={`--d:${i}`}>
+          {i === 1 && <span class="tag">Most popular</span>}
+          <h3>{p.name}</h3>
+          <p class:list={['n', p.price.length > 8 && 'q']}>{p.price}</p>
+          <p>{p.for}</p>
+          <ul><li><Ui name="check" /><span><b>Pages:</b> {p.pages}</span></li><li><Ui name="check" /><span><b>Support:</b> {p.support}</span></li></ul>
+          <a class:list={['btn', i !== 1 && 'alt']} href={`/contact?service=${p.service}`}>Start a project <Ui name="arrow" /></a>
+        </div>
+      ))}
+    </div>
   </section>
 
-  <Faq items={faqs} />
-
-  <section class="band tight">
-    <div class="title"><h2 data-r>SEO guides <span class="grad">to use today</span></h2></div>
-    <div class="posts">{posts.map((p) => <a href={p.href} data-r><h3>{p.title}</h3><p>{p.summary}</p><span class="go"><Ui name="up" /></span></a>)}</div>
+  <section class="band tight" id="why">
+    <div class="title"><h2 data-r>Why clients choose <span class="grad">AR Digital</span></h2></div>
+    <div class="grid3">
+      {reasons.map(([icon, h, p], i) => <div class="card" data-r style={`--d:${i % 3}`}><span class="ico"><Ui name={icon} /></span><h3>{h}</h3><p>{p}</p></div>)}
+    </div>
   </section>
 
-  <Cta />
+  <Stack heading="The SEO and web tools" gold="I work with" more="View full tech stack">My work runs on 232 tools grouped into websites, SEO, design, and cloud and automation. Core SEO tools include Google Search Console, Google Analytics, Semrush and Ahrefs, while builds use React, Next.js, Astro and TypeScript. The full <a href="/tech-stack">tech stack</a> lists every tool by category.</Stack>
+
+  <Tester dark heading="Free Google title" gold="preview tool" lead="The free title preview tool shows how your title tag looks in Google results before you publish it. Type a title, check its length and spot truncation, since Google cuts long titles on mobile and desktop." />
+
+  <section class="band panel" id="guides">
+    <div class="title"><h2 data-r>SEO guides <span class="grad">to use today</span></h2><p data-r style="--d:1">Two practical guides help you fix common SEO issues yourself. The <a href="/blog/title-tag-length">title tag length</a> guide explains how long a title can run before Google cuts it. The <a href="/blog/canonical-tag-trailing-slash">canonical tag</a> guide shows how to fix trailing slash mismatches.</p></div>
+    <div class="grid2">
+      {posts.map((p, i) => <article class="card guide" data-r style={`--d:${i}`}><span class="ico"><Ui name="report" /></span><h3>{p.title}</h3><p>{p.summary}</p><a class="btn alt" href={p.href}>Read guide <Ui name="arrow" /></a></article>)}
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="Frequently asked" gold="questions" />
+
+  <Cta heading="Ready to get found on Google?" mail="Email me">Send your website or Google Business Profile to <a href={`mailto:${site.email}`}>{site.email}</a>, or <a href="/contact">start a project</a> today for a free SEO review.</Cta>
 </Layout>
 <script>
   // GSAP starts once the page has painted and the browser is free. The 3D rings follow, and only on a real GPU.
+  import { realGpu } from '../scripts/gpu';
   const start = async () => {
     await import('../scripts/home');
-    const gl = document.createElement('canvas').getContext('webgl2');
-    const info = gl?.getExtension('WEBGL_debug_renderer_info');
-    const gpu = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(gpu)) return;
-    (await import('../scripts/scene')).startScene(document.querySelector<HTMLElement>('.pin')!);
+    if (realGpu()) (await import('../scripts/scene')).startScene(document.querySelector<HTMLElement>('.pin')!);
   };
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300);
 </script>

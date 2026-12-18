@@ -2,12 +2,14 @@
 import { essentials, logo, total } from '../data/stack';
 import Ui from './Ui.astro';
 const groups = Object.entries(essentials);
+interface Props { heading?: string; gold?: string; more?: string }
+const { heading = 'The tools', gold = 'I work with', more = `See all ${total} tools` } = Astro.props;
 ---
 <section class="band panel" id="stack">
   <div class="kit">
     <div class="kit-side">
-      <h2 data-r>The tools <span class="grad">I work with</span></h2>
-      <p data-r style="--d:1">The ones I use most. Choose a group to see what each tool does on your project.</p>
+      <h2 data-r>{heading} <span class="grad">{gold}</span></h2>
+      <p data-r style="--d:1">{Astro.slots.has('default') ? <slot /> : 'The ones I use most. Choose a group to see what each tool does on your project.'}</p>
       <div class="groups" role="tablist" aria-label="Tool groups" aria-orientation="vertical">
         {groups.map(([name, g], i) => (
           <button type="button" role="tab" id={`tab-${i}`} aria-controls={`set-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -15,7 +17,7 @@ const groups = Object.entries(essentials);
           </button>
         ))}
       </div>
-      <a class="btn alt" href="/tech-stack">See all {total} tools <Ui name="arrow" /></a>
+      <a class="btn alt" href="/tech-stack">{more} <Ui name="arrow" /></a>
     </div>
     <div class="kit-grid">
       {groups.map(([, g], i) => (

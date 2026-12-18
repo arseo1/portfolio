@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
 ---
 <Layout title="Privacy Policy | AR Digital" description="Learn how AR Digital collects, protects, and handles your personal and website data in compliance with international privacy laws." crumbs={[['Privacy policy', '/privacy-policy']]}>
   <section class="sub solo" style="padding-bottom:40px"><div><h1>Privacy policy</h1><p class="lead" style="margin-bottom:0">Last updated: 12 December 2026.</p></div></section>
@@ -7,7 +8,7 @@ import Layout from '../layouts/Layout.astro';
     <div class="prose">
       <h2>Introduction</h2>
       <p>
-      AR Digital ("we", "our", or "us") provides professional search engine optimization (SEO), web development and digital marketing services. This Privacy Policy details the types of information we collect through our website (<a href="/">ardigital.dev</a>) and how we use, safeguard, and respect that information.
+      AR Digital ("we", "our", or "us") provides professional search engine optimization (SEO), web development and digital marketing services. This Privacy Policy details the types of information we collect through our website (<a href="/">this website</a>) and how we use, safeguard, and respect that information.
       </p>
       <h2>Information We Collect</h2>
       <p>We only collect information directly provided by you or automatically collected when accessing our digital properties:</p>
@@ -38,7 +39,7 @@ import Layout from '../layouts/Layout.astro';
       </p>
       <h2>Contact Us</h2>
       <p>
-      If you have questions about this Privacy Policy or wish to request data deletion, contact us directly at <a href="mailto:privacy@ardigital.dev">privacy@ardigital.dev</a> or via our <a href="/contact">contact page</a>.
+      If you have questions about this Privacy Policy or wish to request data deletion, contact us directly at <a href={`mailto:${site.email}`}>{site.email}</a> or via our <a href="/contact">contact page</a>.
       </p>
     </div>
   </section>

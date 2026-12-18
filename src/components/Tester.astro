@@ -1,8 +1,10 @@
 ---
 import Ui from './Ui.astro';
+interface Props { heading?: string; gold?: string; lead?: string; dark?: boolean }
+const { heading = 'Preview your title', gold = 'on Google', lead = 'A free tool. Google cuts titles by pixel width, so type yours and see exactly where it ends.', dark = false } = Astro.props;
 ---
-<section class="band panel" id="tester">
-  <div class="title"><h2 data-r>Preview your title <span class="grad">on Google</span></h2><p data-r style="--d:1">A free tool. Google cuts titles by pixel width, so type yours and see exactly where it ends.</p></div>
+<section class:list={['band', !dark && 'panel']} id="tester">
+  <div class="title"><h2 data-r>{heading} <span class="grad">{gold}</span></h2><p data-r style="--d:1">{lead}</p></div>
   <div class="lab">
     <form class="card" id="t-form">
       <label for="t-url" style="margin-top:0">Website address</label>
@@ -13,7 +15,7 @@ import Ui from './Ui.astro';
       <label for="t-desc">Description <output id="t-desc-out" for="t-desc"></output></label>
       <textarea class="fld" id="t-desc" rows="3">Burst pipe or no hot water? A local plumber reaches you within the hour. Fixed prices, no call-out fee.</textarea>
       <div class="meter"><i id="t-desc-bar"></i></div>
-      <button class="btn" type="button" id="t-copy">Copy the HTML</button>
+      <div class="row"><button class="btn" type="submit">Preview my title <Ui name="arrow" /></button><button class="btn alt" type="button" id="t-copy">Copy the HTML</button></div>
     </form>
     <div class="serp">
       <div class="q"><Ui name="search" /> emergency plumber leeds</div>
@@ -47,7 +49,13 @@ import Ui from './Ui.astro';
     $('r-url').textContent = $<HTMLInputElement>('t-url').value.replace(/^https?:\/\//, '').split('/').filter(Boolean).join(' › ') || 'yourbusiness.com';
   };
   $('t-form').addEventListener('input', update);
-  $('t-form').addEventListener('submit', (e) => e.preventDefault());
+  // Results update as you type; the button also redraws them and draws the eye to the result.
+  $('t-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    update();
+    const serp = document.querySelector<HTMLElement>('.serp')!;
+    serp.classList.remove('flash'); void serp.offsetWidth; serp.classList.add('flash');
+  });
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   $('t-copy').addEventListener('click', async (e) => {
     const b = e.currentTarget as HTMLElement;
