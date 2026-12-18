@@ -1000,3 +1000,15 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, .prose a:hover { color: var
 @media (max-width: 1100px) { .area-row ul.tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .area-row ul.tools { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .orb, .orb-l { --tilt: 50deg; height: calc(var(--s) * 0.95); } .chip { width: 27px; padding: 15%; } .tip { top: 24px; } }
+
+/* Orbit, third pass: it sizes itself to the space it has, and the logos sit on see-through glass discs. */
+.orb-wrap { container-type: inline-size; width: 100%; max-width: 700px; margin-inline: auto; }
+.orb-wrap-l { max-width: 620px; }
+.orb-wrap .orb { --s: 100cqw; --tilt: 60deg; width: 100%; height: calc(var(--s) * 0.8); }
+.orb-wrap .chip { width: clamp(22px, calc(var(--s) * 0.064), 44px); padding: 21%; border-radius: 50%; background: rgb(255 255 255 / 0.42); border: 1px solid rgb(125 87 16 / 0.2); box-shadow: 0 8px 18px -10px rgb(60 40 8 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.7); }
+.orb-wrap .tip { top: calc(clamp(22px, calc(var(--s) * 0.064), 44px) * 0.5 + 8px); }
+.orb-wrap .pl:hover .chip { background: #fff; }
+/* On the dark hero the discs are lighter so dark logos stay readable. */
+.sub .orb-wrap .chip { background: rgb(255 255 255 / 0.86); border-color: rgb(230 194 122 / 0.35); box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.8), 0 0 18px -6px rgb(230 194 122 / 0.35); }
+.orb-wrap .core .face::before { width: calc(var(--s) * 0.17); }
+@media (max-width: 600px) { .orb-wrap .orb { --tilt: 52deg; height: calc(var(--s) * 0.92); } .orb-wrap .chip { width: clamp(20px, calc(var(--s) * 0.072), 30px); padding: 19%; } .orb-wrap .tip { top: 22px; } }

@@ -5,7 +5,7 @@ interface Props { size?: 'm' | 'l' }
 const { size = 'm' } = Astro.props;
 const speeds = [46, 62, 80, 100];
 ---
-<div class={`orb orb-${size} asleep`} data-orb>
+<div class={`orb-wrap orb-wrap-${size}`}><div class={`orb orb-${size} asleep`} data-orb>
   <div class="sys">
     <div class="core"><div class="face"><b>AR</b><small>Tech stack</small></div></div>
     {groups.map((g, i) => (
@@ -20,4 +20,4 @@ const speeds = [46, 62, 80, 100];
     ))}
   </div>
   <ul class="sr">{groups.flatMap((g) => g.items.map(([n, u]) => <li>{n}: {u}</li>))}</ul>
-</div>
+</div></div>
