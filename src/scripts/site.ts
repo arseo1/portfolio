@@ -15,6 +15,7 @@ const onScroll = () => {
   else if (y < last - 4 || y < 500) root.classList.remove('down');
   last = y;
   top.style.setProperty('--p', (y / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
+  root.classList.toggle('far', y > innerHeight * 1.6);
 };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();

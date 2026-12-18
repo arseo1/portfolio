@@ -29,26 +29,26 @@ const schema = [
     <Viz slug={s.slug} />
   </section>
   <section class="band tight">
-    <div class="title"><h2 data-r>{s.workHeading}</h2></div>
+    <div class="title"><p class="eye" data-r>What’s included</p><h2 data-r>{s.workHeading}</h2></div>
     <div class={s.work.length === 8 ? 'grid2' : 'grid3'}>{s.work.map(([t, d], i) => <div class="card" data-r style={`--d:${i % 3}`}><h3>{t}</h3><p>{d}</p></div>)}</div>
   </section>
   <section class="band panel">
-    <div class="title"><h2 data-r>{s.stepsHeading}</h2></div>
-    <div class="grid2">{s.steps.map(([t, d], i) => <div class="card" data-r style={`--d:${i % 2};padding:36px`}><h3 style="font-size:2rem">{t}</h3><p>{d}</p></div>)}</div>
+    <div class="title"><p class="eye" data-r>Process</p><h2 data-r>{s.stepsHeading}</h2></div>
+    <div class="grid2">{s.steps.map(([t, d], i) => <div class="card step" data-r style={`--d:${i % 2}`}><span class="stepn">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>)}</div>
   </section>
   <section class="band">
-    <div class="title"><h2 data-r>{s.tableHeading}</h2></div>
+    <div class="title"><p class="eye" data-r>At a glance</p><h2 data-r>{s.tableHeading}</h2></div>
     <div class="scroll" data-r tabindex="0" role="region" aria-label={s.tableHeading}>
-      <table>
+      <table class="stack">
         <thead><tr>{s.tableHead.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-        <tbody>{s.table.map(([a, ...rest]) => <tr><th scope="row">{a}</th>{rest.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+        <tbody>{s.table.map(([a, ...rest]) => <tr><th scope="row">{a}</th>{rest.map((c, j) => <td data-label={s.tableHead[j + 1]}>{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
   </section>
-  {packages && <section class="band tight" id="prices"><div class="title"><h2 data-r>{s.name} <span class="grad">prices</span></h2></div><Prices packages={packages} service={s.slug} /></section>}
+  {packages && <section class="band tight" id="prices"><div class="title"><p class="eye" data-r>Pricing</p><h2 data-r>{s.name} <span class="grad">prices</span></h2></div><Prices packages={packages} service={s.slug} /></section>}
   <Faq items={s.faqs} />
   <section class="band tight">
-    <div class="title"><h2 data-r>Works well with</h2></div>
+    <div class="title"><p class="eye" data-r>Related services</p><h2 data-r>Works well with</h2></div>
     <div class="grid3">{related.map((o, i) => <a class="card" href={`/services/${o.slug}`} data-r style={`--d:${i}`}><span class="ico"><Ui name={o.slug} /></span><h3>{o.name}</h3><p>{o.short}</p></a>)}</div>
   </section>
   <Cta />

@@ -15,11 +15,11 @@ const why = [
 ];
 ---
 <Layout title={`About ${site.person}, Web Developer and SEO`} description={`${site.person} is the web developer and SEO specialist behind AR Digital. See how projects run, which tools are used and what you can expect.`} crumbs={[['About', '/about']]} schema={[{ '@type': 'AboutPage', mainEntity: { '@id': `${site.url}/#person` } }]}>
-  <section class="sub me-hero"><div><h1>{site.person}, web developer and <span class="grad">SEO specialist</span></h1><p class="lead">I run AR Digital. I help businesses get a website they’re proud of, and customers who can find it.</p><a class="btn" href="/contact">Work with me <Ui name="arrow" /></a></div>
+  <section class="sub me-hero"><div><p class="eye">About me</p><h1>{site.person}, web developer and <span class="grad">SEO specialist</span></h1><p class="lead">I run AR Digital. I help businesses get a website they’re proud of, and customers who can find it.</p><a class="btn" href="/contact">Work with me <Ui name="arrow" /></a></div>
     <div class="portrait card" data-r><Image src={me} alt={`${site.person}, web developer and SEO specialist`} widths={[400, 700]} sizes="(max-width: 900px) 80vw, 420px" loading="eager" /><span class="tag2"><i class="live"></i> Available for new projects</span></div>
   </section>
   <section class="band panel" id="story">
-    <div class="title"><h2 data-r>How I got <span class="grad">here</span></h2><p data-r style="--d:1">From one question about Google to building and ranking websites for a living.</p></div>
+    <div class="title"><p class="eye" data-r>My story</p><h2 data-r>How I got <span class="grad">here</span></h2><p data-r style="--d:1">From one question about Google to building and ranking websites for a living.</p></div>
     <ol class="line">
       {journey.map((j, i) => (
         <li class:list={['stop', i % 2 ? 'right' : 'left']} data-r style={`--d:${i % 2}`}>
@@ -30,11 +30,11 @@ const why = [
     </ol>
   </section>
   <section class="band">
-    <div class="title"><h2 data-r>What you <span class="grad">can expect</span></h2></div>
+    <div class="title"><p class="eye" data-r>Working with me</p><h2 data-r>What you <span class="grad">can expect</span></h2></div>
     <div class="grid2">{why.map(([icon, t, d], i) => <div class="card" data-r style={`--d:${i % 2};padding:36px`}><span class="ico"><Ui name={icon} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
   </section>
   <section class="band panel">
-    <div class="title"><h2 data-r>Tools I <span class="grad">use every week</span></h2><p data-r style="--d:1">Half of them build the website. The other half get it found.</p></div>
+    <div class="title"><p class="eye" data-r>Tools</p><h2 data-r>Tools I <span class="grad">use every week</span></h2><p data-r style="--d:1">Half of them build the website. The other half get it found.</p></div>
     <ul class="tools wide">{tools.map(([name, use]) => <li><img src={logo(name)} alt="" width="56" height="56" loading="lazy" /><b>{name}</b><span>{use}</span></li>)}</ul>
     <p class="more"><a class="btn alt" href="/tech-stack">See the full tech stack <Ui name="arrow" /></a></p>
   </section>

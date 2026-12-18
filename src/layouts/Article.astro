@@ -6,9 +6,32 @@ interface Props { title: string; description: string; h1: string; lead: string; 
 const { title, description, h1, lead, date, path } = Astro.props;
 const schema = [{ '@type': 'BlogPosting', headline: h1, description, datePublished: date, dateModified: date, image: `${site.url}/og.png`, mainEntityOfPage: site.url + path, author: { '@id': `${site.url}/#person` }, publisher: { '@id': `${site.url}/#business` } }];
 const shown = new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Give every H2 an id so the contents list can link to it, and count words for the reading time.
+const raw = await Astro.slots.render('default');
+const toc: [string, string][] = [];
+const html = raw.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_m, attrs: string, inner: string) => {
+  const text = inner.replace(/<[^>]+>/g, '').trim();
+  const id = text.toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  toc.push([id, text]);
+  return `<h2${attrs} id="${id}">${inner}</h2>`;
+});
+const minutes = Math.max(1, Math.round(raw.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 220));
 ---
 <Layout title={title} description={description} schema={schema} crumbs={[['Blog', '/blog'], [h1, path]]}>
-  <section class="sub solo" style="padding-bottom:40px"><div><p class="crumbs"><a href="/blog">Blog</a> / {site.person}, <time datetime={date}>{shown}</time></p><h1>{h1}</h1><p class="lead" style="margin-bottom:0">{lead}</p></div></section>
-  <section class="band tight"><article class="prose"><slot /></article></section>
+  <section class="sub solo post-head"><div><p class="crumbs"><a href="/blog">Blog</a> / {site.person}, <time datetime={date}>{shown}</time> · {minutes} min read</p><h1>{h1}</h1><p class="lead" style="margin-bottom:0">{lead}</p></div></section>
+  <section class="band tight">
+    <div class="read">
+      <article class="prose" set:html={html} />
+      {toc.length > 1 && <aside class="toc" aria-label="On this page"><p class="eye">On this page</p><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></aside>}
+    </div>
+  </section>
   <Cta />
 </Layout>
+<script>
+  // The contents list marks the section you are reading.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.prose h2[id]').forEach((h) => io.observe(h));
+</script>

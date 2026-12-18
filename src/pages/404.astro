@@ -1,12 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Ui from '../components/Ui.astro';
+const popular: [string, string][] = [['Local SEO', '/services/local-seo'], ['All services', '/services'], ['Portfolio', '/portfolio'], ['SEO guides', '/blog'], ['Contact', '/contact']];
 ---
 <Layout title="Page not found | AR Digital" description="This address does not lead to a page. Go back to the homepage or browse the services." noindex>
-  <section class="sub solo" style="min-height:80svh">
+  <section class="sub solo nf">
+    <b class="nf-big" aria-hidden="true">404</b>
     <div>
+      <p class="eye">Error 404</p>
+      <p class="nf-q" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span>this page</span><em>0 results</em></p>
       <h1>This page <span class="grad">doesn’t exist</span></h1>
       <p class="lead">The address may have changed. The homepage has links to everything.</p>
-      <div class="row"><a class="btn" href="/">Go to the homepage</a><a class="btn alt" href="/services">See services</a></div>
+      <div class="row"><a class="btn" href="/">Go to the homepage <Ui name="arrow" /></a><a class="btn alt" href="/services">See services</a></div>
+      <nav class="nf-links" aria-label="Popular pages"><b>Popular pages</b>{popular.map(([t, h]) => <a href={h}>{t} <Ui name="arrow" /></a>)}</nav>
     </div>
   </section>
 </Layout>

@@ -4,9 +4,10 @@ import Cta from '../components/Cta.astro';
 import { stack, logo, total } from '../data/stack';
 ---
 <Layout title="Web Development and SEO Tech Stack, Every Tool" description={`See all ${total} tools behind AR Digital in one list, grouped by job: web development, SEO, design, cloud hosting, analytics and automation.`} crumbs={[['Tech stack', '/tech-stack']]}>
-  <section class="sub solo"><div><h1>My web development and SEO <span class="grad">tech stack</span></h1><p class="lead" style="margin-bottom:0">{total} tools in {stack.length} groups. I pick the few that fit your project, so you never pay for tools you don’t need.</p></div></section>
+  <section class="sub solo"><div><p class="eye">Tech stack</p><h1>My web development and SEO <span class="grad">tech stack</span></h1><p class="lead" style="margin-bottom:0">{total} tools in {stack.length} groups. I pick the few that fit your project, so you never pay for tools you don’t need.</p></div></section>
+  <nav class="jump" aria-label="Tool groups">{stack.map((a) => <a href={`#${a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{a.name}<small>{a.items.length}</small></a>)}</nav>
   <section class="band panel">
-    {stack.map((a) => <div class="area-row"><h2>{a.name}</h2><ul>{a.items.map((t) => <li><img src={logo(t)} alt="" width="34" height="34" loading="lazy" decoding="async" />{t}</li>)}</ul></div>)}
+    {stack.map((a) => <div class="area-row" id={a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><h2>{a.name}<small>{a.items.length} tools</small></h2><ul>{a.items.map((t) => <li><img src={logo(t)} alt="" width="34" height="34" loading="lazy" decoding="async" />{t}</li>)}</ul></div>)}
   </section>
   <Cta />
 </Layout>
