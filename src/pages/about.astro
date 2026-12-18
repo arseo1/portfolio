@@ -5,8 +5,8 @@ import me from '../assets/me.png';
 import Ui from '../components/Ui.astro';
 import Cta from '../components/Cta.astro';
 import { site, journey } from '../data/site';
-import { essentials, logo } from '../data/stack';
-const tools = [...essentials.Websites.items.slice(0, 4), ...essentials.SEO.items.slice(0, 4)];
+import { pick, logo } from '../data/stack';
+const tools = pick(['WordPress', 'Astro', 'Next.js', 'Shopify', 'Search Console', 'Google Analytics', 'Semrush', 'Ahrefs']);
 const why = [
   ['web-development', 'One person, start to finish', 'The person you speak to is the person who designs, builds and improves your website.'],
   ['technical-seo', 'Speed from the start', 'I test on real phones while I design, so your site stays fast after launch.'],

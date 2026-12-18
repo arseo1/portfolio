@@ -1,13 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
-import { stack, logo, total } from '../data/stack';
+import Orbit from '../components/Orbit.astro';
+import { groups, logo, total } from '../data/stack';
 ---
-<Layout title="Web Development and SEO Tech Stack, Every Tool" description={`See all ${total} tools behind AR Digital in one list, grouped by job: web development, SEO, design, cloud hosting, analytics and automation.`} crumbs={[['Tech stack', '/tech-stack']]}>
-  <section class="sub solo"><div><p class="eye">Tech stack</p><h1>My web development and SEO <span class="grad">tech stack</span></h1><p class="lead" style="margin-bottom:0">{total} tools in {stack.length} groups. I pick the few that fit your project, so you never pay for tools you don’t need.</p></div></section>
-  <nav class="jump" aria-label="Tool groups">{stack.map((a) => <a href={`#${a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{a.name}<small>{a.items.length}</small></a>)}</nav>
+<Layout title="Web Development and SEO Tech Stack, Every Tool" description={`The ${total} tools behind AR Digital, grouped by job: search data, SEO audits, website builds, design, hosting and AI.`} crumbs={[['Tech stack', '/tech-stack']]}>
+  <section class="sub stack-hero">
+    <div><p class="eye">Tech stack</p><h1>My web development and SEO <span class="grad">tech stack</span></h1><p class="lead">{total} tools in {groups.length} groups. I pick the few that fit your project, so you never pay for tools you don’t need.</p>
+      <div class="legend">{groups.map((g, i) => <a href={`#g${i}`} data-g={i}><i></i><span><b>{g.name}</b><small>{g.items.length} tools</small></span></a>)}</div>
+    </div>
+    <Orbit size="l" />
+  </section>
   <section class="band panel">
-    {stack.map((a) => <div class="area-row" id={a.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><h2>{a.name}<small>{a.items.length} tools</small></h2><ul>{a.items.map((t) => <li><img src={logo(t)} alt="" width="34" height="34" loading="lazy" decoding="async" />{t}</li>)}</ul></div>)}
+    {groups.map((g, i) => (
+      <div class="area-row" id={`g${i}`}>
+        <div><h2>{g.name}<small>{g.items.length} tools</small></h2><p>{g.about}</p></div>
+        <ul class="tools">{g.items.map(([name, use]) => <li><img src={logo(name)} alt="" width="56" height="56" loading="lazy" decoding="async" /><b>{name}</b><span>{use}</span></li>)}</ul>
+      </div>
+    ))}
   </section>
   <Cta />
 </Layout>

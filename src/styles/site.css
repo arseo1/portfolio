@@ -924,3 +924,79 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, .prose a:hover { color: var
 }
 @media (max-width: 700px) { table.stack { min-width: 0 !important; width: 100%; } table.stack td, table.stack th { white-space: normal; overflow-wrap: anywhere; } .scroll:has(table.stack) { overflow: visible; } }
 @media (max-width: 700px) { table.stack th { border: 0; } }
+
+/* ---------- Tech stack orbit: tools travel on tilted rings around a gold core ---------- */
+.orb { --s: min(600px, 90vw); --tilt: 66deg; --slant: -12deg; position: relative; width: var(--s); height: calc(var(--s) * 0.78); margin-inline: auto; perspective: 1700px; }
+.orb-l { --s: min(640px, 46vw); }
+.sys { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateZ(var(--slant)) rotateX(var(--tilt)); }
+.ring { --c: #7d5710; position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: orbspin var(--t) linear infinite var(--dir); }
+.ring[data-ring="1"] { --c: #a87620; } .ring[data-ring="2"] { --c: #8a6420; } .ring[data-ring="3"] { --c: #c39447; }
+.path { position: absolute; left: calc(var(--s) * var(--r) * -1); top: calc(var(--s) * var(--r) * -1); width: calc(var(--s) * var(--r) * 2); height: calc(var(--s) * var(--r) * 2); border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--c) 45%, transparent); box-shadow: 0 0 30px -6px color-mix(in srgb, var(--c) 30%, transparent); transition: opacity 0.4s; }
+.ring[data-ring="3"] .path { border-style: dashed; }
+.pl { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateZ(var(--a)) translateX(calc(var(--s) * var(--r))); }
+.face { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: orbface var(--t) linear infinite var(--dir); }
+@keyframes orbspin { to { transform: rotateZ(360deg); } }
+@keyframes orbface {
+  from { transform: rotateZ(calc(var(--a) * -1)) rotateX(calc(var(--tilt) * -1)) rotateZ(calc(var(--slant) * -1)); }
+  to { transform: rotateZ(calc(var(--a) * -1 - 360deg)) rotateX(calc(var(--tilt) * -1)) rotateZ(calc(var(--slant) * -1)); }
+}
+.chip { position: absolute; left: 0; top: 0; translate: -50% -50%; display: grid; place-items: center; width: clamp(36px, calc(var(--s) * 0.078), 50px); aspect-ratio: 1; padding: 18%; border-radius: 30%; background: #fff; border: 1px solid rgb(60 42 8 / 0.12); box-shadow: 0 12px 26px -12px rgb(60 40 8 / 0.55); transition: scale 0.3s var(--ease), opacity 0.4s, filter 0.4s, box-shadow 0.3s; cursor: default; }
+.chip img { width: 100%; height: 100%; object-fit: contain; }
+.tip { position: absolute; left: 0; top: calc(clamp(36px, calc(var(--s) * 0.078), 50px) * 0.5 + 10px); translate: -50% 0; display: grid; gap: 2px; padding: 8px 12px; border-radius: 8px; background: #17130b; color: #f3ead8; font-size: 0.74rem; line-height: 1.2; text-align: center; white-space: nowrap; opacity: 0; scale: 0.9; pointer-events: none; transition: opacity 0.2s, scale 0.25s var(--ease); z-index: 3; }
+.tip b { font-size: 0.86rem; color: #f3dca4; }
+.pl:hover .chip { scale: 1.25; box-shadow: 0 0 0 2px #e6c27a, 0 16px 30px -12px rgb(60 40 8 / 0.6); }
+.pl:hover .tip { opacity: 1; scale: 1; }
+.orb:hover .ring, .orb:hover .face { animation-play-state: paused; }
+/* The gold core in the middle, always facing you. */
+.core { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.core .face { animation: none; transform: rotateX(calc(var(--tilt) * -1)) rotateZ(calc(var(--slant) * -1)); }
+.core .face { width: 0; height: 0; }
+.core .face::before { content: ''; position: absolute; left: 0; top: 0; width: calc(var(--s) * 0.19); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbeecb, #d3a657 38%, #7d5710 75%, #3b2a0c); box-shadow: 0 0 0 1px rgb(255 240 200 / 0.6), 0 0 0 calc(var(--s) * 0.02) rgb(230 194 122 / 0.12), 0 30px 60px -20px rgb(90 60 10 / 0.7), inset 0 -12px 30px rgb(0 0 0 / 0.35); }
+.core b, .core small { position: absolute; left: 0; translate: -50% 0; white-space: nowrap; color: #17130b; }
+.core b { top: calc(var(--s) * -0.042); font: 600 calc(var(--s) * 0.06)/1 'Clash Grotesk', sans-serif; letter-spacing: -0.02em; }
+.core small { top: calc(var(--s) * 0.022); font-size: calc(var(--s) * 0.017); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+/* One group lit, the rest faded (opacity goes on the flat parts so the 3D stays intact). */
+.orb[data-g] .chip, .orb[data-g] .path { opacity: 0.16; filter: grayscale(1); }
+.orb[data-g="0"] [data-ring="0"] :is(.chip, .path), .orb[data-g="1"] [data-ring="1"] :is(.chip, .path), .orb[data-g="2"] [data-ring="2"] :is(.chip, .path), .orb[data-g="3"] [data-ring="3"] :is(.chip, .path) { opacity: 1; filter: none; }
+.orb[data-g="0"] [data-ring="0"] .path, .orb[data-g="1"] [data-ring="1"] .path, .orb[data-g="2"] [data-ring="2"] .path, .orb[data-g="3"] [data-ring="3"] .path { border-width: 2.5px; }
+/* On the dark tech stack hero the rings glow gold. */
+.sub .orb .ring { --c: #e6c27a; } .sub .orb .ring[data-ring="1"] { --c: #d0a254; } .sub .orb .ring[data-ring="2"] { --c: #f3dca4; } .sub .orb .ring[data-ring="3"] { --c: #b98a3e; }
+.sub .orb .core .face::before { box-shadow: 0 0 0 1px rgb(255 240 200 / 0.6), 0 0 80px -10px rgb(230 180 80 / 0.6), inset 0 -12px 30px rgb(0 0 0 / 0.35); }
+
+/* The group list beside the orbit. */
+.kit2 { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); align-items: center; gap: clamp(30px, 5vw, 80px); }
+.kit2 .kit-side > p:not(.eye) { color: #4a4233; margin: 20px 0 26px; }
+.legend { display: grid; gap: 8px; margin-bottom: 28px; }
+.legend > * { --c: #7d5710; display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 16px; border: 1px solid rgb(60 42 8 / 0.14); border-radius: 10px; background: rgb(255 255 255 / 0.55); color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color 0.25s, background 0.25s, transform 0.3s var(--ease); }
+.legend > *:nth-child(2) { --c: #a87620; } .legend > *:nth-child(3) { --c: #8a6420; } .legend > *:nth-child(4) { --c: #c39447; }
+.legend i { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c); box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px var(--c); }
+.legend b { display: block; font-size: 1rem; }
+.legend small { display: block; margin-top: 2px; font-size: 0.82rem; color: #4a4233; }
+.legend > *:hover, .legend > [aria-pressed="true"] { border-color: var(--c); background: #fff; transform: translateX(6px); }
+.sub .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; }
+.sub .legend > * { background: rgb(255 255 255 / 0.04); border-color: var(--line); }
+.sub .legend > *:nth-child(1) { --c: #e6c27a; } .sub .legend > *:nth-child(2) { --c: #d0a254; } .sub .legend > *:nth-child(3) { --c: #f3dca4; } .sub .legend > *:nth-child(4) { --c: #b98a3e; }
+.sub .legend i { box-shadow: inset 0 0 0 3px #0b0a08, inset 0 0 0 10px var(--c); }
+.sub .legend small { color: var(--soft); }
+.sub .legend > *:hover { background: rgb(230 194 122 / 0.08); }
+.stack-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-bottom: 60px; }
+.area-row > div > p { margin-top: 14px; color: #4a4233; max-width: 22em; }
+@media (min-width: 900px) { .area-row h2 { position: static; } .area-row > div { position: sticky; top: 100px; align-self: start; } }
+@media (max-width: 980px) { .kit2, .stack-hero { grid-template-columns: minmax(0, 1fr); } .orb-l { --s: min(600px, 90vw); } .kit2 .orb { order: -1; } }
+@media (max-width: 600px) { .sub .legend { grid-template-columns: minmax(0, 1fr); } .orb { --tilt: 62deg; } }
+@media (prefers-reduced-motion: reduce) { .ring, .face { animation-play-state: paused !important; } }
+/* Orbit, second pass: gentler tilt, visible paths, chips that stand out on ivory. */
+.orb { --s: min(700px, 48vw); --tilt: 60deg; --slant: -10deg; height: calc(var(--s) * 0.82); }
+.orb-l { --s: min(620px, 44vw); }
+.path { border: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent); background: radial-gradient(closest-side, transparent 70%, color-mix(in srgb, var(--c) 10%, transparent)); }
+.chip { width: clamp(30px, calc(var(--s) * 0.072), 50px); border-color: rgb(60 42 8 / 0.2); box-shadow: 0 10px 22px -10px rgb(60 40 8 / 0.65), 0 0 0 3px rgb(255 255 255 / 0.6); }
+.sub .orb .chip { box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.8), 0 0 0 3px rgb(230 194 122 / 0.15); }
+.tip { top: calc(clamp(30px, calc(var(--s) * 0.072), 50px) * 0.5 + 10px); }
+@media (max-width: 980px) { .orb, .orb-l { --s: min(600px, 88vw); } }
+@media (max-width: 600px) { .orb, .orb-l { --tilt: 58deg; height: calc(var(--s) * 0.86); } }
+/* Tech stack page tool tiles. */
+.area-row ul.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.area-row .tools li { display: grid; padding: 14px 16px; }
+@media (max-width: 1100px) { .area-row ul.tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .area-row ul.tools { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .orb, .orb-l { --tilt: 50deg; height: calc(var(--s) * 0.95); } .chip { width: 27px; padding: 15%; } .tip { top: 24px; } }

@@ -154,3 +154,23 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
   };
   requestAnimationFrame(loop);
 }
+
+// Orbit groups: pointing at a group in the list lights up its ring; clicking keeps it lit.
+document.querySelectorAll<HTMLElement>('[data-orb]').forEach((orb) => {
+  awake.observe(orb);
+  const scope = orb.closest('section')!;
+  const items = [...scope.querySelectorAll<HTMLElement>('.legend [data-g]')];
+  let pinned: string | null = null;
+  const light = (g: string | null) => { if (g === null) delete orb.dataset.g; else orb.dataset.g = g; };
+  items.forEach((b) => {
+    b.addEventListener('pointerenter', () => light(b.dataset.g!));
+    b.addEventListener('pointerleave', () => light(pinned));
+    b.addEventListener('focus', () => light(b.dataset.g!));
+    b.addEventListener('blur', () => light(pinned));
+    if (b.tagName === 'BUTTON') b.addEventListener('click', () => {
+      pinned = pinned === b.dataset.g ? null : b.dataset.g!;
+      items.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.g === pinned)));
+      light(pinned);
+    });
+  });
+});
