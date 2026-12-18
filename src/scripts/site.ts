@@ -82,3 +82,41 @@ document.querySelectorAll('.viz').forEach((el) => awake.observe(el));
 // Gold specks behind the dark sections, started once the page has settled.
 const stars = () => import('./stars').then((m) => m.startStars());
 if ('requestIdleCallback' in window) requestIdleCallback(stars, { timeout: 2500 }); else setTimeout(stars, 800);
+
+// A gold cursor follows the mouse: a dot on the pointer, a ring that trails it and stretches while you scroll, and a soft glow behind.
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const mk = (c: string) => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; };
+  const glow = mk('cur-glow'), ring = mk('cur-ring'), dot = mk('cur-dot');
+  const label = document.createElement('span'); ring.append(label);
+  const labels: [string, string][] = [['.dev, .shot', 'Open'], ['.guide, .scard', 'Read'], ['.globe canvas', 'Drag'], ['.price', 'Choose']];
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, gx = x, gy = y, vy = 0, lastY = scrollY, on = false, hot = '', big = '';
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    if (!on) { on = true; rx = gx = x; ry = gy = y; root.classList.add('cur-on'); }
+    const t = e.target as Element;
+    const typing = t.closest?.('input, textarea, select, [contenteditable]');
+    const lab = labels.find(([s]) => t.closest?.(s));
+    big = lab && !t.closest('a.btn, button') ? lab[1] : '';
+    hot = typing ? 'text' : big ? 'big' : t.closest?.('a, button, summary, label, [role="button"]') ? 'link' : '';
+    ring.dataset.s = dot.dataset.s = hot;
+    const light = !!t.closest?.('.panel, .end-card, .lab, .phone');
+    ring.toggleAttribute('data-l', light); dot.toggleAttribute('data-l', light);
+    label.textContent = big;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { on = false; root.classList.remove('cur-on'); });
+  addEventListener('pointerdown', () => ring.classList.add('press'));
+  addEventListener('pointerup', () => ring.classList.remove('press'));
+  const loop = () => {
+    // Scroll speed eases toward the current scroll delta, so the ring stretches while scrolling and springs back after.
+    const d = scrollY - lastY; lastY = scrollY;
+    vy += (d - vy) * 0.25;
+    rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+    gx += (x - gx) * 0.07; gy += (y - gy) * 0.07;
+    const s = Math.min(Math.abs(vy) / 40, 0.9);
+    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    ring.style.transform = `translate3d(${rx}px, ${ry - Math.sign(vy) * s * 14}px, 0) scale(${1 - s * 0.35}, ${1 + s})`;
+    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
