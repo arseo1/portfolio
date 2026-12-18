@@ -8,6 +8,7 @@ const { heading = 'The tools', gold = 'I work with', more = `See all ${total} to
 <section class="band panel" id="stack">
   <div class="kit">
     <div class="kit-side">
+      <p class="eye" data-r>Tools</p>
       <h2 data-r>{heading} <span class="grad">{gold}</span></h2>
       <p data-r style="--d:1">{Astro.slots.has('default') ? <slot /> : 'The ones I use most. Choose a group to see what each tool does on your project.'}</p>
       <div class="groups" role="tablist" aria-label="Tool groups" aria-orientation="vertical">
@@ -48,8 +49,4 @@ const { heading = 'The tools', gold = 'I work with', more = `See all ${total} to
   });
   // The first group flips in when it comes into view.
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sets[0].classList.add('flip'); o.disconnect(); } }, { threshold: 0.2 }).observe(sets[0]);
-  // On a real graphics chip the logos become 3D balls once the section comes near.
-  import { realGpu, whenNear } from '../scripts/gpu';
-  const section = document.getElementById('stack')!;
-  whenNear(section, async () => { if (realGpu()) (await import('../scripts/balls')).startBalls(section); });
 </script>

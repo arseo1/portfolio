@@ -715,3 +715,81 @@ table.factors { min-width: 0; }
 .more { padding-block: 10px; margin-top: -10px; }
 .row1 .st { color: #a86400; } .row1 .st em, .row1 .mt { color: #5f6368; }
 .row1 .st { color: #8a5200; } .row1 .acts i { color: #1558b0; }
+
+/* ---------- Polish pass ---------- */
+/* Calmer section headings, with a small gold label above each one. */
+h2 { font-size: clamp(2.3rem, 4.6vw, 4.5rem); line-height: 1; }
+.eye { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font: 700 0.76rem/1 'Satoshi', sans-serif !important; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent) !important; }
+.eye::before { content: ''; width: 34px; height: 1px; background: currentColor; }
+.title .eye { grid-column: 1 / -1; margin-bottom: -6px; }
+
+/* Dark cards get a soft gradient and a gold edge on hover. */
+.card { background: linear-gradient(165deg, #1a1611, #100e0b 70%); }
+.panel .card { background: var(--card); }
+.card:hover { border-color: rgb(230 194 122 / 0.45); }
+
+/* Tool cards: a white logo badge beside the name, no 3D. */
+.tools { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tools li { grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 16px; align-content: center; align-items: center; min-height: 0; padding: 16px 18px; background: rgb(255 255 255 / 0.6); border-radius: 8px; }
+.tools li::after { display: none; }
+.tools img { grid-row: 1 / 3; width: 58px; height: 58px; padding: 11px; border-radius: 14px; background: #fff; border: 1px solid rgb(60 42 8 / 0.1); box-shadow: 0 10px 24px -14px rgb(70 48 10 / 0.45); }
+.tools b { margin: 0; align-self: end; font-size: 1.08rem; }
+.tools span { margin: 2px 0 0; align-self: start; font-size: 0.88rem; }
+.tools li:hover { background: #fff; transform: translateY(-4px); border-color: rgb(168 118 32 / 0.5); box-shadow: 0 24px 40px -26px rgb(70 48 10 / 0.5); }
+.tools li:hover img { transform: rotate(-6deg) scale(1.06); }
+@media (max-width: 600px) { .tools { grid-template-columns: minmax(0, 1fr); } .tools li { min-height: 0; padding: 12px 14px; } .tools img { width: 50px; height: 50px; padding: 9px; } }
+.tools.wide { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 980px) { .tools.wide { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Closing band: a gold card on the dark page instead of a full-width wall of text. */
+.end { padding: clamp(70px, 9vw, 140px) var(--pad); color: inherit; background: none; --accent: #e6c27a; }
+.end-card { position: relative; overflow: hidden; display: grid; justify-items: center; text-align: center; padding: clamp(56px, 8vw, 110px) clamp(24px, 6vw, 90px); border-radius: 10px; color: #17130b; background: linear-gradient(115deg, #bd8d40, #f6e3ae 26%, #d3a657 47%, #fbeecb 70%, #c39447); box-shadow: 0 60px 120px -50px rgb(230 180 80 / 0.5); --accent: #5c3f0a; }
+.end-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%) -100% 0 / 220% 100% no-repeat; animation: sheen 7s ease-in-out infinite; pointer-events: none; }
+@keyframes sheen { 0%, 55% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+.end-rings { position: absolute; width: min(900px, 120%); top: 50%; left: 50%; translate: -50% -50%; fill: none; stroke: rgb(23 19 11 / 0.12); stroke-width: 1.2; animation: spin 90s linear infinite; pointer-events: none; }
+.end-card > :not(svg) { position: relative; z-index: 1; }
+.end-card .eye { justify-content: center; }
+.end-card .eye::after { content: ''; width: 34px; height: 1px; background: currentColor; }
+.end h2 { font-size: clamp(2.6rem, 5.8vw, 5.6rem); line-height: 0.95; letter-spacing: -0.035em; max-width: 12em; }
+.end-text { max-width: 34em; margin: 26px auto 34px; font-size: 1.2rem; font-weight: 500; }
+.end .row { justify-content: center; }
+.end > div { display: grid; grid-template-columns: none; margin: 0; }
+.end-card .btn { background: #17130b; color: #f3dca4; border-color: #17130b; --w: #f3dca4; box-shadow: 0 18px 34px -18px rgb(23 19 11 / 0.7); }
+.end-card .btn.alt { background: transparent; color: #17130b; border: 1px solid rgb(23 19 11 / 0.55); --w: #17130b; box-shadow: none; }
+.end-card .btn:hover { background: #2a2214; }
+.end-card .btn.alt:hover { background: rgb(23 19 11 / 0.08); }
+
+/* ---------- Opening: rank #100 to #1 ---------- */
+.intro { --k: 0; position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 60%, #1d170e, #0b0a08 65%); color: var(--ink); cursor: pointer; transition: clip-path 1s var(--ease); clip-path: inset(0 0 0 0); }
+.intro.out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.intro-in { display: grid; justify-items: center; gap: clamp(18px, 3vh, 30px); padding: 24px; transition: opacity 0.5s, translate 0.8s var(--ease); }
+.intro.out .intro-in { opacity: 0; translate: 0 -60px; }
+.intro .q { display: flex; align-items: center; gap: 12px; width: min(520px, 86vw); padding: 14px 22px; border-radius: 999px; background: #f7f2e8; color: #202124; font: 500 1.05rem/1.2 'Satoshi', sans-serif; box-shadow: 0 20px 50px -20px rgb(230 194 122 / 0.45); }
+.intro .q svg { width: 20px; flex: none; fill: none; stroke: #7d5710; stroke-width: 2.2; stroke-linecap: round; }
+.intro .q i { width: 2px; height: 1.2em; margin-left: -10px; background: #7d5710; animation: blink 0.9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.intro .pos { display: grid; justify-items: center; gap: 4px; margin: 0; }
+.intro .pos small { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--soft); }
+.intro .pos b { font: 600 clamp(6rem, 19vw, 15rem)/0.9 'Clash Grotesk', sans-serif; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; background: var(--gt, linear-gradient(105deg, #b98a3e, #fbeecb 40%, #d0a254)); -webkit-background-clip: text; background-clip: text; color: transparent; transition: filter 0.5s, scale 0.6s var(--ease); }
+.intro.top1 .pos b { scale: 1.08; filter: drop-shadow(0 0 40px rgb(230 194 122 / 0.55)); }
+.intro .steps { display: flex; gap: clamp(14px, 3vw, 34px); margin: 0; padding: 0; list-style: none; font-size: 0.9rem; font-weight: 600; letter-spacing: 0.08em; color: rgb(247 242 232 / 0.35); }
+.intro .steps li { display: flex; align-items: center; gap: 8px; transition: color 0.4s; }
+.intro .steps li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; transition: background 0.4s, box-shadow 0.4s; }
+.intro .steps li.ok { color: var(--accent); }
+.intro .steps li.ok::before { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+.ibar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, #8a6420, #f6dfa4); transform-origin: 0 0; transform: scaleX(var(--k)); }
+/* The hero waits behind the intro, then plays its entrance as the intro lifts. */
+.intro-on .hero *, .intro-on .top, .intro-on .top * { animation-play-state: paused !important; }
+.intro-on body { overflow: hidden; }
+
+/* ---------- Rank meter while scrolling ---------- */
+.rankm { --p: 0; position: fixed; left: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 40; display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 12px; padding: 10px 16px 12px; border-radius: 10px; background: rgb(16 14 11 / 0.82); border: 1px solid rgb(230 194 122 / 0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow: hidden; opacity: 0; translate: 0 20px; pointer-events: none; transition: opacity 0.5s, translate 0.6s var(--ease), border-color 0.4s, box-shadow 0.4s; }
+.rankm.show { opacity: 1; translate: 0; }
+.rankm small { font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); max-width: 10em; line-height: 1.3; }
+.rankm b { font: 600 1.9rem/1 'Clash Grotesk', sans-serif; font-variant-numeric: tabular-nums; color: var(--accent); min-width: 2.4em; text-align: right; }
+.rankm i { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, #8a6420, #f6dfa4); transform-origin: 0 0; transform: scaleX(var(--p)); }
+.rankm.top1 { border-color: var(--accent); box-shadow: 0 0 30px -6px rgb(230 194 122 / 0.6); }
+@media (max-width: 600px) { .rankm { padding: 8px 12px 10px; } .rankm b { font-size: 1.5rem; } }
+.root-open .rankm, .open .rankm { opacity: 0; }
+.tools li { background: #fbf8f1; }
+.tools span { color: #4a4233; }

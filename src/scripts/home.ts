@@ -39,8 +39,46 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
       { rotateY: 0, x: 0, z: 0, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: '.prices', start: 'top 78%' }, onComplete: () => gsap.set(prices, { clearProps: 'transform,opacity,transition' }) });
   }
 
-  // Closing words roll up from below.
-  gsap.from('.end h2', { yPercent: 60, rotateX: -50, transformPerspective: 900, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: scrub('.end', 'top bottom', 'top 35%') });
+  // The closing card rises and settles as it comes into view.
+  gsap.from('.end-card', { y: 70, scale: 0.96, ease: 'none', scrollTrigger: scrub('.end', 'top bottom', 'top 45%') });
+});
+
+// The rank meter climbs from #100 to #1 as you scroll down the page.
+{
+  const meter = $('#rankm'), num = meter.querySelector('span')!;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    // #1 is reached as the closing card arrives; the meter steps aside once the footer comes up.
+    const end = document.querySelector<HTMLElement>('.end')!, foot = document.querySelector<HTMLElement>('.foot')!;
+    const p = Math.min(1, scrollY / Math.max(1, end.offsetTop - innerHeight * 0.4));
+    const away = foot.getBoundingClientRect().top < innerHeight * 0.75;
+    const n = Math.max(1, Math.round(100 - 99 * p));
+    num.textContent = String(n);
+    meter.style.setProperty('--p', p.toFixed(3));
+    meter.classList.toggle('show', scrollY > innerHeight * 0.7 && !away);
+    meter.classList.toggle('top1', n === 1);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+}
+
+// Section headings fill in word by word as they scroll up the screen.
+mm.add('(prefers-reduced-motion: no-preference)', () => {
+  document.querySelectorAll<HTMLElement>('main section:not(.hero):not(.end) h2').forEach((h) => {
+    if (!h.querySelector('.w')) for (const n of [...h.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent!.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) return frag.append(w);
+          const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.append(s);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && (n as Element).tagName !== 'BR') (n as Element).classList.add('w');
+    }
+    gsap.fromTo(h.querySelectorAll('.w'), { opacity: 0.16 }, { opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: h, start: 'top 88%', end: 'top 45%', scrub: 0.6 } });
+  });
 });
 
 // Hero on wide screens: the name parts, the portrait comes closer, the tools drift away and the rings fly past (rings are in scene.ts).

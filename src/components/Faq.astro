@@ -4,6 +4,6 @@ interface Props { items: [string, string][]; heading?: string; gold?: string }
 const { items, heading = 'Common', gold = 'questions' } = Astro.props;
 ---
 <section class="band tight faq">
-  <div class="side" data-r><h2>{heading} <span class="grad">{gold}</span></h2><p>Can’t find yours? Ask me and you’ll get a straight answer.</p><a class="btn alt" href="/contact">Ask a question <Ui name="arrow" /></a></div>
+  <div class="side" data-r><p class="eye">FAQ</p><h2>{heading} <span class="grad">{gold}</span></h2><p>Can’t find yours? Ask me and you’ll get a straight answer.</p><a class="btn alt" href="/contact">Ask a question <Ui name="arrow" /></a></div>
   <div>{items.map(([q, a], i) => <div data-r style={`--d:${i}`}><details name="faq" open={i === 0}><summary><h3>{q}</h3><i><Ui name="plus" /></i></summary><p>{a}</p></details></div>)}</div>
 </section>

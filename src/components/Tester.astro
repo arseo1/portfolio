@@ -4,7 +4,7 @@ interface Props { heading?: string; gold?: string; lead?: string; dark?: boolean
 const { heading = 'Preview your title', gold = 'on Google', lead = 'A free tool. Google cuts titles by pixel width, so type yours and see exactly where it ends.', dark = false } = Astro.props;
 ---
 <section class:list={['band', !dark && 'panel']} id="tester">
-  <div class="title"><h2 data-r>{heading} <span class="grad">{gold}</span></h2><p data-r style="--d:1">{lead}</p></div>
+  <div class="title"><p class="eye" data-r>Free tool</p><h2 data-r>{heading} <span class="grad">{gold}</span></h2><p data-r style="--d:1">{lead}</p></div>
   <div class="lab">
     <form class="card" id="t-form">
       <label for="t-url" style="margin-top:0">Website address</label>

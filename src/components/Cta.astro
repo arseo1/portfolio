@@ -5,9 +5,11 @@ interface Props { heading?: string; mail?: string }
 const { heading, mail = site.email } = Astro.props;
 ---
 <section class="end">
-  <h2>{heading ?? <>Let’s make you<br />easy to find</>}</h2>
-  <div>
-    <p>{Astro.slots.has('default') ? <slot /> : 'Send me your website or your idea. I’ll tell you what I would do first and what it costs.'}</p>
+  <div class="end-card" data-r>
+    <svg class="end-rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="290" /><circle cx="300" cy="300" r="230" /><circle cx="300" cy="300" r="170" /><ellipse cx="300" cy="300" rx="290" ry="90" /></svg>
+    <p class="eye">Free SEO review</p>
+    <h2>{heading ?? 'Let’s make you easy to find'}</h2>
+    <p class="end-text">{Astro.slots.has('default') ? <slot /> : 'Send me your website or your idea. I’ll tell you what I would do first and what it costs.'}</p>
     <div class="row"><a class="btn" href="/contact">Start a project <Ui name="arrow" /></a><a class="btn alt" href={`mailto:${site.email}`}>{mail}</a></div>
   </div>
 </section>
