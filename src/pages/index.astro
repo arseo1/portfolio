@@ -63,8 +63,8 @@ const clients: [string, string, string][] = [
 ];
 
 const plans = [
-  { name: 'Starter', price: '$999', pages: 'Up to 5 pages', support: '1 month', for: 'Local businesses that need a fast, SEO-ready site', service: 'web-development' },
-  { name: 'Professional', price: '$2,499', pages: 'Up to 15 pages', support: '3 months', for: 'Growing businesses with several services or locations', service: 'web-development' },
+  { name: 'Starter', price: '$200', pages: 'Up to 5 pages', support: '1 month', for: 'Local businesses that need a fast, SEO-ready site', service: 'web-development' },
+  { name: 'Professional', price: '$350', pages: 'Up to 15 pages', support: '3 months', for: 'Growing businesses with several services or locations', service: 'web-development' },
   { name: 'Enterprise', price: 'Custom quote', pages: 'Custom', support: 'Custom', for: 'Larger sites, stores or complex builds', service: 'web-development' },
   { name: 'Local and full SEO', price: 'Custom quote based on project size', pages: 'Any size', support: 'Monthly or one-time', for: 'Businesses that need map pack and organic rankings', service: 'local-seo' },
 ];
@@ -269,14 +269,28 @@ const floating: [string, string | null, number, number][] = [
     </table>
   </section>
 
-  <section class="band" id="about">
+  <section class="band ab3" id="about">
     <div class="about2">
-      <div class="portrait card" data-r><Image src={me} alt={`${site.person}, web designer and SEO specialist`} widths={[400, 700]} sizes="(max-width: 900px) 80vw, 420px" loading="lazy" /></div>
-      <div>
+      <figure class="ab-fig" data-r>
+        <div class="ab-arch" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="ab-rings"><circle cx="200" cy="200" r="190" /><circle cx="200" cy="200" r="150" stroke-dasharray="3 9" /><circle cx="200" cy="200" r="108" /></svg>
+        </div>
+        <Image class="ab-me" src={me} alt={`${site.person}, web designer and SEO specialist`} widths={[400, 700]} sizes="(max-width: 900px) 80vw, 460px" loading="lazy" />
+        <div class="ab-badge b1" aria-hidden="true"><b>2</b><small>years in SEO<br />and web design</small></div>
+        <div class="ab-badge b2" aria-hidden="true"><b>120+</b><small>projects<br />completed</small></div>
+        <figcaption class="ab-name"><i></i><span><b>{site.person}</b><small>Founder, AR Digital</small></span></figcaption>
+      </figure>
+      <div class="ab-copy">
         <p class="eye" data-r>About</p><h2 data-r>About Abdul Rehman <span class="grad">and AR Digital</span></h2>
-        <p data-r style="--d:1">I’m Abdul Rehman, a web designer and SEO specialist who runs AR Digital. Over the past 2 years I have completed 120+ projects across local SEO, technical SEO, on-page work and website builds. It all started with one question: how does Google choose which business to show first?</p>
-        <p data-r style="--d:2">One person handles your project from audit to launch, so nothing gets lost between a designer, a developer and an SEO team. I test every page on real phones, explain each change in plain language and report results with the method behind them.</p>
-        <a class="btn" href="/contact" data-r style="--d:3">Hire me <Ui name="arrow" /></a>
+        <p class="ab-lead" data-r style="--d:1">I’m Abdul Rehman, a web designer and SEO specialist who runs AR Digital. Over the past 2 years I have completed 120+ projects across local SEO, technical SEO, on-page work and website builds. It all started with one question: how does Google choose which business to show first?</p>
+        <ul class="ab-skills" data-r style="--d:2" aria-label="What I work on"><li>Local SEO</li><li>Technical SEO</li><li>On-page SEO</li><li>Website builds</li></ul>
+        <p data-r style="--d:3">One person handles your project from audit to launch, so nothing gets lost between a designer, a developer and an SEO team. I test every page on real phones, explain each change in plain language and report results with the method behind them.</p>
+        <ul class="ab-points" data-r style="--d:4">
+          <li><Ui name="user" /><span><b>One point of contact</b>From audit to launch</span></li>
+          <li><Ui name="check" /><span><b>Tested on real phones</b>Every page, before launch</span></li>
+          <li><Ui name="report" /><span><b>Plain-language reports</b>With the method behind them</span></li>
+        </ul>
+        <div class="ab-row" data-r style="--d:5"><a class="btn" href="/contact">Hire me <Ui name="arrow" /></a><a class="ab-more" href="/about">More about me <Ui name="arrow" /></a></div>
       </div>
     </div>
   </section>

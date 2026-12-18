@@ -1047,3 +1047,47 @@ main p a:not(.btn):hover, main li a:not(.btn):hover, .prose a:hover { color: var
 /* Orbit contrast: firmer discs with a gold edge on ivory. */
 .orb-wrap .chip { background: rgb(255 255 255 / 0.9); border: 1px solid rgb(125 87 16 / 0.32); box-shadow: 0 8px 18px -10px rgb(60 40 8 / 0.55); }
 .oring { opacity: 0.75; } .ofront .oring { opacity: 0.9; }
+
+/* About, redesigned: a gold arch with turning rings, the cut-out stepping out of it, floating stat badges, then the story with skills and 3 promises. */
+.ab3 { position: relative; overflow: hidden; }
+.ab3::before { content: ''; position: absolute; left: -10%; top: 10%; width: 60%; height: 80%; background: radial-gradient(closest-side, rgb(214 168 82 / 0.14), transparent); pointer-events: none; }
+.ab3 .about2 { position: relative; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+.ab-fig { position: relative; margin: 0; height: clamp(440px, 46vw, 640px); display: flex; justify-content: center; }
+.ab-arch { position: absolute; left: 8%; right: 8%; top: 16%; bottom: 0; border-radius: 999px 999px 28px 28px; padding: 1.5px; background: linear-gradient(170deg, #f6e3ae, #c39447 40%, rgb(195 148 71 / 0.25) 85%); overflow: hidden; }
+.ab-arch::before { content: ''; position: absolute; inset: 1.5px; border-radius: inherit; background: radial-gradient(120% 70% at 50% 30%, #3a2c14, #17120a 55%, #0d0b08); }
+.ab-arch::after { content: ''; position: absolute; inset: 1.5px; border-radius: inherit; background: repeating-linear-gradient(90deg, rgb(240 200 120 / 0.05) 0 1px, transparent 1px 34px); mask: linear-gradient(transparent, #000 40%, transparent); }
+.ab-rings { position: absolute; z-index: 1; left: 50%; top: 34%; width: 118%; translate: -50% -50%; fill: none; stroke: rgb(240 200 120 / 0.32); stroke-width: 1; animation: abspin 60s linear infinite; }
+@keyframes abspin { to { rotate: 360deg; } }
+.ab-me { position: relative; z-index: 2; align-self: flex-end; height: 100%; width: auto; max-width: none; filter: drop-shadow(0 0 1px rgb(255 226 160 / 0.5)) drop-shadow(0 30px 40px rgb(0 0 0 / 0.6)); -webkit-mask: linear-gradient(#000 88%, transparent); mask: linear-gradient(#000 88%, transparent); }
+.ab-badge { position: absolute; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px; background: rgb(20 16 10 / 0.72); border: 1px solid rgb(240 200 120 / 0.35); backdrop-filter: blur(12px); box-shadow: 0 20px 40px rgb(0 0 0 / 0.45); animation: abfloat 6s ease-in-out infinite; }
+.ab-badge b { font: 600 2.2rem/1 var(--head); background: linear-gradient(120deg, #f6e3ae, #d3a657); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ab-badge small { font-size: 0.8rem; line-height: 1.3; color: var(--soft); }
+.ab-badge.b1 { left: 0; top: 38%; }
+.ab-badge.b2 { right: 0; top: 58%; animation-delay: -3s; }
+@keyframes abfloat { 50% { translate: 0 -12px; } }
+.ab-name { position: absolute; z-index: 3; left: 50%; bottom: 22px; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 14px; border-radius: 999px; background: linear-gradient(120deg, #f6e3ae, #d3a657); color: #17130b; white-space: nowrap; box-shadow: 0 14px 30px rgb(0 0 0 / 0.5); }
+.ab-name i { width: 10px; height: 10px; border-radius: 50%; background: #1f8f4e; box-shadow: 0 0 0 4px rgb(31 143 78 / 0.25); }
+.ab-name b { display: block; font: 700 1rem/1.1 var(--head); }
+.ab-name small { display: block; font-size: 0.76rem; font-weight: 600; opacity: 0.75; }
+.ab-copy .ab-lead { color: #e9e1cf; font-size: 1.2rem; }
+.ab-skills { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 24px; padding: 0; }
+.ab-skills li { padding: 8px 16px; border-radius: 999px; border: 1px solid rgb(240 200 120 / 0.3); background: rgb(240 200 120 / 0.06); color: #f3dca4; font-size: 0.9rem; font-weight: 600; }
+.ab-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 10px 0 30px; padding: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--line); }
+.ab-points li { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #110e0a; }
+.ab-points svg { width: 22px; height: 22px; color: var(--accent); }
+.ab-points b { display: block; color: var(--text, #f7f2e8); font-size: 0.98rem; margin-bottom: 4px; }
+.ab-points span { color: var(--soft); font-size: 0.85rem; line-height: 1.4; }
+.ab-row { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; }
+.about2 .ab-row .btn { margin-top: 0; }
+.ab-more { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.ab-more svg { width: 16px; transition: translate 0.3s; }
+.ab-more:hover svg { translate: 4px 0; }
+.asleep .ab-rings, .asleep .ab-badge { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ab-rings, .ab-badge { animation: none; } }
+@media (max-width: 900px) {
+  .ab3 .about2 { grid-template-columns: minmax(0, 1fr); }
+  .ab-fig { order: 0; height: clamp(420px, 110vw, 560px); max-width: 480px; width: 100%; margin: 0 auto; }
+  .ab-points { grid-template-columns: minmax(0, 1fr); }
+  .ab-points li { flex-direction: row; align-items: center; }
+}
+@media (max-width: 480px) { .ab-badge { padding: 10px 12px; } .ab-badge b { font-size: 1.6rem; } .ab-badge small { font-size: 0.72rem; } }

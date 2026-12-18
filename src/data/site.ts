@@ -40,8 +40,8 @@ export const posts = [
 ];
 
 export const webPackages = [
-  { name: 'Starter', price: '$999', for: 'A first website for a small business or personal brand', items: ['Up to 5 pages', 'Responsive design', 'Basic SEO setup', 'Contact form', 'CMS integration', '1 month of support'] },
-  { name: 'Professional', price: '$2,499', for: 'A growing business that sells or books online', items: ['Up to 15 pages', 'Custom animation', 'Advanced SEO and analytics', 'E-commerce ready', 'API integrations', '3 months of support'] },
+  { name: 'Starter', price: '$200', for: 'A first website for a small business or personal brand', items: ['Up to 5 pages', 'Responsive design', 'Basic SEO setup', 'Contact form', 'CMS integration', '1 month of support'] },
+  { name: 'Professional', price: '$350', for: 'A growing business that sells or books online', items: ['Up to 15 pages', 'Custom animation', 'Advanced SEO and analytics', 'E-commerce ready', 'API integrations', '3 months of support'] },
   { name: 'Enterprise', price: 'Custom', for: 'A large build with its own rules and systems', items: ['Unlimited pages', 'Custom architecture', 'CI/CD pipeline', 'Security hardening', 'Load testing', 'Priority support'] },
 ];
 
