@@ -8,7 +8,7 @@ import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import Stack from '../components/Stack.astro';
 import me from '../assets/me.png';
-import { site, work, posts } from '../data/site';
+import { site, work, posts, testimonials } from '../data/site';
 import { logo } from '../data/stack';
 import type { Pair } from '../data/services';
 
@@ -62,11 +62,13 @@ const clients: [string, string, string][] = [
   ['spark', 'New website owners', 'Businesses that need a fast new website with technical and local SEO set up before launch.'],
 ];
 
-const plans = [
-  { name: 'Starter', price: '$200', pages: 'Up to 5 pages', support: '1 month', for: 'Local businesses that need a fast, SEO-ready site', service: 'web-development' },
-  { name: 'Professional', price: '$350', pages: 'Up to 15 pages', support: '3 months', for: 'Growing businesses with several services or locations', service: 'web-development' },
-  { name: 'Enterprise', price: 'Custom quote', pages: 'Custom', support: 'Custom', for: 'Larger sites, stores or complex builds', service: 'web-development' },
-  { name: 'Local and full SEO', price: 'Custom quote based on project size', pages: 'Any size', support: 'Monthly or one-time', for: 'Businesses that need map pack and organic rankings', service: 'local-seo' },
+const contracts = [
+  { id: 'bronze', name: 'Bronze', for: 'A new website, ready to be found', key: ['Up to 5 pages', '1 month of support'],
+    items: ['Responsive design for phones and desktops', 'Basic SEO setup: titles, headings, schema and sitemap', 'Contact form', 'CMS integration so you can edit pages', 'Core Web Vitals checked before launch', 'Analytics set up at launch'] },
+  { id: 'silver', name: 'Silver', for: 'A bigger site with deeper SEO', key: ['Up to 15 pages', '3 months of support'],
+    items: ['Everything in the Bronze contract', 'Custom animation', 'Advanced SEO and analytics', 'E-commerce ready', 'API integrations', 'Every old URL redirected on redesigns'] },
+  { id: 'gold', name: 'Gold', for: 'The full build plus local and ongoing SEO', key: ['Pages sized to your business', 'Monthly SEO work and reporting'],
+    items: ['Everything in the Silver contract', 'Google Business Profile set up and kept accurate', 'Review requests and a reply to every review', 'Citations and NAP cleanup', 'Location pages with real local detail', 'Monthly report on calls, clicks and directions'] },
 ];
 
 const reasons: [string, string, string][] = [
@@ -198,8 +200,10 @@ const floating: [string, string | null, number, number][] = [
   <div class="band stats">
     <div data-r><b><i data-count="120">120</i>+</b><span>Projects completed</span></div>
     <div data-r style="--d:1"><b><i data-count="2">2</i> years</b><span>Hands-on SEO experience</span></div>
-    <div data-r style="--d:2"><b><i data-count="232">232</i></b><span>Tools in my stack</span></div>
+    <div data-r style="--d:2"><b><i data-count="36">36</i></b><span>Tools in my stack</span></div>
+    <div data-r style="--d:3"><b><i data-count="1">1</i></b><span>Person from audit to launch</span></div>
   </div>
+  <div class="marq" aria-hidden="true"><div>{[0, 1].map(() => <span>{['Local SEO', 'Technical SEO', 'On-page SEO', 'Google Business Profile', 'Web design', 'Astro', 'WordPress', 'Shopify', 'Guest posting', 'Core Web Vitals'].map((w) => <><b>{w}</b><i>✦</i></>)}</span>)}</div></div>
 
   <section class="band tight" id="local-seo">
     <div class="split">
@@ -308,6 +312,7 @@ const floating: [string, string | null, number, number][] = [
     <div class="grid2 devices">
       {work.map((w, i) => (
         <div class="dev" data-r style={`--d:${i % 2}`}>
+          <span class="dev-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}<small>Concept</small></span>
           <a class="laptop" href={w.href} tabindex="-1" aria-hidden="true">
             <span class="lid"><span class="cam"></span><span class="view"><Image src={shots[`../assets/work/${w.img}.png`].default} alt="" widths={[480, 800]} sizes="(max-width: 700px) 84vw, 600px" format="webp" quality={76} /></span></span>
             <span class="base"></span>
@@ -327,22 +332,23 @@ const floating: [string, string | null, number, number][] = [
     </div>
   </section>
 
-  <section class="band" id="prices">
-    <div class="title"><p class="eye" data-r>Pricing</p><h2 data-r>Website and <span class="grad">SEO pricing</span></h2><p data-r style="--d:1">Website packages come with fixed prices and support periods, so you know the full cost upfront. SEO projects are priced by project size after a free review. Size covers the number of locations, target keywords and pages, plus the competition in your area.</p></div>
-    <div class="grid4 prices">
-      {plans.map((p, i) => (
-        <div class:list={['card price', i === 1 && 'best']} data-r style={`--d:${i}`}>
-          {i === 1 && <span class="tag">Most popular</span>}
-          <h3>{p.name}</h3>
-          <p class:list={['n', p.price.length > 8 && 'q']}>{p.price}</p>
-          <p>{p.for}</p>
-          <ul><li><Ui name="check" /><span><b>Pages:</b> {p.pages}</span></li><li><Ui name="check" /><span><b>Support:</b> {p.support}</span></li></ul>
-          <a class:list={['btn', i !== 1 && 'alt']} href={`/contact?service=${p.service}`}>Start a project <Ui name="arrow" /></a>
-        </div>
+  <section class="band" id="contracts">
+    <div class="title"><p class="eye" data-r>Contracts</p><h2 data-r>Choose your <span class="grad">contract</span></h2><p data-r style="--d:1">Three contracts cover a new website on its own, a bigger site with deeper SEO, or the full build with local and ongoing SEO. Pick the one closest to your goals and I’ll confirm the scope after a free review.</p></div>
+    <div class="contracts">
+      {contracts.map((c, i) => (
+        <article class={`ct ct-${c.id}`} data-r style={`--d:${i}`}>
+          <span class="ct-coin" aria-hidden="true">{c.id[0].toUpperCase()}</span>
+          <h3>{c.name} contract</h3>
+          <p class="ct-for"><Ui name="spark" />{c.for}</p>
+          <ul class="ct-key">{c.key.map((k) => <li>{k}</li>)}</ul>
+          <ul class="ct-list">{c.items.map((k) => <li><Ui name="check" /><span>{k}</span></li>)}</ul>
+          <a class="ct-btn" href={`/contact?plan=${c.id}`}>Book {c.name} contract <Ui name="arrow" /></a>
+        </article>
       ))}
     </div>
   </section>
 
+  <div class="sep" aria-hidden="true"><i></i></div>
   <section class="band tight" id="why">
     <div class="title"><p class="eye" data-r>Why AR Digital</p><h2 data-r>Why clients choose <span class="grad">AR Digital</span></h2></div>
     <div class="grid3">
@@ -350,6 +356,18 @@ const floating: [string, string | null, number, number][] = [
     </div>
   </section>
 
+  {testimonials.length > 0 && (
+    <section class="band reviews" id="reviews">
+      <div class="title"><p class="eye" data-r>Reviews</p><h2 data-r>What clients <span class="grad">say</span></h2></div>
+      <div class="rv-track"><div class="rv-row">{[...testimonials, ...testimonials].map((t, i) => (
+        <figure class="rv card" aria-hidden={i >= testimonials.length ? 'true' : undefined}>
+          <p class="rv-stars" aria-label={`${t.stars} out of 5 stars`}>{'★'.repeat(t.stars)}</p>
+          <blockquote>{t.quote}</blockquote>
+          <figcaption><b>{t.name}</b><small>{t.role} · {t.country}</small></figcaption>
+        </figure>
+      ))}</div></div>
+    </section>
+  )}
   <Stack heading="The SEO and web tools" gold="I work with" more="View full tech stack">My work runs on 36 tools grouped into search data, SEO tools, websites, and design, hosting and AI. Core SEO tools include Google Search Console, Google Analytics, Semrush and Ahrefs, while builds use React, Next.js, Astro and TypeScript. The full <a href="/tech-stack">tech stack</a> lists every tool by category.</Stack>
 
   <Tester dark heading="Free Google title" gold="preview tool" lead="The free title preview tool shows how your title tag looks in Google results before you publish it. Type a title, check its length and spot truncation, since Google cuts long titles on mobile and desktop." />
@@ -370,7 +388,11 @@ const floating: [string, string | null, number, number][] = [
   import { realGpu } from '../scripts/gpu';
   const start = async () => {
     await import('../scripts/home');
-    if (realGpu()) (await import('../scripts/scene')).startScene(document.querySelector<HTMLElement>('.pin')!);
+    // The rings wait for the page to finish loading, and skip small screens where they barely show.
+    if (innerWidth > 700 && realGpu()) {
+      const rings = async () => (await import('../scripts/scene')).startScene(document.querySelector<HTMLElement>('.pin')!);
+      if (document.readyState === 'complete') setTimeout(rings, 600); else addEventListener('load', () => setTimeout(rings, 600), { once: true });
+    }
   };
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300);
 </script>

@@ -66,6 +66,7 @@ const current = (href: string) => (path === href || path.startsWith(href + '/') 
         <div class="foot-brand" data-r>
           <Logo sub={site.brand} />
           <p>Websites, SEO and digital marketing by {site.person}. Designed, built and ranked by one person.</p>
+          {site.available && <p class="avail"><i></i>Available for new projects</p>}
           <a class="mailto" href={`mailto:${site.email}`}>{site.email} <Ui name="up" /></a>
           {site.socials.length > 0 && <p class="row">{site.socials.map((s) => <a href={s.url} rel="me noopener">{s.label}</a>)}</p>}
         </div>

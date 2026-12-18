@@ -28,15 +28,22 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
 
   gsap.from('.serp', { rotateY: -34, x: 80, z: -160, transformPerspective: 1300, ease: 'none', scrollTrigger: scrub('.lab', 'top bottom', 'top 35%') });
 
-  // Process: the gold line draws itself.
-  gsap.from('.route .bar', { [innerWidth > 900 ? 'scaleX' : 'scaleY']: 0, ease: 'none', scrollTrigger: scrub('.route', 'top 80%', innerWidth > 900 ? 'bottom 55%' : 'bottom 70%') });
+  // Process: on wide screens the section holds still while the gold line draws and each step lights up in turn.
+  const steps = all('.route li:not(.bar)');
+  const light = (p: number) => steps.forEach((s, i) => s.classList.toggle('on', p >= i / steps.length + 0.02));
+  if (innerWidth > 900 && innerHeight > 620) {
+    document.querySelector('.route')!.classList.add('pinned');
+    gsap.fromTo('.route .bar', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#process', start: 'top top', end: '+=110%', pin: true, scrub: 0.6, onUpdate: (st) => light(st.progress) } });
+  } else {
+    gsap.from('.route .bar', { [innerWidth > 900 ? 'scaleX' : 'scaleY']: 0, ease: 'none', scrollTrigger: scrub('.route', 'top 80%', innerWidth > 900 ? 'bottom 55%' : 'bottom 70%') });
+  }
 
-  // Prices fan out from one stack on wide screens.
-  const prices = all('.prices .price');
-  if (innerWidth > 1100) {
-    gsap.set(prices, { transition: 'none' });
-    gsap.fromTo(prices, { rotateY: (i: number) => [40, 14, -14, -40][i], x: (i: number) => ['150%', '50%', '-50%', '-150%'][i], z: -260, opacity: 0, transformPerspective: 1400 },
-      { rotateY: 0, x: 0, z: 0, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: '.prices', start: 'top 78%' }, onComplete: () => gsap.set(prices, { clearProps: 'transform,opacity,transition' }) });
+  // Contracts fan out from one stack on wide screens.
+  const cards = all('.contracts .ct');
+  if (innerWidth > 1100 && cards.length) {
+    gsap.set(cards, { transition: 'none' });
+    gsap.fromTo(cards, { rotateY: (i: number) => [30, 0, -30][i], x: (i: number) => ['100%', '0%', '-100%'][i], z: (i: number) => [-260, -120, -260][i], opacity: 0, transformPerspective: 1400 },
+      { rotateY: 0, x: 0, z: 0, opacity: 1, duration: 1.3, ease: 'power3.out', stagger: 0.08, scrollTrigger: { trigger: '.contracts', start: 'top 78%' }, onComplete: () => gsap.set(cards, { clearProps: 'transform,opacity,transition' }) });
   }
 
   // The closing card rises and settles as it comes into view.
@@ -77,7 +84,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
         n.replaceWith(frag);
       } else if (n.nodeType === 1 && (n as Element).tagName !== 'BR') (n as Element).classList.add('w');
     }
-    gsap.fromTo(h.querySelectorAll('.w'), { opacity: 0.16 }, { opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: h, start: 'top 88%', end: 'top 45%', scrub: 0.6 } });
+    gsap.fromTo(h.querySelectorAll('.w'), { opacity: 0.3 }, { opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: h, start: 'top 96%', end: 'top 68%', scrub: 0.5 } });
   });
 });
 

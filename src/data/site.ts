@@ -7,7 +7,12 @@ export const site = {
   socials: [] as { label: string; url: string }[],
   // Digits only, with country code. Adds a WhatsApp button to the contact page once set.
   whatsapp: '',
+  // Shows an "Available for new projects" dot in the footer. Set to false when you are fully booked.
+  available: true,
 };
+
+// Real client reviews only. The homepage reviews section appears once at least one is added.
+export const testimonials: { quote: string; name: string; role: string; country: string; stars: number }[] = [];
 
 // The About page timeline, oldest first. Add real jobs, projects and dates here; `when` can be a year or a range.
 export const journey: { when: string; title: string; text: string }[] = [

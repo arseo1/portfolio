@@ -174,3 +174,24 @@ document.querySelectorAll<HTMLElement>('[data-orb]').forEach((orb) => {
     });
   });
 });
+
+// Buttons lean towards the pointer a little, like a magnet, and spring back when it leaves.
+if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  document.querySelectorAll<HTMLElement>('.btn').forEach((b) => {
+    b.addEventListener('pointermove', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', `${((e.clientX - r.left) / r.width - 0.5) * 12}px`);
+      b.style.setProperty('--my', `${((e.clientY - r.top) / r.height - 0.5) * 10}px`);
+    }, { passive: true });
+    b.addEventListener('pointerleave', () => { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); });
+  });
+}
+
+// Lazy images start soft and sharpen once they have loaded.
+document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
+  if (img.complete) return;
+  img.classList.add('soft');
+  const done = () => img.classList.remove('soft');
+  img.addEventListener('load', done, { once: true });
+  img.addEventListener('error', done, { once: true });
+});

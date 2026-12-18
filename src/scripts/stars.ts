@@ -18,7 +18,7 @@ export function startStars() {
     canvas.width = w * dpr; canvas.height = h * dpr;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     // Spread evenly through a ball: a random direction, and a radius weighted towards the outside.
-    const n = Math.round(Math.min(900, Math.max(350, (w * h) / 1700)));
+    const n = w < 700 ? 260 : Math.round(Math.min(900, Math.max(350, (w * h) / 1700)));
     xs = new Float32Array(n); ys = new Float32Array(n); zs = new Float32Array(n); tint = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       const u = Math.random() * 2 - 1, a = Math.random() * Math.PI * 2, r = 1.2 * Math.cbrt(Math.random()), s = Math.sqrt(1 - u * u);

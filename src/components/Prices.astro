@@ -5,8 +5,8 @@ const { service, packages } = Astro.props;
 ---
 <div class="grid3 prices">
   {packages.map((p, i) => (
-    <div class:list={['card price', i === 1 && 'best']} data-r style={`--d:${i}`}>
-      {i === 1 && <span class="tag">Best for growth</span>}
+    <div class:list={['card price', i === 1 && 'best', i === 0 && 'edge']} data-r style={`--d:${i}`}>
+      {i === 1 && <span class="tag">Most popular</span>}
       <h3>{p.name}</h3><p class="n">{p.price}</p><p>{p.for}</p>
       <ul>{p.items.map((t) => <li><Ui name="check" />{t}</li>)}</ul>
       <a class:list={['btn', i !== 1 && 'alt']} href={`/contact?service=${service}`}>Choose {p.name}</a>

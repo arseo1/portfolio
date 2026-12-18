@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Ui from '../components/Ui.astro';
 import { site } from '../data/site';
 import { services } from '../data/services';
-const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+const contracts = ['Not sure', 'Bronze', 'Silver', 'Gold'];
 ---
 <Layout title="Contact AR Digital for a Website or SEO Quote" description="Send your website or your idea and what you want to change. You get a direct answer about what to do first, what it costs and how long it takes." crumbs={[['Contact', '/contact']]}>
   <section class="sub has-globe" style="padding-bottom:50px"><div><p class="eye">Contact</p><h1>Get a website or SEO quote, <span class="grad">straight from me</span></h1><p class="lead" style="margin-bottom:0">Tell me what you need in two or three sentences. I’ll take it from there.</p></div><div class="globe" aria-hidden="true"></div></section>
@@ -14,15 +14,16 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
       {site.whatsapp && <a class="card" href={`https://wa.me/${site.whatsapp}`}><h3>WhatsApp</h3><p>Send me a message</p></a>}
       <div class="card"><h3>What happens next</h3><p style="margin-top:12px">1. I look at your website or idea.</p><p>2. You get a reply with what I’d do first.</p><p>3. We agree a price in writing before work begins.</p></div>
     </aside>
-    <form class="card form" id="contact-form" data-key={key} data-email={site.email}>
-      <div class="half"><label for="name">Name</label><input class="fld" id="name" name="name" autocomplete="name" required /></div>
-      <div class="half"><label for="email">Email</label><input class="fld" id="email" name="email" type="email" autocomplete="email" required /></div>
-      <div class="half"><label for="website">Website, if you have one</label><input class="fld" id="website" name="website" inputmode="url" autocomplete="url" /></div>
+    <form class="card form" id="contact-form" data-email={site.email}>
+      <div class="half fl2"><label for="name">Name</label><input class="fld" id="name" name="name" autocomplete="name" placeholder=" " required /></div>
+      <div class="half fl2"><label for="email">Email</label><input class="fld" id="email" name="email" type="email" autocomplete="email" placeholder=" " required /></div>
+      <div class="half fl2"><label for="website">Website, if you have one</label><input class="fld" id="website" name="website" inputmode="url" autocomplete="url" placeholder=" " /></div>
       <div class="half"><label for="service">Service</label><select class="fld" id="service" name="service"><option value="not-sure">Not sure yet</option>{services.map((s) => <option value={s.slug}>{s.name}</option>)}</select></div>
-      <fieldset><legend>Budget</legend><div class="opts">{['Not sure', 'Under $1,000', '$1,000 to $3,000', '$3,000 to $10,000', 'Over $10,000'].map((b, i) => <label><input type="radio" name="budget" value={b} checked={i === 0} /><span>{b}</span></label>)}</div></fieldset>
-      <div><label for="message">What do you need?</label><textarea class="fld" id="message" name="message" rows="5" required></textarea></div>
+      <fieldset><legend>Contract</legend><div class="opts">{contracts.map((c, i) => <label><input type="radio" name="contract" value={c} checked={i === 0} /><span>{c === 'Not sure' ? c : `${c} contract`}</span></label>)}</div></fieldset>
+      <fieldset><legend>Budget</legend><div class="opts">{['Not sure', 'Under $300', '$300 to $1,000', '$1,000 to $3,000', 'Over $3,000'].map((b, i) => <label><input type="radio" name="budget" value={b} checked={i === 0} /><span>{b}</span></label>)}</div></fieldset>
+      <div class="fl2"><label for="message">What do you need?</label><textarea class="fld" id="message" name="message" rows="5" placeholder=" " required></textarea></div>
       <div class="trap" aria-hidden="true"><label for="botcheck">Leave this empty</label><input id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" /></div>
-      <div><button class="btn" type="submit">{key ? 'Send message' : 'Open in my email app'} <Ui name="arrow" /></button></div>
+      <div><button class="btn" type="submit">Send message <Ui name="arrow" /></button></div>
       <p class="status" role="status"></p>
     </form>
   </section>
@@ -38,33 +39,34 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
   const select = form.elements.namedItem('service') as HTMLSelectElement;
   const wanted = new URLSearchParams(location.search).get('service');
   if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+  // A contract chosen on the homepage arrives as ?plan=bronze|silver|gold.
+  const plan = new URLSearchParams(location.search).get('plan');
+  if (plan && /^(bronze|silver|gold)$/i.test(plan)) form.querySelector<HTMLInputElement>(`input[name="contract"][value="${plan[0].toUpperCase() + plan.slice(1).toLowerCase()}"]`)?.click();
   const say = (text: string, state: 'ok' | 'bad') => { status.textContent = text; status.dataset.state = state; };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (data.botcheck) return;
-    delete data.botcheck;
-    const { key, email } = form.dataset;
-    const subject = `Project enquiry from ${data.name}`;
-    const text = `${data.message}\n\nName: ${data.name}\nEmail: ${data.email}\nWebsite: ${data.website || 'none given'}\nService: ${select.selectedOptions[0].text}\nBudget: ${data.budget}`;
-    if (!key) {
-      location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-      return say(`Your email app should open with the message ready. Press send there. If nothing opened, write to ${email}.`, 'ok');
-    }
+    data.service = select.selectedOptions[0].text;
+    const email = form.dataset.email!;
+    // Opens the visitor's email app with the message ready, used when the mail server cannot be reached.
+    const viaMailApp = () => {
+      const text = `${data.message}\n\nName: ${data.name}\nEmail: ${data.email}\nWebsite: ${data.website || 'none given'}\nService: ${data.service}\nContract: ${data.contract}\nBudget: ${data.budget}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent(`Project enquiry from ${data.name}`)}&body=${encodeURIComponent(text)}`;
+      say(`Your email app should open with the message ready. Press send there. If nothing opened, write to ${email}.`, 'ok');
+    };
     button.disabled = true;
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ access_key: key, subject, ...data }),
-      });
-      if (!res.ok || !(await res.json()).success) throw new Error();
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      if (res.status === 404 || res.status === 503) { viaMailApp(); return; }
+      if (!res.ok) throw new Error();
       form.reset();
       say('Sent. I’ll reply to the email address you gave.', 'ok');
     } catch {
       say(`That didn’t send, and your message is still here. Try again, or write to ${email}.`, 'bad');
+    } finally {
+      button.disabled = false;
     }
-    button.disabled = false;
   });
 </script>
