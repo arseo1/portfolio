@@ -839,3 +839,5 @@ h2 { font-size: clamp(2.3rem, 4.6vw, 4.5rem); line-height: 1; }
 .cur-ring[data-l][data-s="link"]::before { background: rgb(125 87 16 / 0.14); border-color: #7d5710; }
 .cur-dot[data-l]::before { background: #7d5710; box-shadow: none; }
 .cur-ring[data-l][data-s="text"]::before { background: #7d5710; }
+.cur-line { position: fixed; inset: 0; z-index: 1999; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.cur-on .cur-line { opacity: 1; }

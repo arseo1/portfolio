@@ -88,6 +88,38 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
   const mk = (c: string) => { const d = document.createElement('div'); d.className = c; d.setAttribute('aria-hidden', 'true'); document.body.append(d); return d; };
   const glow = mk('cur-glow'), ring = mk('cur-ring'), dot = mk('cur-dot');
   const label = document.createElement('span'); ring.append(label);
+  // The gold line: the last few pointer positions drawn as a tapering ribbon on a see-through canvas.
+  const cv = document.createElement('canvas'); cv.className = 'cur-line'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);
+  const cx = cv.getContext('2d')!;
+  const fit = () => { const d = Math.min(devicePixelRatio || 1, 1.5); cv.width = innerWidth * d; cv.height = innerHeight * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+  fit(); addEventListener('resize', fit);
+  const pts: { x: number; y: number }[] = [];
+  let idle = 0, lightBg = false;
+  const draw = (hx: number, hy: number) => {
+    pts.unshift({ x: hx, y: hy });
+    if (pts.length > 34) pts.pop();
+    const still = pts.every((p) => Math.abs(p.x - hx) < 0.5 && Math.abs(p.y - hy) < 0.5);
+    idle = still ? idle + 1 : 0;
+    if (idle > 2) return;
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    if (still || !on) return;
+    cx.lineCap = 'round'; cx.lineJoin = 'round';
+    for (let i = 1; i < pts.length - 1; i++) {
+      const k = 1 - i / pts.length;
+      const a = pts[i - 1], b = pts[i], c = pts[i + 1];
+      cx.beginPath();
+      cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2);
+      cx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2);
+      // A wide faint glow under a thin bright core, both fading toward the tail.
+      if (lightBg) {
+        cx.strokeStyle = `rgba(168, 118, 32, ${(0.16 * k).toFixed(3)})`; cx.lineWidth = 10 * k + 2; cx.stroke();
+        cx.strokeStyle = `rgba(${150 - 30 * (1 - k)}, ${100 - 20 * (1 - k)}, 20, ${(0.95 * k).toFixed(3)})`; cx.lineWidth = 4 * k + 0.5; cx.stroke();
+      } else {
+        cx.strokeStyle = `rgba(230, 180, 90, ${(0.2 * k).toFixed(3)})`; cx.lineWidth = 12 * k + 2; cx.stroke();
+        cx.strokeStyle = `rgba(${246 - 40 * (1 - k)}, ${223 - 60 * (1 - k)}, ${164 - 90 * (1 - k)}, ${(0.95 * k).toFixed(3)})`; cx.lineWidth = 4 * k + 0.5; cx.stroke();
+      }
+    }
+  };
   const labels: [string, string][] = [['.dev, .shot', 'Open'], ['.guide, .scard', 'Read'], ['.globe canvas', 'Drag'], ['.price', 'Choose']];
   let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, gx = x, gy = y, vy = 0, lastY = scrollY, on = false, hot = '', big = '';
   addEventListener('pointermove', (e) => {
@@ -100,7 +132,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     hot = typing ? 'text' : big ? 'big' : t.closest?.('a, button, summary, label, [role="button"]') ? 'link' : '';
     ring.dataset.s = dot.dataset.s = hot;
     const light = !!t.closest?.('.panel, .end-card, .lab, .phone');
-    ring.toggleAttribute('data-l', light); dot.toggleAttribute('data-l', light);
+    ring.toggleAttribute('data-l', light); dot.toggleAttribute('data-l', light); lightBg = light;
     label.textContent = big;
   }, { passive: true });
   document.addEventListener('pointerleave', () => { on = false; root.classList.remove('cur-on'); });
@@ -116,6 +148,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
     dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     ring.style.transform = `translate3d(${rx}px, ${ry - Math.sign(vy) * s * 14}px, 0) scale(${1 - s * 0.35}, ${1 + s})`;
     glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+    draw(x, y);
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
