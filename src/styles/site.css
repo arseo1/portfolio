@@ -1230,3 +1230,8 @@ img { transition: filter 0.7s var(--ease), opacity 0.7s; }
 .ct-btn:hover .ui { translate: 4px 0; }
 .ct-gold .ct-btn { background: linear-gradient(180deg, #efd7a2, #cfa862); color: #17130b; box-shadow: 0 14px 34px -12px rgb(230 180 80 / 0.7); }
 @media (max-width: 1000px) { .contracts { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }
+
+/* Proof strip: numbers never wrap; the unit word sits smaller beside the number. */
+.stats b { white-space: nowrap; }
+.stats .unit { font-style: normal; font-size: 0.5em; letter-spacing: -0.02em; margin-left: 0.12em; }
+@media (max-width: 640px) { .stats > div { padding: 0 12px; } .stats > div:nth-child(odd) { padding-left: 0; } .stats b { font-size: min(2.4rem, 10vw); } }

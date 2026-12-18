@@ -9,7 +9,7 @@ import Cta from '../components/Cta.astro';
 import Stack from '../components/Stack.astro';
 import me from '../assets/me.png';
 import { site, work, posts, testimonials } from '../data/site';
-import { logo } from '../data/stack';
+import { logo, total } from '../data/stack';
 import type { Pair } from '../data/services';
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/work/*.png', { eager: true });
@@ -199,8 +199,8 @@ const floating: [string, string | null, number, number][] = [
 
   <div class="band stats">
     <div data-r><b><i data-count="120">120</i>+</b><span>Projects completed</span></div>
-    <div data-r style="--d:1"><b><i data-count="2">2</i> years</b><span>Hands-on SEO experience</span></div>
-    <div data-r style="--d:2"><b><i data-count="36">36</i></b><span>Tools in my stack</span></div>
+    <div data-r style="--d:1"><b><i data-count="2">2</i><em class="unit"> years</em></b><span>Hands-on SEO experience</span></div>
+    <div data-r style="--d:2"><b><i data-count={total}>{total}</i></b><span>Tools in my stack</span></div>
     <div data-r style="--d:3"><b><i data-count="1">1</i></b><span>Person from audit to launch</span></div>
   </div>
   <div class="marq" aria-hidden="true"><div>{[0, 1].map(() => <span>{['Local SEO', 'Technical SEO', 'On-page SEO', 'Google Business Profile', 'Web design', 'Astro', 'WordPress', 'Shopify', 'Guest posting', 'Core Web Vitals'].map((w) => <><b>{w}</b><i>✦</i></>)}</span>)}</div></div>
@@ -368,7 +368,7 @@ const floating: [string, string | null, number, number][] = [
       ))}</div></div>
     </section>
   )}
-  <Stack heading="The SEO and web tools" gold="I work with" more="View full tech stack">My work runs on 36 tools grouped into search data, SEO tools, websites, and design, hosting and AI. Core SEO tools include Google Search Console, Google Analytics, Semrush and Ahrefs, while builds use React, Next.js, Astro and TypeScript. The full <a href="/tech-stack">tech stack</a> lists every tool by category.</Stack>
+  <Stack heading="The SEO and web tools" gold="I work with" more="View full tech stack">My work runs on {total} tools grouped into search data, SEO tools, websites, and design, hosting and AI. Core SEO tools include Google Search Console, Google Analytics, Semrush and Ahrefs, while builds use React, Next.js, Astro and TypeScript. The full <a href="/tech-stack">tech stack</a> lists every tool by category.</Stack>
 
   <Tester dark heading="Free Google title" gold="preview tool" lead="The free title preview tool shows how your title tag looks in Google results before you publish it. Type a title, check its length and spot truncation, since Google cuts long titles on mobile and desktop." />
 
