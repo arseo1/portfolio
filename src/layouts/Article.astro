@@ -1,7 +1,8 @@
 ---
 import Layout from './Layout.astro';
 import Cta from '../components/Cta.astro';
-import { site } from '../data/site';
+import Ui from '../components/Ui.astro';
+import { site, posts } from '../data/site';
 interface Props { title: string; description: string; h1: string; lead: string; date: string; path: string }
 const { title, description, h1, lead, date, path } = Astro.props;
 const schema = [{ '@type': 'BlogPosting', headline: h1, description, datePublished: date, dateModified: date, image: `${site.url}/og.png`, mainEntityOfPage: site.url + path, author: { '@id': `${site.url}/#person` }, publisher: { '@id': `${site.url}/#business` } }];
@@ -25,7 +26,14 @@ const minutes = Math.max(1, Math.round(raw.replace(/<[^>]+>/g, ' ').split(/\s+/)
       {toc.length > 1 && <aside class="toc" aria-label="On this page"><p class="eye">On this page</p><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></aside>}
     </div>
   </section>
+  {posts.some((p) => p.href !== path) && (
+    <section class="band tight related">
+      <div class="title"><p class="eye" data-r>Keep reading</p><h2 data-r>Related <span class="grad">guides</span></h2></div>
+      <div class="posts">{posts.filter((p) => p.href !== path).map((p) => <a href={p.href} data-r><h3>{p.title}</h3><p>{p.summary}</p><span class="go"><Ui name="up" /></span></a>)}</div>
+    </section>
+  )}
   <Cta />
+  <div class="rprog" aria-hidden="true"><i></i></div>
 </Layout>
 <script>
   // The contents list marks the section you are reading.
@@ -34,4 +42,11 @@ const minutes = Math.max(1, Math.round(raw.replace(/<[^>]+>/g, ' ').split(/\s+/)
     for (const e of es) if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
   }, { rootMargin: '-20% 0px -70% 0px' });
   document.querySelectorAll('.prose h2[id]').forEach((h) => io.observe(h));
+
+  // A gold bar across the top fills as you read the article itself.
+  const body = document.querySelector<HTMLElement>('.prose')!, bar = document.querySelector<HTMLElement>('.rprog i')!;
+  let queued = false;
+  const fill = () => { queued = false; const r = body.getBoundingClientRect(); bar.style.transform = `scaleX(${Math.min(1, Math.max(0, (innerHeight * 0.3 - r.top) / Math.max(1, r.height - innerHeight * 0.4))).toFixed(4)})`; };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(fill); } }, { passive: true });
+  fill();
 </script>

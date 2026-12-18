@@ -6,6 +6,7 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') { root.classList.re
 
 // Header: frosted once you scroll, hides while you scroll down, comes back when you scroll up. A gold line shows how far you are.
 const top = document.querySelector<HTMLElement>('.top')!;
+const mbar = document.querySelector('.mbar'), foot = document.querySelector<HTMLElement>('.foot');
 let last = scrollY, queued = false;
 const onScroll = () => {
   queued = false;
@@ -16,6 +17,8 @@ const onScroll = () => {
   last = y;
   top.style.setProperty('--p', (y / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
   root.classList.toggle('far', y > innerHeight * 1.6);
+  // Phone action bar: shows after the first screen, steps aside at the footer.
+  if (mbar) root.classList.toggle('mb', y > innerHeight * 0.8 && foot!.getBoundingClientRect().top > innerHeight - 40);
 };
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
 onScroll();
@@ -82,7 +85,9 @@ document.querySelectorAll('.viz').forEach((el) => awake.observe(el));
 
 // Gold specks behind the dark sections, started once the page has settled.
 const stars = () => import('./stars').then((m) => m.startStars());
-if ('requestIdleCallback' in window) requestIdleCallback(stars, { timeout: 2500 }); else setTimeout(stars, 800);
+// The stars wait until the page has loaded and the browser is idle, so they never hold up the first paint.
+const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(stars, { timeout: 3000 }) : setTimeout(stars, 300));
+if (document.readyState === 'complete') setTimeout(idle, 1200); else addEventListener('load', () => setTimeout(idle, 1200), { once: true });
 
 // A gold cursor follows the mouse: a dot on the pointer, a ring that trails it and stretches while you scroll, and a soft glow behind.
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -195,3 +200,44 @@ document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img)
   img.addEventListener('load', done, { once: true });
   img.addEventListener('error', done, { once: true });
 });
+
+// Paragraphs rise line by line from behind a mask the first time they scroll in (wide screens only).
+// The lines are measured once, and the original markup comes back after the reveal, so resizing is safe.
+if (innerWidth > 900 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const split = (p: HTMLElement) => {
+    const original = p.innerHTML;
+    const tokens: Node[] = [];
+    for (const n of [...p.childNodes]) {
+      if (n.nodeType !== 3) { tokens.push(n); continue; }
+      for (const w of n.textContent!.split(/(\s+)/)) {
+        if (!w) continue;
+        if (/^\s+$/.test(w)) { tokens.push(document.createTextNode(' ')); continue; }
+        const s = document.createElement('span'); s.textContent = w; tokens.push(s);
+      }
+    }
+    p.textContent = '';
+    p.append(...tokens);
+    const lines: Node[][] = [];
+    let last = NaN;
+    for (const t of tokens) {
+      if (t.nodeType === 3) { lines.at(-1)?.push(t); continue; }
+      const y = Math.round((t as HTMLElement).getClientRects()[0]?.top ?? last);
+      if (!(Math.abs(y - last) < 4)) { lines.push([]); last = y; }
+      lines.at(-1)!.push(t);
+    }
+    p.textContent = '';
+    lines.forEach((ln, i) => {
+      const outer = document.createElement('span'), inner = document.createElement('span');
+      outer.className = 'ln'; inner.style.setProperty('--l', String(i));
+      while (ln.length && ln[0].nodeType === 3) ln.shift();
+      inner.append(...ln); outer.append(inner); p.append(outer);
+    });
+    p.classList.add('lines');
+    new MutationObserver((_m, o) => {
+      if (!p.classList.contains('in')) return;
+      o.disconnect();
+      setTimeout(() => { p.innerHTML = original; p.classList.remove('lines'); }, lines.length * 90 + 1400);
+    }).observe(p, { attributes: true, attributeFilter: ['class'] });
+  };
+  document.fonts.ready.then(() => document.querySelectorAll<HTMLElement>('.title > p[data-r]:not(.in), .lead2[data-r]:not(.in), .ab-copy > p[data-r]:not(.in)').forEach(split));
+}

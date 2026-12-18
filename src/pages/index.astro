@@ -217,7 +217,7 @@ const floating: [string, string | null, number, number][] = [
           <div class="q"><Ui name="search" /> dentist near me</div>
           <svg class="gmap" viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice">
             <rect width="300" height="170" fill="#e8e4d8" /><path d="M0 120 C60 110 90 140 160 118 S260 80 300 96" stroke="#fff" stroke-width="11" fill="none" /><path d="M90 0 L120 170M210 0 C200 60 240 110 226 170" stroke="#fff" stroke-width="8" fill="none" /><path d="M0 40 L300 58" stroke="#f6d98c" stroke-width="9" fill="none" /><rect x="20" y="70" width="50" height="34" rx="4" fill="#cfe3c0" />
-            {[[150, 92, 1], [62, 50, 2], [250, 126, 3]].map(([x, y, n]) => <g class="mp" transform={`translate(${x} ${y})`} style={`--n:${n}`}><path d="M0 0c-10-11-15-17-15-25a15 15 0 0 1 30 0c0 8-5 14-15 25z" fill={n === 1 ? '#c8962f' : '#8a8577'} /><text y="-21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{n}</text></g>)}
+            {[[150, 92, 1], [62, 50, 2], [250, 126, 3]].map(([x, y, n]) => <g class="mp" transform={`translate(${x} ${y})`} style={`--n:${n}`}>{n === 1 && <circle class="mp-ring" r="9" />}<path d="M0 0c-10-11-15-17-15-25a15 15 0 0 1 30 0c0 8-5 14-15 25z" fill={n === 1 ? '#c8962f' : '#8a8577'} /><text y="-21" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">{n}</text></g>)}
           </svg>
           <div class="lst">
             <div class="row1 on" style="--n:0"><b>Your business</b><span class="st">4.9 ★★★★★ <em>(212)</em></span><span class="mt">Dentist · Open now · 0.8 km</span><span class="acts"><i>Call</i><i>Directions</i></span></div>
@@ -389,7 +389,9 @@ const floating: [string, string | null, number, number][] = [
   const start = async () => {
     await import('../scripts/home');
     // The rings wait for the page to finish loading, and skip small screens where they barely show.
-    if (innerWidth > 700 && realGpu()) {
+    // Only on a capable machine: more than 4 cores and at least 4 GB of memory. Others keep the CSS rings round the disc.
+    const strong = (navigator.hardwareConcurrency || 4) > 4 && ((navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8) >= 4;
+    if (innerWidth > 700 && strong && realGpu()) {
       const rings = async () => (await import('../scripts/scene')).startScene(document.querySelector<HTMLElement>('.pin')!);
       if (document.readyState === 'complete') setTimeout(rings, 600); else addEventListener('load', () => setTimeout(rings, 600), { once: true });
     }

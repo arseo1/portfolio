@@ -15,15 +15,21 @@ const contracts = ['Not sure', 'Bronze', 'Silver', 'Gold'];
       <div class="card"><h3>What happens next</h3><p style="margin-top:12px">1. I look at your website or idea.</p><p>2. You get a reply with what I’d do first.</p><p>3. We agree a price in writing before work begins.</p></div>
     </aside>
     <form class="card form" id="contact-form" data-email={site.email}>
-      <div class="half fl2"><label for="name">Name</label><input class="fld" id="name" name="name" autocomplete="name" placeholder=" " required /></div>
-      <div class="half fl2"><label for="email">Email</label><input class="fld" id="email" name="email" type="email" autocomplete="email" placeholder=" " required /></div>
-      <div class="half fl2"><label for="website">Website, if you have one</label><input class="fld" id="website" name="website" inputmode="url" autocomplete="url" placeholder=" " /></div>
-      <div class="half"><label for="service">Service</label><select class="fld" id="service" name="service"><option value="not-sure">Not sure yet</option>{services.map((s) => <option value={s.slug}>{s.name}</option>)}</select></div>
+      <ol class="steps" aria-hidden="true"><li class="cur"><i>1</i>Your project</li><li><i>2</i>Your details</li></ol>
+      <div class="step" data-step="1">
+      <div><label for="service">Service</label><select class="fld" id="service" name="service"><option value="not-sure">Not sure yet</option>{services.map((s) => <option value={s.slug}>{s.name}</option>)}</select></div>
       <fieldset><legend>Contract</legend><div class="opts">{contracts.map((c, i) => <label><input type="radio" name="contract" value={c} checked={i === 0} /><span>{c === 'Not sure' ? c : `${c} contract`}</span></label>)}</div></fieldset>
       <fieldset><legend>Budget</legend><div class="opts">{['Not sure', 'Under $300', '$300 to $1,000', '$1,000 to $3,000', 'Over $3,000'].map((b, i) => <label><input type="radio" name="budget" value={b} checked={i === 0} /><span>{b}</span></label>)}</div></fieldset>
+        <div class="nav2"><button class="btn" type="button" data-next hidden>Next: your details <Ui name="arrow" /></button></div>
+      </div>
+      <div class="step" data-step="2">
+      <div class="half fl2"><label for="name">Name</label><input class="fld" id="name" name="name" autocomplete="name" placeholder=" " required /></div>
+      <div class="half fl2"><label for="email">Email</label><input class="fld" id="email" name="email" type="email" autocomplete="email" placeholder=" " required /></div>
+      <div class="fl2"><label for="website">Website, if you have one</label><input class="fld" id="website" name="website" inputmode="url" autocomplete="url" placeholder=" " /></div>
       <div class="fl2"><label for="message">What do you need?</label><textarea class="fld" id="message" name="message" rows="5" placeholder=" " required></textarea></div>
       <div class="trap" aria-hidden="true"><label for="botcheck">Leave this empty</label><input id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" /></div>
-      <div><button class="btn" type="submit">Send message <Ui name="arrow" /></button></div>
+        <div class="nav2"><button class="btn alt" type="button" data-back hidden>Back</button><button class="btn" type="submit">Send message <Ui name="arrow" /></button></div>
+      </div>
       <p class="status" role="status"></p>
     </form>
   </section>
@@ -42,6 +48,21 @@ const contracts = ['Not sure', 'Bronze', 'Silver', 'Gold'];
   // A contract chosen on the homepage arrives as ?plan=bronze|silver|gold.
   const plan = new URLSearchParams(location.search).get('plan');
   if (plan && /^(bronze|silver|gold)$/i.test(plan)) form.querySelector<HTMLInputElement>(`input[name="contract"][value="${plan[0].toUpperCase() + plan.slice(1).toLowerCase()}"]`)?.click();
+  // Two steps: the project first, then contact details. Without JavaScript both steps show at once.
+  const [s1, s2] = [...form.querySelectorAll<HTMLElement>('.step')];
+  const marks = form.querySelectorAll('.steps li');
+  const go = (n: 1 | 2) => {
+    s1.hidden = n === 2; s2.hidden = n === 1;
+    marks.forEach((m, i) => { m.classList.toggle('cur', i === n - 1); m.classList.toggle('done', i < n - 1); });
+    (n === 2 ? form.querySelector<HTMLInputElement>('#name') : select)!.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  form.classList.add('two');
+  form.querySelectorAll<HTMLElement>('[data-next], [data-back]').forEach((el) => (el.hidden = false));
+  form.querySelector('[data-next]')!.addEventListener('click', () => go(2));
+  form.querySelector('[data-back]')!.addEventListener('click', () => go(1));
+  s2.hidden = true;
+  form.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !s1.hidden && (e.target as HTMLElement).tagName !== 'BUTTON') { e.preventDefault(); go(2); } });
   const say = (text: string, state: 'ok' | 'bad') => { status.textContent = text; status.dataset.state = state; };
 
   form.addEventListener('submit', async (e) => {

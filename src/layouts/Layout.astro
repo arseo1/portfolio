@@ -78,6 +78,7 @@ const current = (href: string) => (path === href || path.startsWith(href + '/') 
       <div class="foot-bar"><p>© {new Date().getFullYear()} {site.brand}. All rights reserved.</p><a class="up" href="#main">Back to top <i><Ui name="top" /></i></a></div>
     </footer>
     {site.whatsapp && <a class="btn wa" href={`https://wa.me/${site.whatsapp}`}>Chat on WhatsApp</a>}
+    {path !== '/contact' && <div class="mbar"><a class="btn" href="/contact">Start a project <Ui name="arrow" /></a><a class="btn alt" href={`mailto:${site.email}`}>Email me</a></div>}
     <a class="totop" href="#main" aria-label="Back to top"><Ui name="top" /></a>
     <script>
       import '../scripts/site';

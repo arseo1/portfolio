@@ -23,6 +23,14 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   // The AI bars grow from nothing.
   gsap.from('.bars i', { scaleY: 0, transformOrigin: '50% 100%', duration: 1.2, ease: 'power3.out', stagger: 0.25, scrollTrigger: { trigger: '.bars', start: 'top 85%' } });
 
+  // Concept designs: on wide screens the section holds still and the laptops slide sideways like a showroom.
+  if (innerWidth > 1100 && innerHeight > 700) {
+    const work = $('#work'), row = $('.devices');
+    work.classList.add('hscroll');
+    const dist = () => Math.max(0, row.scrollWidth - row.clientWidth);
+    gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: work, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true } });
+  }
+
   // Laptop lids open as each one scrolls up the screen.
   all('.laptop .lid').forEach((lid) => gsap.from(lid, { rotateX: 72, transformPerspective: 1400, transformOrigin: '50% 100%', ease: 'none', scrollTrigger: scrub(lid, 'top bottom', 'top 45%') }));
 
@@ -97,6 +105,32 @@ mm.add('(min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference)', ()
     .to('.fl', { x: (i: number) => [-160, 160, -200, 180][i], y: (i: number) => [-120, -140, 60, 80][i], opacity: 0, duration: 0.5 }, 0)
     .to('.fore', { opacity: 0, y: -60, duration: 0.3 }, 0);
 });
-$('.hero').addEventListener('pointermove', (e) => $('.name').style.setProperty('--mx', (e.clientX / innerWidth - 0.5).toFixed(3)), { passive: true });
+// Hero depth: the name, the floating tools, the disc and the portrait move by different amounts with the mouse.
+$('.hero').addEventListener('pointermove', (e) => {
+  const mx = (e.clientX / innerWidth - 0.5).toFixed(3), my = (e.clientY / innerHeight - 0.5).toFixed(3);
+  $('.name').style.setProperty('--mx', mx);
+  $('.pin').style.setProperty('--mx', mx); $('.pin').style.setProperty('--my', my);
+}, { passive: true });
 
-document.fonts.ready.then(() => ScrollTrigger.refresh());
+// The map pins drop in once the phone is on screen.
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { e.target.classList.add('dropped'); o.disconnect(); } }, { threshold: 0.35 }).observe($('.phone'));
+
+// Section dots on wide screens: where you are on the page, and a jump to any section.
+{
+  const secs = [...document.querySelectorAll<HTMLElement>('main section[id]')].filter((s) => s.querySelector('.eye'));
+  const nav = document.createElement('nav');
+  nav.className = 'dots'; nav.setAttribute('aria-label', 'Page sections');
+  nav.innerHTML = secs.map((s) => `<a href="#${s.id}"><span>${s.querySelector('.eye')!.textContent!.trim()}</span></a>`).join('');
+  document.body.append(nav);
+  const links = [...nav.querySelectorAll('a')];
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach((s) => io.observe(s));
+  const toggle = () => nav.classList.toggle('show', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', toggle, { passive: true }); toggle();
+}
+
+// Pinned sections push everything below them down, so triggers are measured in page order, not creation order.
+ScrollTrigger.sort();
+document.fonts.ready.then(() => { ScrollTrigger.sort(); ScrollTrigger.refresh(); });

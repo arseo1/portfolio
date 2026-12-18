@@ -1241,3 +1241,105 @@ img { transition: filter 0.7s var(--ease), opacity 0.7s; }
 .panel .orb .core b { background: linear-gradient(180deg, #fbeecb, #d3a657); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .panel .orb .core small { color: #e6c27a; opacity: 0.9; }
 .panel .orb-js .core .face::after { border-color: rgb(230 194 122 / 0.85); }
+
+/* ===== Motion and UX pass ===== */
+
+/* 1. Page transitions: the old page settles back, the new one wipes in from the top. The header stays put. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+::view-transition-new(root) { animation: vt-in 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes vt-out { to { opacity: 0; scale: 0.985; } }
+@keyframes vt-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.top { view-transition-name: site-top; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* 2. Paragraphs rise line by line. */
+.js p.lines[data-r] { opacity: 1; translate: none; }
+.lines .ln { display: block; overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.lines .ln > span { display: block; translate: 0 110%; transition: translate 0.95s var(--ease); transition-delay: calc(var(--l) * 90ms + var(--d, 0) * 120ms); }
+.lines.in .ln > span { translate: 0; }
+
+/* 3. A gold curtain sweeps off the laptop screens as they appear. */
+.js .dev .view { position: relative; }
+.js .dev .view::after { content: ''; position: absolute; inset: 0; z-index: 2; background: linear-gradient(100deg, #b8862f, #f8e3a8 45%, #c99a4c); transform-origin: right; transition: scale 1.1s var(--ease) 0.35s; }
+.js .dev.in .view::after { scale: 0 1; }
+.js .shot .view { position: relative; }
+
+/* 4. Map pins drop in one by one, and the #1 pin pulses. */
+.mp { animation: none; }
+.phone .mp { opacity: 0; }
+.phone.dropped .mp { opacity: 1; animation: pindrop 0.8s var(--ease) backwards; animation-delay: calc(var(--n) * 0.28s + 0.2s); }
+@keyframes pindrop { 0% { translate: 0 -70px; opacity: 0; } 55% { translate: 0 0; opacity: 1; } 72% { translate: 0 -9px; } 100% { translate: 0 0; } }
+.mp-ring { fill: none; stroke: #c8962f; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.phone.dropped .mp-ring { animation: pinring 2.2s 1.3s ease-out infinite; }
+@keyframes pinring { 0% { scale: 0.4; opacity: 0.9; } 100% { scale: 2.6; opacity: 0; } }
+
+/* 5. Hero depth: three layers move by different amounts with the mouse. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .floats { translate: calc(var(--mx, 0) * 36px) calc(var(--my, 0) * 26px); transition: translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .disc { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -10px); transition: translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .frame { translate: calc(var(--mx, 0) * 8px) calc(var(--my, 0) * 6px); transition: translate 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+
+/* 6. Concept designs as a sideways showroom on wide screens. */
+#work.hscroll { overflow: clip; padding-block: clamp(50px, 6vh, 80px); min-height: 100vh; }
+#work.hscroll .title { margin-bottom: clamp(24px, 3vh, 40px); }
+#work.hscroll .devices { display: flex; gap: clamp(40px, 4vw, 70px); }
+#work.hscroll .dev { flex: 0 0 min(38vw, calc((100vh - 430px) * 1.45), 620px); }
+#work.hscroll .dev h3 { margin-top: 20px; }
+
+/* 7. Service cards: the preview lifts and glows on hover. */
+.scard .viz { transition: transform 0.6s var(--ease), box-shadow 0.6s; }
+.scard:hover .viz { transform: translateY(-4px) scale(1.02); box-shadow: 0 24px 50px -24px rgb(230 180 80 / 0.55); }
+.scard .more .ui { transition: translate 0.4s var(--ease); }
+.scard:hover .more .ui { translate: 5px 0; }
+
+/* 8. Even spacing between sections. */
+.band.tight { padding-top: clamp(40px, 5vw, 72px); }
+.sep + .band.tight { padding-top: 0; }
+
+/* 9. Phone action bar. */
+.mbar { display: none; }
+@media (max-width: 767px) {
+  .mbar { position: fixed; z-index: 45; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; padding: 8px; border-radius: 14px; background: rgb(16 14 11 / 0.86); border: 1px solid rgb(230 194 122 / 0.3); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 18px 40px -12px #000; translate: 0 130%; transition: translate 0.5s var(--ease); }
+  .mbar .btn { min-height: 46px; padding: 0 12px; font-size: 0.72rem; }
+  .mbar .btn[href^='mailto'] { font-size: 0.85rem; }
+  .mb .mbar { translate: 0; }
+  .totop, .rankm { transition: opacity 0.5s, translate 0.6s var(--ease), margin 0.5s var(--ease); }
+  .mb .totop, .mb .rankm { margin-bottom: 74px; }
+  .open .mbar { translate: 0 130%; }
+}
+
+/* 10. Section dots on wide screens. */
+.dots { display: none; }
+@media (min-width: 1100px) {
+  .dots { position: fixed; z-index: 40; right: 22px; top: 50%; translate: 12px -50%; display: grid; gap: 4px; opacity: 0; pointer-events: none; transition: opacity 0.5s, translate 0.6s var(--ease); }
+  .dots.show { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+  .dots a { position: relative; display: grid; place-items: center; width: 22px; height: 22px; }
+  .dots a::before { content: ''; width: 7px; height: 7px; rotate: 45deg; border: 1px solid rgb(230 194 122 / 0.6); transition: background 0.3s, scale 0.3s, border-color 0.3s; }
+  .dots a:hover::before { background: rgb(230 194 122 / 0.5); }
+  .dots a[aria-current]::before { background: #e6c27a; border-color: #e6c27a; scale: 1.35; box-shadow: 0 0 10px rgb(230 194 122 / 0.6); }
+  .dots span { position: absolute; right: 30px; padding: 5px 10px; border-radius: 6px; background: rgb(16 14 11 / 0.9); border: 1px solid rgb(230 194 122 / 0.3); color: #f3dca4; font: 700 0.66rem/1 'Satoshi', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; opacity: 0; translate: 6px 0; pointer-events: none; transition: opacity 0.3s, translate 0.3s; }
+  .dots a:hover span, .dots a:focus-visible span { opacity: 1; translate: 0; }
+}
+
+/* 11. Two-step contact form. */
+.steps { display: none; }
+.form.two .steps { display: flex; gap: 10px; list-style: none; margin: 0 0 6px; padding: 0; }
+.steps li { flex: 1; display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--line); color: var(--soft); font-weight: 700; font-size: 0.92rem; transition: color 0.3s, border-color 0.3s; }
+.steps i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); font-style: normal; font-size: 0.8rem; transition: background 0.3s, color 0.3s; }
+.steps li.cur, .steps li.done { color: var(--ink); border-color: #d9b066; }
+.steps li.cur i, .steps li.done i { background: var(--metal); color: #17130b; border-color: transparent; }
+.step { display: contents; }
+.step[hidden] { display: none; }
+.form.two .step:not([hidden]) > * { animation: stepin 0.5s var(--ease) both; }
+@keyframes stepin { from { opacity: 0; translate: 16px 0; } }
+.nav2 { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* 12. Blog: reading bar and related guides. */
+.rprog { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; pointer-events: none; }
+.rprog i { display: block; height: 100%; background: linear-gradient(90deg, #8a6420, #f6dfa4); transform: scaleX(0); transform-origin: left; box-shadow: 0 0 12px rgb(246 223 164 / 0.6); }
+body:has(.rprog) .prog { display: none; }
+.step > * { grid-column: 1 / -1; }
+.step > .half { grid-column: span 1; }
+@media (max-width: 560px) { .step > .half { grid-column: 1 / -1; } }
