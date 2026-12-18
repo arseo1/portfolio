@@ -26,7 +26,7 @@ export function startOrbits() {
     size(); new ResizeObserver(size).observe(orb);
 
     // Tilt and slant ease toward the mouse; speed eases down while the pointer is over the orbit.
-    const base = () => (innerWidth < 600 ? 56 : 62);
+    const base = () => (innerWidth < 600 ? 34 : 62);
     let tilt = base(), slant = -10, tTilt = tilt, tSlant = slant, speed = 1, tSpeed = 1;
     const scope = orb.closest('section') ?? orb;
     scope.addEventListener('pointermove', (e) => {

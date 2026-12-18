@@ -1343,3 +1343,12 @@ body:has(.rprog) .prog { display: none; }
 .step > * { grid-column: 1 / -1; }
 .step > .half { grid-column: span 1; }
 @media (max-width: 560px) { .step > .half { grid-column: 1 / -1; } }
+
+/* Phones: the orbit opens into rounder rings so 54 logos have room; the rank badge steps aside while the action bar shows. */
+@media (max-width: 600px) { .orb-wrap .orb.orb-js { height: calc(var(--s) * 1.02); } }
+@media (max-width: 767px) { .mb .rankm { opacity: 0; translate: 0 20px; } }
+/* Tighter run from the contracts into "Why AR Digital". */
+#contracts { padding-bottom: clamp(40px, 5vw, 80px); }
+#contracts + .sep { margin: 0 0 clamp(36px, 4vw, 60px); }
+/* The gold divider now separates the contracts from "Why AR Digital", so the old top border and padding go. */
+.sep + #why { padding-top: 0; border-top: 0; }
